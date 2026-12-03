@@ -1,0 +1,35 @@
+:root{
+/* Stack — system font stack only; PISTHA ships no custom webfonts */
+--font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+/* Scale (px) */
+--fs-micro:9.5px;--fs-overline:10.5px;--fs-sm:11.5px;--fs-base:12.5px;
+--fs-md:13.5px;--fs-lg:15px;--fs-xl:18px;--fs-display:30px;
+
+/* Weight — 700 is the dominant UI weight */
+--fw-normal:400;/* @kind font */
+--fw-medium:500;/* @kind font */
+--fw-semibold:600;/* @kind font */
+--fw-bold:700;/* @kind font */
+--fw-heavy:800;/* @kind font */
+
+/* Line height */
+--lh-tight:1.2;/* @kind font */
+--lh-snug:1.35;/* @kind font */
+--lh-body:1.5;/* @kind font */
+
+/* Letter-spacing */
+--ls-overline:0.5px;/* @kind font */
+--ls-normal:0;/* @kind font */
+
+/* Semantic type aliases */
+--type-body:var(--fw-medium) var(--fs-base)/var(--lh-snug) var(--font-ui);
+--type-label:var(--fw-semibold) var(--fs-base)/var(--lh-snug) var(--font-ui);
+--type-value:var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-ui);
+--type-button:var(--fw-bold) var(--fs-lg)/1 var(--font-ui);
+--type-card-title:var(--fw-bold) var(--fs-lg)/var(--lh-snug) var(--font-ui);
+--type-panel-heading:var(--fw-bold) var(--fs-xl)/var(--lh-tight) var(--font-ui);
+--type-table-cell:var(--fw-medium) var(--fs-sm)/var(--lh-snug) var(--font-ui);
+--type-chip:var(--fw-bold) var(--fs-overline)/1 var(--font-ui);
+}

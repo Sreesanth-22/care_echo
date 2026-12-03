@@ -1,0 +1,18 @@
+:root{
+--radius-dot:4px;
+--radius-sm:6px;
+--radius:8px;
+--radius-panel:10px;
+--radius-pill:12px;
+--radius-round:999px;
+
+/* Semantic aliases */
+--radius-input:var(--radius);
+--radius-button:var(--radius);
+--radius-card:var(--radius-panel);
+--radius-chip:var(--radius-pill);
+--radius-tab:7px;
+
+/* Status left-border width — the system's primary at-a-glance severity signal */
+--status-border-width:4px;
+}

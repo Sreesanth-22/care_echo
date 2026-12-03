@@ -1,0 +1,38 @@
+[
+  {
+    "clinician_id": 4501,
+    "name": "VELONI S",
+    "designation": "Senior Consultant, Cardiology",
+    "signature_file": "veloni-s.png"
+  },
+  {
+    "clinician_id": 4502,
+    "name": "ABITHA S",
+    "designation": "Junior Resident, Cardiology",
+    "signature_file": "abitha-s.png"
+  },
+  {
+    "clinician_id": 4503,
+    "name": "KAYAL R",
+    "designation": "Staff Nurse",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 4182,
+    "name": "SUMATHI S",
+    "designation": "Consultant Cardiologist",
+    "signature_file": "sumathi-s.png"
+  },
+  {
+    "clinician_id": 4311,
+    "name": "VIGNESH S",
+    "designation": "Junior Resident, Cardiology",
+    "signature_file": "vignesh-s.png"
+  },
+  {
+    "clinician_id": 4402,
+    "name": "PRIYA R",
+    "designation": "Staff Nurse",
+    "signature_file": ""
+  }
+]

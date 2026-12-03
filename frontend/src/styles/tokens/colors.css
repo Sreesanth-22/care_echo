@@ -1,0 +1,43 @@
+:root{
+/* Brand / chrome */
+--brand-navy:#1d5273;--brand-green-deep:#0a5e3e;
+--canvas:#f1f6f9;--surface:#ffffff;--surface-soft:#f8fbfc;
+
+/* Text */
+--text-primary:#27272a;--text-primary-alt:#18181b;--text-primary-max:#09090b;
+--text-secondary:#55636d;--text-tertiary:#8b98a1;--text-tertiary-alt:#93a4ae;
+--text-muted-slate:#64748b;--text-muted-zinc:#3f3f46;--text-on-brand:#ffffff;
+
+/* Borders / dividers */
+--border-default:#c9d9e2;--border-soft:#dde8ee;--border-slate:#e2e8f0;
+
+/* Primary action */
+--primary:#256c92;--primary-dark:#1d5273;--focus-ring:#0b3d5c;
+
+/* Semantic — success / safe */
+--success:#007a33;--success-border:#7bf1a8;--success-border-soft:#b9f8cf;--success-surface:#f0fdf4;
+
+/* Semantic — warning / caution */
+--warning:#bb4d00;--warning-dark:#8f3b00;--warning-border:#fee685;--warning-border-strong:#fdc700;
+--warning-surface:#fef3c6;--warning-surface-soft:#fefce8;
+
+/* Semantic — critical / danger */
+--danger:#c00008;--danger-alt:#c10007;--danger-alt-2:#c9342b;--danger-alt-3:#a13a3a;
+--danger-border:#ffa2a2;--danger-border-strong:#ff6467;
+--danger-surface:#fef2f2;--danger-surface-alt:#fdf2f2;--danger-surface-warm:#fff7ed;
+
+/* Accent — purple, used sparingly */
+--accent-purple:#7008e7;--accent-purple-alt:#6d28d9;--accent-purple-deep:#4d179a;
+--accent-purple-surface:#faf5ff;--accent-purple-border:#c4b4ff;
+
+/* Semantic aliases */
+--bg-page:var(--canvas);--bg-app-bar:var(--brand-navy);
+--surface-card:var(--surface);--surface-nested:var(--surface-soft);--surface-hover:var(--surface-soft);--surface-row-alt:var(--canvas);
+--text-body:var(--text-primary);--text-heading:var(--text-primary-alt);--text-label:var(--text-secondary);
+--text-placeholder:var(--text-tertiary);--text-disabled:var(--text-tertiary);--text-link:var(--primary);
+--border-input:var(--border-default);--border-card:var(--border-soft);
+--action-primary-bg:var(--primary);--action-primary-fg:#ffffff;
+--action-secondary-bg:var(--canvas);--action-secondary-fg:var(--primary);--action-secondary-border:var(--border-default);
+--action-destructive-fg:var(--danger);
+--overlay-scrim:rgba(15,30,45,.38);
+}

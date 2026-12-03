@@ -1,0 +1,11 @@
+from sqlalchemy import Column, Integer, String, Text
+from database import Base
+
+
+class Drug(Base):
+    __tablename__ = "drugs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    doctor_name = Column(String(200), nullable=False, index=True)
+    drug_name = Column(String(200), nullable=False)
+    chemical_name = Column(Text)

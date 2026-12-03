@@ -1,0 +1,79 @@
+{
+  "department": "General Medicine",
+  "general": {
+    "domain": "Healthcare",
+    "topic": "General Medicine outpatient consultation",
+    "setting": "Hospital consulting room, one doctor and one patient",
+    "location": "Tamil Nadu, India",
+    "speakers": "2 speakers (doctor and patient)"
+  },
+  "terms": [
+    "BP",
+    "blood sugar",
+    "HbA1c",
+    "thyroid",
+    "TSH",
+    "CBC",
+    "ESR",
+    "CRP",
+    "lipid profile",
+    "creatinine",
+    "diabetes",
+    "hypertension",
+    "dyslipidemia",
+    "fever",
+    "cough",
+    "cold",
+    "headache",
+    "body pain"
+  ],
+  "translation_terms": [
+    {
+      "from": "kaichal",
+      "to": "fever"
+    },
+    {
+      "from": "thalai vali",
+      "to": "headache"
+    },
+    {
+      "from": "vayiru vali",
+      "to": "stomach pain"
+    }
+  ],
+  "drugs": [
+    "Calpol",
+    "Dolo",
+    "Augmentin",
+    "Azee",
+    "Cifran",
+    "Levoflox",
+    "Pantocid",
+    "Emeset",
+    "Cetzine",
+    "Glycomet",
+    "Amaryl",
+    "Thyronorm",
+    "Shelcal",
+    "Zincovit",
+    "Paracetamol",
+    "Aspirin",
+    "Amoxicillin",
+    "Azithromycin",
+    "Ciprofloxacin",
+    "Levofloxacin",
+    "Pantoprazole",
+    "Omeprazole",
+    "Ondansetron",
+    "Cetirizine",
+    "Metformin",
+    "Glimepiride",
+    "Insulin",
+    "Thyroxine",
+    "Atorvastatin",
+    "Amlodipine",
+    "Telmisartan",
+    "Prednisolone",
+    "Salbutamol"
+  ]
+}

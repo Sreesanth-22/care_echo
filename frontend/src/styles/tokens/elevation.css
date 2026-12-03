@@ -1,0 +1,14 @@
+:root{
+--shadow-resting:0 1px 2px rgba(16,24,40,.05);
+--shadow-raised:0 1px 3px rgba(0,0,0,.25);
+--shadow-popover:0 8px 22px rgba(12,45,82,.15);
+--shadow-card-hover:0 8px 24px rgba(16,24,40,.12);
+--shadow-modal:0 24px 60px rgba(0,0,0,.34);
+--focus-glow:0 0 0 3px rgba(14,90,82,.15);
+--focus-outline:3px solid var(--focus-ring);
+--blur-overlay:blur(6px);/* @kind other */
+
+/* Motion — fades only, no bounce, no spring */
+--motion-fast:.15s ease;/* @kind other */
+--motion-base:.18s ease;/* @kind other */
+}

@@ -1,0 +1,142 @@
+{
+  "template_id": "neurology_reassessment_opd",
+  "display_name": "Reassessment Record - OPD Neurology",
+  "sections": [
+    {
+      "section_id": "vitals",
+      "title": "Vitals",
+      "columns": 6,
+      "fields": [
+        { "key": "temp", "label": "Temp (°F)", "type": "text", "roles": ["NURSE"], "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned." },
+        { "key": "pulse", "label": "Pulse (bpm)", "type": "text", "roles": ["NURSE"], "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned." },
+        { "key": "rr", "label": "RR (breaths/min)", "type": "text", "roles": ["NURSE"], "instructions": "Respiratory rate, if stated. Leave blank if not mentioned." },
+        { "key": "bp", "label": "BP (mmHg)", "type": "text", "roles": ["NURSE"], "instructions": "Blood pressure as systolic/diastolic (e.g. '135/90'), if stated. Leave blank if not mentioned." },
+        { "key": "spo2", "label": "SpO2 (%)", "type": "text", "roles": ["NURSE"], "instructions": "Oxygen saturation, if stated. Leave blank if not mentioned." },
+        { "key": "height", "label": "Height (cm)", "type": "text", "roles": ["NURSE"], "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned." },
+        { "key": "weight", "label": "Weight (kg)", "type": "text", "roles": ["NURSE"], "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned." },
+        { "key": "bmi", "label": "BMI", "type": "radio_group", "options": ["<18", ">24.5"], "roles": ["NURSE"], "instructions": "Body mass index: '<18' or '>24.5'. Leave blank if normal or not calculated." }
+      ]
+    },
+    {
+      "section_id": "allergy",
+      "title": "Allergy",
+      "fields": [
+        {
+          "key": "drug_allergy", "label": "Allergy", "type": "boolean_with_text",
+          "safety_checked": false, "roles": ["NURSE"],
+          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If not discussed, leave as null."
+        }
+      ]
+    },
+    {
+      "section_id": "reassessment_findings",
+      "title": "Reassessment Notes",
+      "fields": [
+        {
+          "key": "patient_improved",
+          "label": "Has the Patients improved?",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Whether the patient's condition or symptoms have improved compared to previous consultations: YES or NO. If not mentioned or unclear, leave null."
+        },
+        {
+          "key": "new_complaints_diagnosis",
+          "label": "Any new complaints/diagnosis",
+          "type": "textarea",
+          "default": "None",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Any new complaints, new symptoms, or updated diagnoses that have emerged since the previous consultation. Write 'None' if no new complaints were reported."
+        },
+        {
+          "key": "signs_and_symptoms",
+          "label": "signs and symptoms",
+          "type": "textarea",
+          "default": "",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Current clinical signs and symptoms, physical or neurological examination findings observed during this follow-up visit."
+        }
+      ]
+    },
+    {
+      "section_id": "investigations",
+      "title": "Suggested investigation",
+      "fields": [
+        {
+          "key": "investigations", "label": "Investigations", "type": "checkbox_group",
+          "options": ["ECG", "CT", "PET", "MRI", "Angiography", "BMD", "X-Ray", "Mammogram"],
+          "vocab_domain": "investigation", "safety_checked": false, "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Only these 8 options, if ordered: ECG, CT, PET, MRI, Angiography, BMD, X-Ray, Mammogram. Only include an option if firmly ordered now."
+        }
+      ]
+    },
+    {
+      "section_id": "medications",
+      "title": "Medications",
+      "fields": [
+        {
+          "key": "medications",
+          "label": "Medications",
+          "type": "list",
+          "vocab_domain": "medication",
+          "safety_checked": false,
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "item_fields": [
+            { "key": "drug", "label": "Drug with dosage", "example": "Levetiracetam 500mg", "vocab_domain": "medication" },
+            { "key": "morning", "label": "Morning", "type": "boolean" },
+            { "key": "afternoon", "label": "Afternoon", "type": "boolean" },
+            { "key": "evening", "label": "Evening", "type": "boolean" },
+            { "key": "night", "label": "Night", "type": "boolean" },
+            { "key": "duration", "label": "Duration", "example": "1 month" }
+          ],
+          "instructions": "'drug': name + dose as on prescription in English/Latin script. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true if prescribed for evening, false if not specified. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID -> morning=true, afternoon=true, night=true; QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month', '2 weeks') or empty string '' if not specified. [] if no drug prescribed."
+        }
+      ]
+    },
+    {
+      "section_id": "tests",
+      "title": "Tests",
+      "fields": [
+        {
+          "key": "tests",
+          "label": "Tests",
+          "type": "list",
+          "line_format": "Test name",
+          "line_example": "Ex: Serum electrolytes",
+          "force_one_per_line": true,
+          "vocab_domain": "test",
+          "safety_checked": false,
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Every test or investigation the doctor ordered, including ones ticked in Investigations above. List them here too."
+        }
+      ]
+    },
+    {
+      "section_id": "treatment_plan",
+      "title": "Treatment & Future Plan",
+      "fields": [
+        { "key": "admission", "label": "Admission", "type": "boolean", "safety_checked": false, "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "YES only if doctor said patient is to be admitted; NO if ruled out. Otherwise null." },
+        { "key": "admission_reason", "label": "Reason for admission", "type": "text", 
+          "show_when": { "field": "admission", "equals": "YES" }, "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"], 
+          "instructions": "Blank if admission was not mentioned or no reason was stated." },
+        {
+          "key": "admission_type", "label": "Type of admission", "type": "radio_group",
+          "options": ["Ward", "ICU", "Observation"], "safety_checked": false, 
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "show_when": { "field": "admission", "equals": "YES" },
+          "instructions": "Only when admission is YES and the type was stated. Otherwise null."
+        }
+      ]
+    },
+    {
+      "section_id": "instructions",
+      "title": "Any other instructions",
+      "fields": [
+        { "key": "review_date", "label": "Review Date / Follow-up", "type": "text", "default": "", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Structured follow-up / review date or timeframe stated by the doctor (e.g. '15 days', '1 month', '2026-12-15'). Null if not stated." },
+        { "key": "other_instructions", "drug_check": true, "label": "Any other instructions", "type": "textarea", "default": "", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Advice to the patient: precautions, lifestyle advice. Blank if none." }
+      ]
+    }
+  ]
+}

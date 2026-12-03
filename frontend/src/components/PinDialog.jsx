@@ -1,0 +1,86 @@
+import { useEffect, useRef, useState } from "react";
+import Button from "./Button";
+
+/**
+ * Asks the senior doctor for their PIN before the note is signed.
+ *
+ * The PIN is verified on the server — this dialog is the prompt, not the check.
+ * It never reports whether the PIN was wrong on its own; it shows whatever the
+ * server said, so the browser is never the authority on who may sign.
+ */
+export default function PinDialog({ open, busy, error, onSubmit, onCancel }) {
+  const [pin, setPin] = useState("");
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (open) {
+      setPin("");
+      // A signing dialog that needs a click before it accepts typing is a
+      // dialog people fight with.
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  }, [open]);
+
+  if (!open) return null;
+
+  const ready = pin.length === 4 && !busy;
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (ready) onSubmit(pin);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      onMouseDown={(e) => e.target === e.currentTarget && !busy && onCancel()}
+    >
+      <form
+        onSubmit={submit}
+        onKeyDown={(e) => e.key === "Escape" && !busy && onCancel()}
+        className="w-full max-w-sm rounded-lg border border-[var(--border-card)] bg-[var(--surface-card)] p-5 shadow-xl"
+      >
+        <h2 className="text-base font-semibold text-[var(--text-heading)]">Sign this note</h2>
+        <p className="mt-1 text-sm text-[var(--text-label)]">
+          Enter your 4-digit PIN to sign and approve.
+        </p>
+
+        <input
+          ref={inputRef}
+          type="password"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={4}
+          value={pin}
+          disabled={busy}
+          // Digits only, so the field cannot hold something the server will
+          // reject for a reason the doctor cannot see.
+          onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
+          className="mt-4 w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface-card)] px-3 py-2 text-center text-2xl tracking-[0.5em] placeholder:text-[var(--text-placeholder)] focus:border-[var(--primary)] focus:outline-none focus:shadow-[0_0_0_3px_rgba(37,108,146,0.15)] disabled:opacity-60"
+          placeholder="••••"
+          aria-label="4-digit PIN"
+        />
+
+        {error && (
+          <p className="mt-2 text-sm text-red-700" role="alert">
+            {error}
+          </p>
+        )}
+
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={busy}
+            className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-label)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+          >
+            Cancel
+          </button>
+          <Button type="submit" size="md" disabled={!ready}>
+            {busy ? "Signing…" : "Sign & approve"}
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}

@@ -1,0 +1,123 @@
+/* PISTHA design system — the single source of colour, type, spacing, radius
+   and elevation. Vendored from "PISTHA Design System/tokens"; treat these
+   files as read-only and re-copy them when the system is updated. */
+@import "./styles/tokens/colors.css";
+@import "./styles/tokens/typography.css";
+@import "./styles/tokens/spacing.css";
+@import "./styles/tokens/radius.css";
+@import "./styles/tokens/elevation.css";
+@import "./styles/tokens/base.css";
+
+@import "tailwindcss";
+
+/* Tailwind's scales, re-pointed at PISTHA tokens. Existing utilities keep
+   working (bg-white, text-gray-500, rounded-lg…) but resolve to system
+   values, so nothing in the app can drift off-palette. Prefer the semantic
+   token for new work — text-secondary over text-gray-500. */
+@theme {
+  --font-sans: var(--font-ui);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-white: var(--surface);
+  --color-gray-50: var(--canvas);
+  --color-gray-100: var(--border-soft);
+  --color-gray-200: var(--border-soft);
+  --color-gray-300: var(--border-default);
+  --color-gray-400: var(--text-tertiary);
+  --color-gray-500: var(--text-secondary);
+  --color-gray-600: var(--text-secondary);
+  --color-gray-700: var(--text-muted-zinc);
+  --color-gray-800: var(--text-primary);
+  --color-gray-900: var(--text-primary-alt);
+
+  --color-emerald-50: var(--success-surface);
+  --color-emerald-100: var(--success-border-soft);
+  --color-emerald-200: var(--success-border);
+  --color-emerald-600: var(--success);
+  --color-emerald-700: var(--success);
+
+  --color-amber-50: var(--warning-surface-soft);
+  --color-amber-100: var(--warning-surface);
+  --color-amber-300: var(--warning-border);
+  --color-amber-400: var(--warning-border-strong);
+  --color-amber-500: var(--warning-border-strong);
+  --color-amber-600: var(--warning);
+  --color-amber-900: var(--warning-dark);
+
+  --color-red-50: var(--danger-surface);
+  --color-red-200: var(--danger-border);
+  --color-red-300: var(--danger-border-strong);
+  --color-red-500: var(--danger-alt-2);
+  --color-red-600: var(--danger);
+  --color-red-700: var(--danger);
+  --color-red-800: var(--danger-alt);
+
+  --color-blue-50: var(--surface-soft);
+  --color-blue-300: var(--border-default);
+  --color-blue-600: var(--primary);
+  --color-blue-700: var(--primary-dark);
+  --color-blue-900: var(--brand-navy);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-panel);
+  --radius-xl: var(--radius-pill);
+
+  /* PISTHA's type scale. The app is deliberately compact — 12.5px is the base
+     UI size, not a caption size — so every Tailwind step shifts down. Line
+     heights come from the system's --lh-* rather than Tailwind's defaults. */
+  --text-xs: var(--fs-sm);
+  --text-xs--line-height: var(--lh-snug);
+  --text-sm: var(--fs-base);
+  --text-sm--line-height: var(--lh-snug);
+  --text-base: var(--fs-md);
+  --text-base--line-height: var(--lh-snug);
+  --text-lg: var(--fs-lg);
+  --text-lg--line-height: var(--lh-snug);
+  --text-xl: var(--fs-xl);
+  --text-xl--line-height: var(--lh-tight);
+  --text-2xl: var(--fs-display);
+  --text-2xl--line-height: var(--lh-tight);
+
+  --shadow-sm: var(--shadow-resting);
+  --shadow-md: var(--shadow-raised);
+  --shadow-lg: var(--shadow-popover);
+  --shadow-xl: var(--shadow-modal);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Scrollable but chromeless — the transcript can be scrolled back through,
+   but a scrollbar is visual noise against a panel-less block of text. */
+.no-scrollbar {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* old Edge */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The transcript's three slots move as one when a sentence finishes: the new
+   one settles into the bold slot from below, and the one it displaced rises
+   and shrinks into the small slot above. Fades and a scale only — the system
+   allows no bounce or spring. */
+@keyframes transcript-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes transcript-recede {
+  from { opacity: 0.5; transform: translateY(14px) scale(1.14); }
+  to   { opacity: 1; transform: none; }
+}
+
+.transcript-arrive { animation: transcript-arrive var(--motion-base) both; }
+.transcript-recede { animation: transcript-recede var(--motion-base) both; transform-origin: left center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .transcript-arrive,
+  .transcript-recede { animation: none; }
+}

@@ -1,0 +1,135 @@
+{
+  "template_id": "soap_default",
+  "display_name": "SOAP — General Practice",
+  "sections": [
+        {
+      "section_id": "vitals",
+      "title": "Vitals",
+      "columns": 6,
+      "fields": [
+        { "key": "temp", "label": "Temp (°F)", "type": "text", "roles": ["NURSE"], "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned." },
+        { "key": "pulse", "label": "Pulse (bpm)", "type": "text", "roles": ["NURSE"], "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned." },
+        { "key": "rr", "label": "RR (breaths/min)", "type": "text", "roles": ["NURSE"], "instructions": "Respiratory rate, if stated. Leave blank if not mentioned." },
+        { "key": "bp", "label": "BP (mmHg)", "type": "text", "roles": ["NURSE"], "instructions": "Blood pressure as systolic/diastolic (e.g. '135/90'), if stated. Leave blank if not mentioned." },
+        { "key": "height", "label": "Height (cm)", "type": "text", "roles": ["NURSE"], "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned." },
+        { "key": "weight", "label": "Weight (kg)", "type": "text", "roles": ["NURSE"], "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned." }
+      ]
+    },
+    {
+      "section_id": "allergy",
+      "title": "Allergy",
+      "fields": [
+        {
+          "key": "drug_allergy", "label": "Allergy", "type": "boolean_with_text",
+          "safety_checked": false, "roles": ["NURSE"],
+          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If the nurse and patient never discussed allergy at all, leave \"answer\" as null and put \"Not discussed\" in \"text\" — do not guess NO from silence."
+        }
+      ]
+    },
+    {
+      "section_id": "subjective",
+      "title": "Subjective",
+      "fields": [
+        {
+          "key": "subjective",
+          "label": "Subjective",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Patient's complaints, symptoms and history, in their own words — chief complaint first, then duration, severity and associated symptoms."
+        }
+      ]
+    },
+    {
+      "section_id": "objective",
+      "title": "Objective",
+      "fields": [
+        {
+          "key": "objective",
+          "label": "Objective",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Examination findings or investigation results the doctor actually reported — physical exam observations, or results of a completed test. Do not restate vitals here — they are captured in the Vitals section. Use null if no findings or results were actually stated."
+        }
+      ]
+    },
+    {
+      "section_id": "assessment",
+      "title": "Assessment",
+      "fields": [
+        {
+          "key": "assessment",
+          "label": "Assessment",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "The doctor's clinical impression or reasoning about the likely cause, however tentative or uncertain. Do not invent a firmer or more specific diagnosis than what the doctor actually voiced. Use null if the doctor only ordered tests or deferred judgment without stating any impression."
+        }
+      ]
+    },
+    {
+      "section_id": "plan",
+      "title": "Plan",
+      "fields": [
+        {
+          "key": "plan",
+          "label": "Plan",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Treatment approach and advice stated by the doctor, excluding medications and tests — those are captured separately — and excluding when to return, which belongs in Follow Up."
+        },
+        {
+          "key": "follow_up",
+          "label": "Follow Up",
+          "type": "text",
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "default": "Not discussed",
+          "instructions": "When the patient should return or be reviewed next, as stated."
+        }
+      ]
+    },
+    {
+      "section_id": "medications",
+      "title": "Medications",
+      "fields": [
+        {
+          "key": "medications",
+          "label": "Medications",
+          "type": "list",
+          "vocab_domain": "medication",
+          "safety_checked": false,
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "item_fields": [
+            { "key": "drug", "label": "Drug with dosage", "example": "Sorbitrate 10mg", "vocab_domain": "medication" },
+            { "key": "morning", "label": "Morning", "type": "boolean" },
+            { "key": "afternoon", "label": "Afternoon", "type": "boolean" },
+            { "key": "evening", "label": "Evening", "type": "boolean" },
+            { "key": "night", "label": "Night", "type": "boolean" },
+            { "key": "duration", "label": "Duration", "example": "5 days" }
+          ],
+          "instructions": "'drug': name + dose as on a prescription (no form, route or indication), in English/Latin script (transliterate Tamil). Spell it as heard, even if imperfect, and never swap in a different drug; name correction happens in a separate step. A row needs a drug NAME that was said; a number is not a name, so a dose with no named drug is not a row. Add a strength only if it was said. \"Continue X\" is a row for X. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true if prescribed for evening, false if not specified. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID -> morning=true, afternoon=true, night=true; QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month', '2 weeks') or empty string '' if not specified. [] if no drug prescribed. Not a row: \"take 25 mg, continue 200\" with no drug named."
+        }
+      ]
+    },
+    {
+      "section_id": "tests",
+      "title": "Tests",
+      "fields": [
+        {
+          "key": "tests",
+          "label": "Tests",
+          "type": "list",
+          "line_format": "Test name",
+          "line_example": "Ex: Lipid profile",
+          "force_one_per_line": true,
+          "vocab_domain": "test",
+          "safety_checked": false,
+          "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Test name only — no indication or timing, never comma-joined within a line. Use [] if none."
+        }
+      ]
+    }
+  ]
+}

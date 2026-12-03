@@ -1,0 +1,22 @@
+:root{
+/* Raw spacing steps — the app is compact; odd values are intentional, not snapped to a 4px grid */
+--space-1:2px;--space-2:4px;--space-3:6px;--space-4:7px;--space-5:8px;
+--space-6:10px;--space-7:12px;--space-8:13px;--space-9:14px;--space-10:16px;
+--space-11:18px;--space-12:20px;--space-13:24px;
+
+/* Padding recipes lifted from the CPOE prototype */
+--pad-chip:2px 7px;
+--pad-tag:2px 8px;
+--pad-button-sm:6px 13px;
+--pad-tab:6px 14px;
+--pad-input:8px 10px;
+--pad-row:10px 13px;
+--pad-button:9px 18px;
+--pad-button-lg:13px 20px;
+--pad-card:12px 14px;
+--pad-panel:16px;
+--pad-dialog:24px;
+
+/* Chrome */
+--app-bar-height:54px;
+}

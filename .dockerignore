@@ -1,0 +1,14 @@
+.venv
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+node_modules
+frontend/dist
+
+# Testing / experimental folders excluded from CareEcho containers
+gemini_api
+eka_scribe
+sarvam.ai
+lexical-test

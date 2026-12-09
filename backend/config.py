@@ -10,7 +10,6 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 # Consultation audio lives outside the repo: a redeploy, a git clean or a
 # container rebuild must not be able to delete patient recordings.
 AUDIO_DIR = Path(os.getenv("AUDIO_DIR", "C:/kgh/audio"))
-AUDIO_RETENTION_DAYS = int(os.getenv("AUDIO_RETENTION_DAYS", "2"))
 FFMPEG_BIN = os.getenv("FFMPEG_BIN", "ffmpeg")
 
 # Clinician signature images. Demo default sits beside the app; point it at the
@@ -34,3 +33,10 @@ GROQ_MODEL = os.getenv("GROQ_MODEL")
 ASR_REALTIME_PROVIDER = os.getenv("ASR_REALTIME_PROVIDER", "soniox")
 ASR_BATCH_PROVIDER = os.getenv("ASR_BATCH_PROVIDER", "soniox")
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
+# Local MedGemma (or any OpenAI-compatible server). Select it with
+# LLM_PROVIDER=medgemma. LiteRT-LM's server listens on 9379 by default.
+MEDGEMMA_BASE_URL = os.getenv("MEDGEMMA_BASE_URL", "http://localhost:9379/v1")
+MEDGEMMA_MODEL = os.getenv("MEDGEMMA_MODEL", "medgemma")
+MEDGEMMA_API_KEY = os.getenv("MEDGEMMA_API_KEY", "")
+MEDGEMMA_JSON_MODE = os.getenv("MEDGEMMA_JSON_MODE", "false").lower() in ("1", "true", "yes")
+MEDGEMMA_TIMEOUT_SEC = float(os.getenv("MEDGEMMA_TIMEOUT_SEC", "300"))

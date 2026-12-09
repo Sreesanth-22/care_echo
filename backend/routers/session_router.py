@@ -55,7 +55,7 @@ def get_session_transcripts(session_id: str, db: DBSession = Depends(get_db)):
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
 
-    note = note_service.get_visit_note(db, session.uhid, session.template_id)
+    note = note_service.get_note_for_session(db, session)
     saved_norm = (note.field_values.get("__normalized_notes__") or {}) if note and note.field_values else {}
 
     jr_norm = saved_norm.get("junior") or ""
@@ -92,27 +92,12 @@ def update_session(session_id: str, data: SessionUpdate, db: DBSession = Depends
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
 
-    old_uhid = session.uhid
-    if data.uhid and data.uhid.strip() and data.uhid.strip() != old_uhid:
-        new_uhid = data.uhid.strip()
-        session.uhid = new_uhid
-        from models.note import Note
-        notes = db.query(Note).filter(Note.uhid == old_uhid).all()
-        for n in notes:
-            if str(session.id) in n.session_ids:
-                existing_target = db.query(Note).filter(
-                    Note.uhid == new_uhid,
-                    Note.visit_date == n.visit_date,
-                    Note.template_id == n.template_id,
-                    Note.id != n.id,
-                ).first()
-                if existing_target:
-                    existing_target.field_values = {**existing_target.field_values, **n.field_values}
-                    if str(session.id) not in existing_target.session_ids:
-                        existing_target.session_ids = existing_target.session_ids + [str(session.id)]
-                    db.delete(n)
-                else:
-                    n.uhid = new_uhid
+    if data.uhid and data.uhid.strip():
+        try:
+            note_service.change_uhid(db, session, data.uhid)
+        except note_service.NoteLocked as e:
+            db.rollback()
+            raise HTTPException(status_code=409, detail=str(e))
 
     if data.template_id:
         session.template_id = data.template_id

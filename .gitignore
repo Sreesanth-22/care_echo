@@ -5,11 +5,14 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+.coverage
+htmlcov/
 
 # Environment variables / secrets
 .env
 .env.*
 !.env.example
+.claude/settings.local.json
 
 # Node / frontend
 frontend/node_modules/
@@ -28,7 +31,30 @@ Thumbs.db
 # Logs
 *.log
 
-eka_scribe/
-gemini_api/
-lexical-test/
+# Patient data: never commit (real conversations, recordings, DB dumps)
+backend/eval/cases_local/
+/audio/
+*.pcm
+*.opus
+*.dump
+/db-backups/
 
+# Generated output
+backend/eval/results/
+backend/phase1_counts.json
+backend/step4_counts.json
+/step4_pending/
+
+# Side experiments (not part of the app)
+eka_care/
+eka_scribe/
+sarvam.ai/
+gemini_api/
+medgemma/
+lexical-test/
+care-echo-prototype-main/
+
+# One-time files
+careecho_core_fixes.patch
+phase1_migrate.ps1
+step4_migrate.ps1

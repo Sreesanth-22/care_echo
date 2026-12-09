@@ -6,6 +6,7 @@ from typing import Callable
 from config import LLM_PROVIDER
 from services.llm.base import LLMProvider
 from services.llm.groq_provider import GroqLLMProvider
+from services.llm.openai_compat_provider import OpenAICompatLLMProvider
 
 _LLM_REGISTRY: dict[str, Callable[[], LLMProvider]] = {}
 
@@ -35,3 +36,18 @@ def list_llm_providers() -> list[dict]:
 
 # Built-in default provider
 register_llm_provider("groq", GroqLLMProvider)
+
+
+def _medgemma() -> LLMProvider:
+    import config
+    return OpenAICompatLLMProvider(
+        name="medgemma",
+        base_url=config.MEDGEMMA_BASE_URL,
+        model=config.MEDGEMMA_MODEL,
+        api_key=config.MEDGEMMA_API_KEY,
+        json_mode=config.MEDGEMMA_JSON_MODE,
+        timeout_sec=config.MEDGEMMA_TIMEOUT_SEC,
+    )
+
+
+register_llm_provider("medgemma", _medgemma)

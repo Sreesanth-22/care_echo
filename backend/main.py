@@ -41,6 +41,7 @@ from routers import batch_router
 from routers import session_router
 from routers import template_router
 from routers import note_router
+from routers import recording_router
 import logging
 
 logging.basicConfig(
@@ -66,6 +67,7 @@ app.include_router(template_router.router)
 app.include_router(stream_router.router)
 app.include_router(batch_router.router)
 app.include_router(note_router.router)
+app.include_router(recording_router.router)
 
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):

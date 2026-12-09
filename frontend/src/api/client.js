@@ -52,8 +52,10 @@ export async function updateSession(sessionId, data) {
     body: JSON.stringify(data),
   });
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to update session");
+    const error = await response.json().catch(() => ({}));
+    const err = new Error(error.detail || "Failed to update session");
+    err.status = response.status;
+    throw err;
   }
   return response.json();
 }
@@ -100,13 +102,17 @@ export function sessionAudioUrl(sessionId, type = "doctor") {
   return `${API_URL}/api/sessions/${sessionId}/audio?type=${type}`;
 }
 
-export async function batchTranscribe(sessionId, audioBlob, type = "doctor", username = "User", role = "DOCTOR") {
+// baseCount: how many of the role's saved lines came from earlier recordings.
+// The server keeps those and replaces only the lines of this recording.
+export async function batchTranscribe(sessionId, audioBlob, type = "doctor", username = "User", role = "DOCTOR", baseCount = null, takeId = null) {
   const formData = new FormData();
   formData.append("session_id", sessionId);
   formData.append("audio", audioBlob, "recording.wav");
   formData.append("type", type);
   formData.append("username", username);
   formData.append("role", role);
+  if (Number.isInteger(baseCount) && baseCount >= 0) formData.append("base_count", String(baseCount));
+  if (takeId) formData.append("take", takeId);
 
   const response = await fetch(`${API_URL}/api/batch/transcribe`, {
     method: "POST",
@@ -146,111 +152,19 @@ export async function getTemplate(templateId) {
   return response.json();
 }
 
-// `senior` is only passed by the senior doctor: the form as it is on screen and
-// how many transcript lines earlier Generates already used.
-// `pastedText` is a transcript the user pasted or edited instead of recording;
-// the server then skips the session's own transcript and uses only this.
-export async function generateNote(sessionId, onProgress, senior, pastedText, role) {
-  const response = await fetch(`${API_URL}/api/notes/generate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      session_id: sessionId,
-      ...(role && { role }),
-      ...(senior && { field_values: senior.fieldValues, since: senior.since }),
-      ...(pastedText && { transcript_text: pastedText }),
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Generation failed");
-  }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let result = null;
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split("\n");
-    buffer = lines.pop();
-
-    for (const line of lines) {
-      if (!line.trim()) continue;
-      const event = JSON.parse(line);
-
-      onProgress?.(event);
-
-      if (event.status === "error") {
-        throw new Error(event.message);
-      }
-      if (event.step === "save" && event.status === "done") {
-        result = event.result;
-      }
-    }
-  }
-
-  if (!result) {
-    throw new Error("Note generation failed");
-  }
-  return result;
-}
-
-// Stage 1: Generate Medically Normalized Note from Doctor Transcript (token-optimized)
-export async function generateNormalizedNote(sessionId, role, transcriptText = null) {
-  const response = await fetch(`${API_URL}/api/notes/generate-normalized`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      session_id: sessionId,
-      role,
-      ...(transcriptText && { transcript_text: transcriptText }),
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to generate medically normalized note");
-  }
-  return response.json();
-}
-
-// Stage 2: Map Nurse vitals + Jr Note + Sr Note directly into Section 4 Form fields
-export async function populateFormData(sessionId, seniorNote, juniorNote = null, currentValues = null) {
-  const response = await fetch(`${API_URL}/api/notes/populate-form-data`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      session_id: sessionId,
-      senior_note: seniorNote,
-      junior_note: juniorNote,
-      current_values: currentValues,
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to populate form data");
-  }
-  return response.json();
-}
-
-// Whether today's visit already has a note, and whether a doctor signed it.
-export async function getNoteStatus(uhid, templateId) {
-  const response = await fetch(
-    `${API_URL}/api/notes/status?uhid=${encodeURIComponent(uhid)}&template_id=${encodeURIComponent(templateId)}`
-  );
+// Whether the consultation has a note, and whether a doctor signed it.
+// Pass the session id so an older consultation finds its own note, not today's.
+export async function getNoteStatus(uhid, templateId, sessionId = null) {
+  const params = new URLSearchParams({ uhid, template_id: templateId });
+  if (sessionId) params.set("session_id", sessionId);
+  const response = await fetch(`${API_URL}/api/notes/status?${params}`);
   return response.json();
 }
 
 // Opened in a tab rather than fetched â€” the browser renders the PDF itself.
-export function notePdfUrl(uhid, templateId, name, { age, sex } = {}) {
+export function notePdfUrl(uhid, templateId, name, { age, sex, sessionId } = {}) {
   const params = new URLSearchParams({ uhid, template_id: templateId });
+  if (sessionId) params.set("session_id", sessionId);
   if (name) params.set("name", name);
   if (age) params.set("age", age);
   if (sex) params.set("sex", sex);
@@ -265,8 +179,9 @@ export async function getCurrentNote(uhid, templateId, sessionId = null) {
   return response.json();
 }
 
-export async function getNurseCaptured(uhid, templateId) {
+export async function getNurseCaptured(uhid, templateId, sessionId = null) {
   const params = new URLSearchParams({ uhid, template_id: templateId });
+  if (sessionId) params.set("session_id", sessionId);
   const response = await fetch(`${API_URL}/api/notes/nurse-captured?${params}`);
   return response.json();
 }
@@ -302,8 +217,10 @@ export async function saveNoteDraft(
     }),
   });
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to save draft");
+    const error = await response.json().catch(() => ({}));
+    const err = new Error(error.detail || "Failed to save draft");
+    err.status = response.status;
+    throw err;
   }
   return response.json();
 }
@@ -365,8 +282,69 @@ export async function approveNote(sessionId, fieldValues, pin, uhid = null) {
     body: JSON.stringify({ session_id: sessionId, field_values: fieldValues, pin, uhid: uhid ?? null }),
   });
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Approve failed");
+    const error = await response.json().catch(() => ({}));
+    const err = new Error(error.detail || "Approve failed");
+    err.status = response.status;
+    throw err;
   }
   return response.json();
+}
+
+// Re-sign: open a signed note for changes. Needs the signing PIN and a reason;
+// the signed copy is kept on the server.
+export async function reopenNote(sessionId, pin, reason) {
+  const response = await fetch(`${API_URL}/api/notes/reopen`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: sessionId, pin, reason }),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    const err = new Error(error.detail || "Could not reopen the note");
+    err.status = response.status;
+    throw err;
+  }
+  return response.json();
+}
+
+// Correction layer: what a clinician chose for an unclear term, for this visit.
+// termId null + keep true keeps the words as said; both empty undoes the pick.
+export async function pickTerm(sessionId, field, spanKey, termId = null, keep = false) {
+  const response = await fetch(`${API_URL}/api/notes/term-pick`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: sessionId, field, span_key: spanKey, term_id: termId, keep }),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Could not save the term");
+  }
+  return response.json();
+}
+
+/** Pick which recording's value to keep for a field (choice = index), or type one (choice null). */
+export async function pickConflict(sessionId, key, choice = null, value = null) {
+  const response = await fetch(`${API_URL}/api/notes/conflict-pick`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: sessionId, key, choice, value }),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Could not save your choice");
+  }
+  return response.json();
+}
+
+/** Every take of a consultation for one role, with its transcript versions and audio files. */
+export async function listTakes(sessionId, role) {
+  const params = new URLSearchParams({ session_id: sessionId });
+  if (role) params.set("role", role);
+  const response = await fetch(`${API_URL}/api/recordings?${params}`);
+  if (!response.ok) throw new Error("Could not load the recordings");
+  return response.json();
+}
+
+export function takeAudioUrl(recordingId, n) {
+  return `${API_URL}/api/recordings/${recordingId}/audio/${n}`;
 }

@@ -7,6 +7,7 @@
 @import "./styles/tokens/radius.css";
 @import "./styles/tokens/elevation.css";
 @import "./styles/tokens/base.css";
+@import "./styles/app.css";
 
 @import "tailwindcss";
 

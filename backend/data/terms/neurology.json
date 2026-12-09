@@ -1,0 +1,1528 @@
+{
+ "_about": "Neurology terms for the correction layer. Edit freely: 'term' is what is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin or Tamil script). 'category' is symptom, sign, diagnosis or test. No codes yet; a 'codes' object can be added per term later.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "neuro.symptom.headache",
+   "term": "Headache",
+   "category": "symptom",
+   "aliases": [
+    "head ache",
+    "cephalgia",
+    "thalai vali",
+    "thalaivali",
+    "talai vali",
+    "தலை வலி",
+    "தலைவலி"
+   ]
+  },
+  {
+   "id": "neuro.symptom.unilateral_headache",
+   "term": "Unilateral headache",
+   "category": "symptom",
+   "aliases": [
+    "one sided headache",
+    "one-sided headache",
+    "hemicrania"
+   ]
+  },
+  {
+   "id": "neuro.symptom.throbbing_headache",
+   "term": "Throbbing headache",
+   "category": "symptom",
+   "aliases": [
+    "pulsatile headache",
+    "pounding headache"
+   ]
+  },
+  {
+   "id": "neuro.symptom.photophobia",
+   "term": "Photophobia",
+   "category": "symptom",
+   "aliases": [
+    "light sensitivity",
+    "sensitivity to light",
+    "intolerance to light",
+    "discomfort with light",
+    "bothered by light"
+   ]
+  },
+  {
+   "id": "neuro.symptom.phonophobia",
+   "term": "Phonophobia",
+   "category": "symptom",
+   "aliases": [
+    "sound sensitivity",
+    "sensitivity to sound",
+    "intolerance to noise"
+   ]
+  },
+  {
+   "id": "neuro.symptom.nausea",
+   "term": "Nausea",
+   "category": "symptom",
+   "aliases": [
+    "feeling like vomiting",
+    "urge to vomit",
+    "vomiting sensation",
+    "kumattal",
+    "குமட்டல்",
+    "feel like vomiting",
+    "feels like vomiting"
+   ]
+  },
+  {
+   "id": "neuro.symptom.vomiting",
+   "term": "Vomiting",
+   "category": "symptom",
+   "aliases": [
+    "emesis",
+    "vaanthi",
+    "vanthi",
+    "vomitting",
+    "வாந்தி",
+    "vomited",
+    "vomits"
+   ]
+  },
+  {
+   "id": "neuro.symptom.seizure",
+   "term": "Seizure",
+   "category": "symptom",
+   "aliases": [
+    "seizures",
+    "fits",
+    "fit",
+    "convulsion",
+    "convulsions",
+    "valippu",
+    "vallippu",
+    "வலிப்பு"
+   ]
+  },
+  {
+   "id": "neuro.symptom.tongue_bite",
+   "term": "Tongue bite",
+   "category": "symptom",
+   "aliases": [
+    "tongue biting",
+    "bit his tongue",
+    "bit her tongue",
+    "bit tongue"
+   ]
+  },
+  {
+   "id": "neuro.symptom.post_ictal_confusion",
+   "term": "Post-ictal confusion",
+   "category": "symptom",
+   "aliases": [
+    "postictal confusion",
+    "confusion after seizure",
+    "post ictal confusion"
+   ]
+  },
+  {
+   "id": "neuro.symptom.loss_of_consciousness",
+   "term": "Loss of consciousness",
+   "category": "symptom",
+   "aliases": [
+    "LOC",
+    "unconsciousness",
+    "passed out",
+    "blackout",
+    "black out",
+    "mayakkam",
+    "மயக்கம்"
+   ]
+  },
+  {
+   "id": "neuro.symptom.syncope",
+   "term": "Syncope",
+   "category": "symptom",
+   "aliases": [
+    "fainting",
+    "faint",
+    "fainted"
+   ]
+  },
+  {
+   "id": "neuro.symptom.giddiness",
+   "term": "Giddiness",
+   "category": "symptom",
+   "aliases": [
+    "dizziness",
+    "dizzy",
+    "light headedness",
+    "lightheadedness",
+    "thalai suthal",
+    "thalai suththal",
+    "தலை சுற்றல்"
+   ]
+  },
+  {
+   "id": "neuro.symptom.vertigo",
+   "term": "Vertigo",
+   "category": "symptom",
+   "aliases": [
+    "spinning sensation",
+    "room spinning",
+    "rotatory giddiness"
+   ]
+  },
+  {
+   "id": "neuro.symptom.tinnitus",
+   "term": "Tinnitus",
+   "category": "symptom",
+   "aliases": [
+    "ringing in the ear",
+    "noise in the ear",
+    "ear noise"
+   ]
+  },
+  {
+   "id": "neuro.symptom.hearing_loss",
+   "term": "Hearing loss",
+   "category": "symptom",
+   "aliases": [
+    "deafness",
+    "reduced hearing",
+    "decreased hearing"
+   ]
+  },
+  {
+   "id": "neuro.symptom.weakness",
+   "term": "Weakness",
+   "category": "symptom",
+   "aliases": [
+    "limb weakness",
+    "muscle weakness",
+    "reduced power"
+   ]
+  },
+  {
+   "id": "neuro.symptom.hemiparesis",
+   "term": "Hemiparesis",
+   "category": "symptom",
+   "aliases": [
+    "one sided weakness",
+    "half body weakness",
+    "weakness of one side"
+   ]
+  },
+  {
+   "id": "neuro.symptom.right_sided_weakness",
+   "term": "Right-sided weakness",
+   "category": "symptom",
+   "aliases": [
+    "right side weakness",
+    "weakness of right side",
+    "right hemiparesis"
+   ]
+  },
+  {
+   "id": "neuro.symptom.left_sided_weakness",
+   "term": "Left-sided weakness",
+   "category": "symptom",
+   "aliases": [
+    "left side weakness",
+    "weakness of left side",
+    "left hemiparesis"
+   ]
+  },
+  {
+   "id": "neuro.symptom.paraparesis",
+   "term": "Paraparesis",
+   "category": "symptom",
+   "aliases": [
+    "weakness of both legs",
+    "both legs weakness"
+   ]
+  },
+  {
+   "id": "neuro.symptom.numbness",
+   "term": "Numbness",
+   "category": "symptom",
+   "aliases": [
+    "tingling",
+    "pins and needles",
+    "paraesthesia",
+    "paresthesia",
+    "marathu pogudhu",
+    "marathu poguthu",
+    "kai kaal marathu",
+    "மரத்து போகுது",
+    "numb"
+   ]
+  },
+  {
+   "id": "neuro.symptom.burning_feet",
+   "term": "Burning feet",
+   "category": "symptom",
+   "aliases": [
+    "burning sensation in feet",
+    "feet burning",
+    "burning of feet",
+    "kaal erichal",
+    "கால் எரிச்சல்",
+    "feet have been burning",
+    "feet are burning",
+    "burning in the feet"
+   ]
+  },
+  {
+   "id": "neuro.symptom.slurred_speech",
+   "term": "Slurred speech",
+   "category": "symptom",
+   "aliases": [
+    "dysarthria",
+    "speech slurring",
+    "slurring of speech",
+    "pechu kuzharudhu",
+    "பேச்சு குழறுது",
+    "slurring",
+    "slurring of words",
+    "speech is slurred",
+    "speech slurred"
+   ]
+  },
+  {
+   "id": "neuro.symptom.difficulty_speaking",
+   "term": "Difficulty speaking",
+   "category": "symptom",
+   "aliases": [
+    "aphasia",
+    "dysphasia",
+    "unable to speak"
+   ]
+  },
+  {
+   "id": "neuro.symptom.difficulty_swallowing",
+   "term": "Difficulty swallowing",
+   "category": "symptom",
+   "aliases": [
+    "dysphagia",
+    "swallowing difficulty"
+   ]
+  },
+  {
+   "id": "neuro.symptom.facial_deviation",
+   "term": "Facial deviation",
+   "category": "symptom",
+   "aliases": [
+    "facial asymmetry",
+    "deviation of face",
+    "face deviation",
+    "mouth deviation",
+    "angle of mouth deviation",
+    "mugam konikkudhu",
+    "face is twisting",
+    "face twisting",
+    "face is deviated"
+   ]
+  },
+  {
+   "id": "neuro.symptom.drooling",
+   "term": "Drooling",
+   "category": "symptom",
+   "aliases": [
+    "dribbling of saliva",
+    "water dripping from mouth",
+    "drooling of saliva"
+   ]
+  },
+  {
+   "id": "neuro.symptom.inability_to_close_eye",
+   "term": "Inability to close eye",
+   "category": "symptom",
+   "aliases": [
+    "unable to close eye",
+    "cannot close eye",
+    "incomplete eye closure",
+    "lagophthalmos"
+   ]
+  },
+  {
+   "id": "neuro.symptom.double_vision",
+   "term": "Double vision",
+   "category": "symptom",
+   "aliases": [
+    "diplopia",
+    "seeing double"
+   ]
+  },
+  {
+   "id": "neuro.symptom.blurred_vision",
+   "term": "Blurred vision",
+   "category": "symptom",
+   "aliases": [
+    "blurring of vision",
+    "blurry vision"
+   ]
+  },
+  {
+   "id": "neuro.symptom.loss_of_vision",
+   "term": "Loss of vision",
+   "category": "symptom",
+   "aliases": [
+    "vision loss",
+    "visual loss",
+    "blindness"
+   ]
+  },
+  {
+   "id": "neuro.symptom.tremor",
+   "term": "Tremor",
+   "category": "symptom",
+   "aliases": [
+    "tremors",
+    "shaking of hands",
+    "hand tremor",
+    "nadukkam",
+    "நடுக்கம்"
+   ]
+  },
+  {
+   "id": "neuro.symptom.slowness_of_movement",
+   "term": "Slowness of movement",
+   "category": "symptom",
+   "aliases": [
+    "bradykinesia",
+    "slowness"
+   ]
+  },
+  {
+   "id": "neuro.symptom.stiffness",
+   "term": "Stiffness",
+   "category": "symptom",
+   "aliases": [
+    "muscle stiffness",
+    "rigidity of limbs"
+   ]
+  },
+  {
+   "id": "neuro.symptom.gait_difficulty",
+   "term": "Gait difficulty",
+   "category": "symptom",
+   "aliases": [
+    "difficulty walking",
+    "unsteady walking",
+    "walking difficulty",
+    "imbalance while walking"
+   ]
+  },
+  {
+   "id": "neuro.symptom.imbalance",
+   "term": "Imbalance",
+   "category": "symptom",
+   "aliases": [
+    "unsteadiness",
+    "loss of balance",
+    "ataxia"
+   ]
+  },
+  {
+   "id": "neuro.symptom.falls",
+   "term": "Falls",
+   "category": "symptom",
+   "aliases": [
+    "frequent falls",
+    "falling",
+    "recurrent falls"
+   ]
+  },
+  {
+   "id": "neuro.symptom.memory_loss",
+   "term": "Memory loss",
+   "category": "symptom",
+   "aliases": [
+    "forgetfulness",
+    "forgetful",
+    "memory impairment",
+    "poor memory",
+    "maradhi",
+    "marathi",
+    "மறதி"
+   ]
+  },
+  {
+   "id": "neuro.symptom.confusion",
+   "term": "Confusion",
+   "category": "symptom",
+   "aliases": [
+    "disorientation",
+    "disoriented",
+    "altered sensorium"
+   ]
+  },
+  {
+   "id": "neuro.symptom.behaviour_change",
+   "term": "Behaviour change",
+   "category": "symptom",
+   "aliases": [
+    "behavioural change",
+    "personality change"
+   ]
+  },
+  {
+   "id": "neuro.symptom.sleep_disturbance",
+   "term": "Sleep disturbance",
+   "category": "symptom",
+   "aliases": [
+    "insomnia",
+    "not sleeping",
+    "poor sleep",
+    "unable to sleep",
+    "sleeplessness"
+   ]
+  },
+  {
+   "id": "neuro.symptom.neck_pain",
+   "term": "Neck pain",
+   "category": "symptom",
+   "aliases": [
+    "cervical pain",
+    "kazhuthu vali",
+    "கழுத்து வலி"
+   ]
+  },
+  {
+   "id": "neuro.symptom.low_back_pain",
+   "term": "Low back pain",
+   "category": "symptom",
+   "aliases": [
+    "back pain",
+    "lumbar pain",
+    "lower back pain",
+    "iduppu vali",
+    "இடுப்பு வலி"
+   ]
+  },
+  {
+   "id": "neuro.symptom.radiating_pain",
+   "term": "Radiating pain",
+   "category": "symptom",
+   "aliases": [
+    "radiculopathy pain",
+    "shooting pain",
+    "sciatica"
+   ]
+  },
+  {
+   "id": "neuro.symptom.fever",
+   "term": "Fever",
+   "category": "symptom",
+   "aliases": [
+    "pyrexia",
+    "febrile",
+    "jwaram",
+    "juram",
+    "காய்ச்சல்",
+    "ஜுரம்"
+   ]
+  },
+  {
+   "id": "neuro.symptom.constipation",
+   "term": "Constipation",
+   "category": "symptom",
+   "aliases": [
+    "hard stools",
+    "malachikkal",
+    "மலச்சிக்கல்"
+   ]
+  },
+  {
+   "id": "neuro.symptom.urinary_incontinence",
+   "term": "Urinary incontinence",
+   "category": "symptom",
+   "aliases": [
+    "incontinence of urine",
+    "loss of bladder control"
+   ]
+  },
+  {
+   "id": "neuro.symptom.fatigue",
+   "term": "Fatigue",
+   "category": "symptom",
+   "aliases": [
+    "tiredness",
+    "lethargy",
+    "sorvu",
+    "சோர்வு"
+   ]
+  },
+  {
+   "id": "neuro.symptom.facial_pain",
+   "term": "Facial pain",
+   "category": "symptom",
+   "aliases": [
+    "pain over face",
+    "face pain"
+   ]
+  },
+  {
+   "id": "neuro.symptom.muscle_cramps",
+   "term": "Muscle cramps",
+   "category": "symptom",
+   "aliases": [
+    "cramps",
+    "cramping"
+   ]
+  },
+  {
+   "id": "neuro.symptom.restless_legs",
+   "term": "Restless legs",
+   "category": "symptom",
+   "aliases": [
+    "restlessness of legs"
+   ]
+  },
+  {
+   "id": "neuro.sign.reduced_ankle_reflexes",
+   "term": "Reduced ankle reflexes",
+   "category": "sign",
+   "aliases": [
+    "ankle reflexes reduced",
+    "absent ankle reflexes",
+    "diminished ankle jerk",
+    "reduced ankle jerk"
+   ]
+  },
+  {
+   "id": "neuro.sign.glove_and_stocking_sensory_loss",
+   "term": "Glove and stocking sensory loss",
+   "category": "sign",
+   "aliases": [
+    "glove and stocking",
+    "glove stocking sensory loss",
+    "stocking distribution"
+   ]
+  },
+  {
+   "id": "neuro.sign.neck_stiffness",
+   "term": "Neck stiffness",
+   "category": "sign",
+   "aliases": [
+    "nuchal rigidity",
+    "neck rigidity",
+    "meningism"
+   ]
+  },
+  {
+   "id": "neuro.sign.papilloedema",
+   "term": "Papilloedema",
+   "category": "sign",
+   "aliases": [
+    "papilledema",
+    "disc oedema",
+    "disc edema"
+   ]
+  },
+  {
+   "id": "neuro.sign.nystagmus",
+   "term": "Nystagmus",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "neuro.sign.positive_dix_hallpike_test",
+   "term": "Positive Dix-Hallpike test",
+   "category": "sign",
+   "aliases": [
+    "dix hallpike positive",
+    "dix-hallpike positive",
+    "positive dix hallpike",
+    "hallpike positive"
+   ]
+  },
+  {
+   "id": "neuro.sign.positive_romberg_sign",
+   "term": "Positive Romberg sign",
+   "category": "sign",
+   "aliases": [
+    "romberg positive",
+    "positive romberg"
+   ]
+  },
+  {
+   "id": "neuro.sign.extensor_plantar_response",
+   "term": "Extensor plantar response",
+   "category": "sign",
+   "aliases": [
+    "babinski positive",
+    "positive babinski",
+    "extensor plantar",
+    "upgoing plantar"
+   ]
+  },
+  {
+   "id": "neuro.sign.cogwheel_rigidity",
+   "term": "Cogwheel rigidity",
+   "category": "sign",
+   "aliases": [
+    "cog wheel rigidity",
+    "cogwheeling"
+   ]
+  },
+  {
+   "id": "neuro.sign.rigidity",
+   "term": "Rigidity",
+   "category": "sign",
+   "aliases": [
+    "lead pipe rigidity"
+   ]
+  },
+  {
+   "id": "neuro.sign.forehead_involvement",
+   "term": "Forehead involvement",
+   "category": "sign",
+   "aliases": [
+    "forehead also involved",
+    "forehead involved",
+    "unable to wrinkle forehead"
+   ]
+  },
+  {
+   "id": "neuro.sign.normal_neurological_examination",
+   "term": "Normal neurological examination",
+   "category": "sign",
+   "aliases": [
+    "neuro examination normal",
+    "neurological examination normal",
+    "neuro exam normal",
+    "no focal deficit",
+    "no focal neurological deficit"
+   ]
+  },
+  {
+   "id": "neuro.sign.hyperreflexia",
+   "term": "Hyperreflexia",
+   "category": "sign",
+   "aliases": [
+    "brisk reflexes",
+    "exaggerated reflexes"
+   ]
+  },
+  {
+   "id": "neuro.sign.hypotonia",
+   "term": "Hypotonia",
+   "category": "sign",
+   "aliases": [
+    "reduced tone",
+    "decreased tone"
+   ]
+  },
+  {
+   "id": "neuro.sign.spasticity",
+   "term": "Spasticity",
+   "category": "sign",
+   "aliases": [
+    "increased tone",
+    "spastic"
+   ]
+  },
+  {
+   "id": "neuro.sign.fasciculations",
+   "term": "Fasciculations",
+   "category": "sign",
+   "aliases": [
+    "fasciculation",
+    "muscle twitching"
+   ]
+  },
+  {
+   "id": "neuro.sign.sensory_loss",
+   "term": "Sensory loss",
+   "category": "sign",
+   "aliases": [
+    "loss of sensation",
+    "reduced sensation",
+    "decreased sensation"
+   ]
+  },
+  {
+   "id": "neuro.sign.mmse_score",
+   "term": "MMSE score",
+   "category": "sign",
+   "aliases": [
+    "mmse",
+    "mini mental state examination",
+    "mini-mental state"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.migraine",
+   "term": "Migraine",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.migraine_without_aura",
+   "term": "Migraine without aura",
+   "category": "diagnosis",
+   "aliases": [
+    "common migraine"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.migraine_with_aura",
+   "term": "Migraine with aura",
+   "category": "diagnosis",
+   "aliases": [
+    "classic migraine"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.tension_type_headache",
+   "term": "Tension-type headache",
+   "category": "diagnosis",
+   "aliases": [
+    "tension headache",
+    "tension type headache",
+    "TTH"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.cluster_headache",
+   "term": "Cluster headache",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.medication_overuse_headache",
+   "term": "Medication overuse headache",
+   "category": "diagnosis",
+   "aliases": [
+    "analgesic overuse headache",
+    "MOH"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.trigeminal_neuralgia",
+   "term": "Trigeminal neuralgia",
+   "category": "diagnosis",
+   "aliases": [
+    "TN"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.epilepsy",
+   "term": "Epilepsy",
+   "category": "diagnosis",
+   "aliases": [
+    "seizure disorder"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.generalised_tonic_clonic_seizure",
+   "term": "Generalised tonic-clonic seizure",
+   "category": "diagnosis",
+   "aliases": [
+    "GTCS",
+    "generalized tonic clonic seizure",
+    "generalised tonic clonic seizure",
+    "grand mal seizure",
+    "tonic clonic seizure"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.focal_seizure",
+   "term": "Focal seizure",
+   "category": "diagnosis",
+   "aliases": [
+    "partial seizure",
+    "focal epilepsy"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.absence_seizure",
+   "term": "Absence seizure",
+   "category": "diagnosis",
+   "aliases": [
+    "petit mal"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.status_epilepticus",
+   "term": "Status epilepticus",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.provoked_seizure",
+   "term": "Provoked seizure",
+   "category": "diagnosis",
+   "aliases": [
+    "acute symptomatic seizure"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.febrile_seizure",
+   "term": "Febrile seizure",
+   "category": "diagnosis",
+   "aliases": [
+    "febrile convulsion"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.ischaemic_stroke",
+   "term": "Ischaemic stroke",
+   "category": "diagnosis",
+   "aliases": [
+    "ischemic stroke",
+    "acute ischemic stroke",
+    "acute ischaemic stroke",
+    "cerebral infarct",
+    "cerebral infarction"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.haemorrhagic_stroke",
+   "term": "Haemorrhagic stroke",
+   "category": "diagnosis",
+   "aliases": [
+    "hemorrhagic stroke",
+    "intracerebral haemorrhage",
+    "intracerebral hemorrhage",
+    "ICH",
+    "brain bleed"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.transient_ischaemic_attack",
+   "term": "Transient ischaemic attack",
+   "category": "diagnosis",
+   "aliases": [
+    "TIA",
+    "transient ischemic attack",
+    "mini stroke"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.left_mca_territory_infarct",
+   "term": "Left MCA territory infarct",
+   "category": "diagnosis",
+   "aliases": [
+    "left mca territory",
+    "left middle cerebral artery territory"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.right_mca_territory_infarct",
+   "term": "Right MCA territory infarct",
+   "category": "diagnosis",
+   "aliases": [
+    "right mca territory",
+    "right middle cerebral artery territory"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.subarachnoid_haemorrhage",
+   "term": "Subarachnoid haemorrhage",
+   "category": "diagnosis",
+   "aliases": [
+    "SAH",
+    "subarachnoid hemorrhage"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.cerebral_venous_thrombosis",
+   "term": "Cerebral venous thrombosis",
+   "category": "diagnosis",
+   "aliases": [
+    "CVT",
+    "cortical venous thrombosis",
+    "CVST"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.parkinson_s_disease",
+   "term": "Parkinson's disease",
+   "category": "diagnosis",
+   "aliases": [
+    "parkinsons disease",
+    "parkinson disease",
+    "parkinsonism",
+    "PD"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.essential_tremor",
+   "term": "Essential tremor",
+   "category": "diagnosis",
+   "aliases": [
+    "benign essential tremor"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.alzheimer_s_disease",
+   "term": "Alzheimer's disease",
+   "category": "diagnosis",
+   "aliases": [
+    "alzheimers disease",
+    "alzheimer disease",
+    "alzheimer's dementia",
+    "alzheimers dementia"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.dementia",
+   "term": "Dementia",
+   "category": "diagnosis",
+   "aliases": [
+    "major neurocognitive disorder"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.vascular_dementia",
+   "term": "Vascular dementia",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.mild_cognitive_impairment",
+   "term": "Mild cognitive impairment",
+   "category": "diagnosis",
+   "aliases": [
+    "MCI"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.peripheral_neuropathy",
+   "term": "Peripheral neuropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "polyneuropathy",
+    "neuropathy"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.diabetic_peripheral_neuropathy",
+   "term": "Diabetic peripheral neuropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "diabetic neuropathy",
+    "diabetic polyneuropathy",
+    "DPN"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.carpal_tunnel_syndrome",
+   "term": "Carpal tunnel syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "CTS"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.bell_s_palsy",
+   "term": "Bell's palsy",
+   "category": "diagnosis",
+   "aliases": [
+    "bells palsy",
+    "bell palsy",
+    "idiopathic facial palsy"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.lower_motor_neuron_facial_palsy",
+   "term": "Lower motor neuron facial palsy",
+   "category": "diagnosis",
+   "aliases": [
+    "LMN facial palsy",
+    "lmn facial palsy",
+    "lower motor neuron facial palsy"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.benign_paroxysmal_positional_vertigo",
+   "term": "Benign paroxysmal positional vertigo",
+   "category": "diagnosis",
+   "aliases": [
+    "BPPV",
+    "positional vertigo"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.vestibular_neuritis",
+   "term": "Vestibular neuritis",
+   "category": "diagnosis",
+   "aliases": [
+    "vestibular neuronitis",
+    "labyrinthitis"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.meniere_s_disease",
+   "term": "Meniere's disease",
+   "category": "diagnosis",
+   "aliases": [
+    "menieres disease",
+    "meniere disease"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.multiple_sclerosis",
+   "term": "Multiple sclerosis",
+   "category": "diagnosis",
+   "aliases": [
+    "MS"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.guillain_barré_syndrome",
+   "term": "Guillain-Barré syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "GBS",
+    "guillain barre syndrome",
+    "guillain-barre syndrome"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.myasthenia_gravis",
+   "term": "Myasthenia gravis",
+   "category": "diagnosis",
+   "aliases": [
+    "MG"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.meningitis",
+   "term": "Meningitis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.encephalitis",
+   "term": "Encephalitis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.cervical_spondylosis",
+   "term": "Cervical spondylosis",
+   "category": "diagnosis",
+   "aliases": [
+    "cervical spondylitis"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.lumbar_spondylosis",
+   "term": "Lumbar spondylosis",
+   "category": "diagnosis",
+   "aliases": [
+    "lumbar spondylitis"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.cervical_radiculopathy",
+   "term": "Cervical radiculopathy",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neuro.diagnosis.lumbar_radiculopathy",
+   "term": "Lumbar radiculopathy",
+   "category": "diagnosis",
+   "aliases": [
+    "sciatica"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.motor_neuron_disease",
+   "term": "Motor neuron disease",
+   "category": "diagnosis",
+   "aliases": [
+    "MND",
+    "ALS",
+    "amyotrophic lateral sclerosis"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.restless_legs_syndrome",
+   "term": "Restless legs syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "RLS"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.vitamin_b12_deficiency",
+   "term": "Vitamin B12 deficiency",
+   "category": "diagnosis",
+   "aliases": [
+    "b12 deficiency"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.brain_tumour",
+   "term": "Brain tumour",
+   "category": "diagnosis",
+   "aliases": [
+    "brain tumor",
+    "intracranial mass",
+    "space occupying lesion",
+    "SOL"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.hypertension",
+   "term": "Hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "HTN",
+    "high blood pressure",
+    "high BP"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.diabetes_mellitus",
+   "term": "Diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "DM",
+    "diabetes",
+    "T2DM",
+    "type 2 diabetes"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.hypothyroidism",
+   "term": "Hypothyroidism",
+   "category": "diagnosis",
+   "aliases": [
+    "low thyroid"
+   ]
+  },
+  {
+   "id": "neuro.test.mri_brain",
+   "term": "MRI brain",
+   "category": "test",
+   "aliases": [
+    "MRI of brain",
+    "brain MRI",
+    "MRI head",
+    "magnetic resonance imaging brain"
+   ]
+  },
+  {
+   "id": "neuro.test.mri_spine",
+   "term": "MRI spine",
+   "category": "test",
+   "aliases": [
+    "spine MRI",
+    "MRI of spine"
+   ]
+  },
+  {
+   "id": "neuro.test.mri_cervical_spine",
+   "term": "MRI cervical spine",
+   "category": "test",
+   "aliases": [
+    "cervical spine MRI",
+    "MRI c-spine",
+    "MRI c spine"
+   ]
+  },
+  {
+   "id": "neuro.test.mri_lumbar_spine",
+   "term": "MRI lumbar spine",
+   "category": "test",
+   "aliases": [
+    "lumbar spine MRI",
+    "MRI LS spine",
+    "MRI L-S spine"
+   ]
+  },
+  {
+   "id": "neuro.test.mr_angiography",
+   "term": "MR angiography",
+   "category": "test",
+   "aliases": [
+    "MRA",
+    "MR angio"
+   ]
+  },
+  {
+   "id": "neuro.test.ct_brain",
+   "term": "CT brain",
+   "category": "test",
+   "aliases": [
+    "CT head",
+    "brain CT",
+    "CT scan brain",
+    "CT scan head",
+    "computed tomography brain"
+   ]
+  },
+  {
+   "id": "neuro.test.ct_angiography",
+   "term": "CT angiography",
+   "category": "test",
+   "aliases": [
+    "CTA",
+    "CT angio"
+   ]
+  },
+  {
+   "id": "neuro.test.eeg",
+   "term": "EEG",
+   "category": "test",
+   "aliases": [
+    "electroencephalogram",
+    "electroencephalography"
+   ]
+  },
+  {
+   "id": "neuro.test.video_eeg",
+   "term": "Video EEG",
+   "category": "test",
+   "aliases": [
+    "VEEG",
+    "video electroencephalogram"
+   ]
+  },
+  {
+   "id": "neuro.test.nerve_conduction_study",
+   "term": "Nerve conduction study",
+   "category": "test",
+   "aliases": [
+    "NCS",
+    "NCV",
+    "nerve conduction velocity",
+    "nerve conduction studies"
+   ]
+  },
+  {
+   "id": "neuro.test.emg",
+   "term": "EMG",
+   "category": "test",
+   "aliases": [
+    "electromyography",
+    "electromyogram"
+   ]
+  },
+  {
+   "id": "neuro.test.ecg",
+   "term": "ECG",
+   "category": "test",
+   "aliases": [
+    "EKG",
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "neuro.test.2d_echo",
+   "term": "2D echo",
+   "category": "test",
+   "aliases": [
+    "echocardiogram",
+    "echo",
+    "2d echocardiography"
+   ]
+  },
+  {
+   "id": "neuro.test.carotid_doppler",
+   "term": "Carotid Doppler",
+   "category": "test",
+   "aliases": [
+    "carotid doppler study",
+    "carotid ultrasound"
+   ]
+  },
+  {
+   "id": "neuro.test.hba1c",
+   "term": "HbA1c",
+   "category": "test",
+   "aliases": [
+    "glycated haemoglobin",
+    "glycated hemoglobin",
+    "hba1c test",
+    "a1c"
+   ]
+  },
+  {
+   "id": "neuro.test.fasting_blood_sugar",
+   "term": "Fasting blood sugar",
+   "category": "test",
+   "aliases": [
+    "FBS",
+    "fasting sugar"
+   ]
+  },
+  {
+   "id": "neuro.test.random_blood_sugar",
+   "term": "Random blood sugar",
+   "category": "test",
+   "aliases": [
+    "RBS"
+   ]
+  },
+  {
+   "id": "neuro.test.vitamin_b12",
+   "term": "Vitamin B12",
+   "category": "test",
+   "aliases": [
+    "B12",
+    "serum B12",
+    "vitamin b12 level",
+    "b12 level"
+   ]
+  },
+  {
+   "id": "neuro.test.vitamin_d",
+   "term": "Vitamin D",
+   "category": "test",
+   "aliases": [
+    "serum vitamin D",
+    "25-OH vitamin D"
+   ]
+  },
+  {
+   "id": "neuro.test.thyroid_profile",
+   "term": "Thyroid profile",
+   "category": "test",
+   "aliases": [
+    "TFT",
+    "thyroid function test",
+    "TSH",
+    "T3 T4 TSH",
+    "thyroid test"
+   ]
+  },
+  {
+   "id": "neuro.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "complete blood picture",
+    "CBP"
+   ]
+  },
+  {
+   "id": "neuro.test.serum_electrolytes",
+   "term": "Serum electrolytes",
+   "category": "test",
+   "aliases": [
+    "electrolytes",
+    "sodium potassium"
+   ]
+  },
+  {
+   "id": "neuro.test.renal_function_test",
+   "term": "Renal function test",
+   "category": "test",
+   "aliases": [
+    "RFT",
+    "kidney function test",
+    "creatinine"
+   ]
+  },
+  {
+   "id": "neuro.test.liver_function_test",
+   "term": "Liver function test",
+   "category": "test",
+   "aliases": [
+    "LFT",
+    "liver function tests"
+   ]
+  },
+  {
+   "id": "neuro.test.lipid_profile",
+   "term": "Lipid profile",
+   "category": "test",
+   "aliases": [
+    "lipid panel",
+    "cholesterol test"
+   ]
+  },
+  {
+   "id": "neuro.test.esr",
+   "term": "ESR",
+   "category": "test",
+   "aliases": [
+    "erythrocyte sedimentation rate"
+   ]
+  },
+  {
+   "id": "neuro.test.crp",
+   "term": "CRP",
+   "category": "test",
+   "aliases": [
+    "C-reactive protein"
+   ]
+  },
+  {
+   "id": "neuro.test.csf_analysis",
+   "term": "CSF analysis",
+   "category": "test",
+   "aliases": [
+    "lumbar puncture",
+    "LP",
+    "spinal tap"
+   ]
+  },
+  {
+   "id": "neuro.test.serum_antiepileptic_drug_level",
+   "term": "Serum antiepileptic drug level",
+   "category": "test",
+   "aliases": [
+    "drug level",
+    "levetiracetam level",
+    "valproate level",
+    "phenytoin level"
+   ]
+  },
+  {
+   "id": "neuro.test.audiometry",
+   "term": "Audiometry",
+   "category": "test",
+   "aliases": [
+    "hearing test",
+    "PTA",
+    "pure tone audiometry"
+   ]
+  },
+  {
+   "id": "neuro.test.fundus_examination",
+   "term": "Fundus examination",
+   "category": "test",
+   "aliases": [
+    "fundoscopy",
+    "fundus"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.stroke",
+   "term": "Stroke",
+   "category": "diagnosis",
+   "aliases": [
+    "CVA",
+    "cerebrovascular accident",
+    "brain attack"
+   ]
+  },
+  {
+   "id": "neuro.diagnosis.facial_palsy",
+   "term": "Facial palsy",
+   "category": "diagnosis",
+   "aliases": [
+    "facial nerve palsy",
+    "facial paralysis"
+   ]
+  },
+  {
+   "id": "neuro.symptom.irritability",
+   "term": "Irritability",
+   "category": "symptom",
+   "aliases": [
+    "irritable",
+    "anger",
+    "angry",
+    "aggression",
+    "aggressive behaviour"
+   ]
+  }
+ ]
+}

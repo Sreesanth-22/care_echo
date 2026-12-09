@@ -60,7 +60,7 @@ async def test_continuous_draft_respects_locked_fields_and_builds_provenance():
     session = MagicMock()
     session.id = uuid.uuid4()
     session.uhid = "UHID-100"
-    session.template_id = "cardiology_initial_assessment"
+    session.template_id = "neurology_initial_assessment"
     session.created_at = None
     session.nurse_transcript = [
         {"segment_id": "nurse_0", "original": "BP 130/80", "translated": "Blood pressure is 130/80"}
@@ -82,7 +82,7 @@ async def test_continuous_draft_respects_locked_fields_and_builds_provenance():
         '"ambiguities": {"spo2": {"message": "SpO2 unclear", "quote": "oxygen ninety..."}}}'
     )
 
-    with patch("services.note_service.get_visit_note", return_value=note), \
+    with patch("services.note_service.get_or_create_note_for_session", return_value=note), \
          patch("services.llm_service.generate", new=AsyncMock(return_value=llm_json)), \
          patch("services.drug_service.get_formulary_drugs", return_value=[]):
         res = await continuous_draft_service.generate_continuous_draft(
@@ -96,3 +96,29 @@ async def test_continuous_draft_respects_locked_fields_and_builds_provenance():
     assert res["source_map"]["pulse"][0]["role"] == "nurse"
     assert res["source_map"]["pulse"][0]["segment_id"] == "nurse_0"
     assert "spo2" in res["ambiguities"]
+
+
+def test_unread_counts_reports_lines_the_draft_never_read():
+    """Lines after the last successful draft cycle are reported per role, so the
+    screen can offer to finish the draft (UAT 2026-12-07: 93 of 212 Jr. lines
+    never reached the form after Stop)."""
+    jr = [{"original": f"line {i}", "translated": f"line {i}"} for i in range(10)]
+    jr.append({"original": "", "translated": ""})   # empty lines are never drafted
+    session = MagicMock(nurse_transcript=[], junior_transcript=jr, transcript=None)
+    note = MagicMock(draft_progress={"junior_doctor": {"upto": 6, "last": "line 5"}})
+    assert continuous_draft_service.unread_counts(session, note) == {"junior_doctor": 4}
+
+    note.draft_progress = {"junior_doctor": {"upto": 10, "last": "line 9"}}
+    assert continuous_draft_service.unread_counts(session, note) == {}
+
+    # Nothing read yet: every line with text is unread
+    note.draft_progress = {}
+    assert continuous_draft_service.unread_counts(session, note) == {"junior_doctor": 10}
+    assert continuous_draft_service.unread_counts(None, note) == {}
+
+
+def test_unread_counts_is_empty_for_a_signed_note():
+    jr = [{"original": "a", "translated": "a"}, {"original": "b", "translated": "b"}]
+    session = MagicMock(nurse_transcript=[], junior_transcript=jr, transcript=None)
+    note = MagicMock(draft_progress={}, status=continuous_draft_service.note_service.SIGNED)
+    assert continuous_draft_service.unread_counts(session, note) == {}

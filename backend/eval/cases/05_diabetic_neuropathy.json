@@ -1,0 +1,166 @@
+{
+  "id": "05_diabetic_neuropathy",
+  "title": "Diabetic neuropathy with three tests ordered",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "junior_doctor": [
+      {
+        "speaker": "2",
+        "original": "ஆறு மாசமா கால் எரியுது டாக்டர், ராத்திரில ரொம்ப அதிகமா இருக்கு.",
+        "translated": "For six months my feet have been burning, doctor, it is much worse at night."
+      },
+      {
+        "speaker": "2",
+        "original": "கால் மரத்து போற மாதிரி இருக்கு, செருப்பு கழண்டா கூட தெரியல.",
+        "translated": "My feet feel numb, I don't even notice when my slipper comes off."
+      },
+      {
+        "speaker": "1",
+        "original": "சுகர் எத்தனை வருஷமா?",
+        "translated": "How many years have you had sugar?"
+      },
+      {
+        "speaker": "2",
+        "original": "பத்து வருஷமா சுகர் இருக்கு. BP இல்ல. கிட்னி பிரச்சனை இல்ல.",
+        "translated": "I have had sugar for ten years. No BP. No kidney problem."
+      },
+      {
+        "speaker": "1",
+        "original": "Ankle reflexes reduced bilaterally, glove and stocking sensory loss.",
+        "translated": "Ankle reflexes reduced bilaterally, glove and stocking sensory loss."
+      }
+    ],
+    "senior_doctor": [
+      {
+        "speaker": "1",
+        "original": "Diabetic peripheral neuropathy.",
+        "translated": "Diabetic peripheral neuropathy."
+      },
+      {
+        "speaker": "1",
+        "original": "Pregalin 75 at night for one month, Nurokind Gold once daily for three months.",
+        "translated": "Pregalin 75 at night for one month, Nurokind Gold once daily for three months."
+      },
+      {
+        "speaker": "1",
+        "original": "HbA1c, vitamin B12 and nerve conduction study பண்ணுங்க.",
+        "translated": "Do HbA1c, vitamin B12 and nerve conduction study."
+      },
+      {
+        "speaker": "1",
+        "original": "கால பார்த்துக்கோங்க, வெறும் கால்ல நடக்காதீங்க. ஒரு மாசத்துல review.",
+        "translated": "Take care of your feet, do not walk barefoot. Review in one month."
+      }
+    ]
+  },
+  "expected": {
+    "dm": true,
+    "ht": false,
+    "renal_diseases": false,
+    "present_complaints": {
+      "mentions": [
+        [
+          "burn"
+        ],
+        [
+          "six months",
+          "6 months"
+        ],
+        [
+          "numb"
+        ],
+        [
+          "night"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "reflex"
+        ],
+        [
+          "glove",
+          "stocking",
+          "sensory"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "neuropathy"
+        ]
+      ]
+    },
+    "tests": [
+      [
+        "hba1c"
+      ],
+      [
+        "b12"
+      ],
+      [
+        "nerve conduction",
+        "ncs"
+      ]
+    ],
+    "medications": [
+      {
+        "drug": [
+          "pregalin",
+          "pregabalin"
+        ],
+        "strength": "75",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "1 month",
+          "one month"
+        ]
+      },
+      {
+        "drug": [
+          "nurokind"
+        ],
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": false,
+        "duration": [
+          "3 months",
+          "three months"
+        ]
+      }
+    ],
+    "review_date": [
+      "1 month",
+      "one month"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "barefoot",
+          "foot",
+          "feet"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "other_history_specify",
+    "past_medications",
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Diabetic peripheral neuropathy",
+    "Burning feet",
+    "Numbness",
+    "HbA1c",
+    "Vitamin B12",
+    "Nerve conduction study"
+  ]
+}

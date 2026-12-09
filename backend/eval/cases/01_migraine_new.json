@@ -1,0 +1,218 @@
+{
+  "id": "01_migraine_new",
+  "title": "New migraine, nurse + junior + senior",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "nurse": [
+      {
+        "speaker": "1",
+        "original": "BP 130/84, pulse 78.",
+        "translated": "BP 130/84, pulse 78."
+      },
+      {
+        "speaker": "1",
+        "original": "Temperature 98.4, SpO2 98 percent.",
+        "translated": "Temperature 98.4, SpO2 98 percent."
+      },
+      {
+        "speaker": "1",
+        "original": "வெயிட் 62 கிலோ, ஹைட் 158.",
+        "translated": "Weight 62 kilos, height 158."
+      },
+      {
+        "speaker": "1",
+        "original": "ஏதாவது மாத்திரை அலர்ஜி இருக்கா?",
+        "translated": "Do you have any allergy to tablets?"
+      },
+      {
+        "speaker": "2",
+        "original": "இல்ல, எதுவும் இல்ல.",
+        "translated": "No, nothing."
+      }
+    ],
+    "junior_doctor": [
+      {
+        "speaker": "1",
+        "original": "சொல்லுங்க, என்ன பிரச்சனை?",
+        "translated": "Tell me, what is the problem?"
+      },
+      {
+        "speaker": "2",
+        "original": "ஒரு வருஷமா தலை வலி இருக்கு டாக்டர், left side மட்டும்.",
+        "translated": "I have had a headache for one year, doctor, only on the left side."
+      },
+      {
+        "speaker": "2",
+        "original": "துடிக்கிற மாதிரி வலிக்கும், மாசத்துக்கு மூணு நாலு தடவை வரும்.",
+        "translated": "It throbs, and it comes three or four times a month."
+      },
+      {
+        "speaker": "2",
+        "original": "வலி வரும்போது வாந்தி வர்ற மாதிரி இருக்கும், லைட் பாத்தா ரொம்ப கஷ்டமா இருக்கும்.",
+        "translated": "When the pain comes I feel like vomiting, and looking at light is very difficult."
+      },
+      {
+        "speaker": "1",
+        "original": "வாந்தி எடுத்திருக்கீங்களா? கை கால் weakness, கண் பார்வை போறது இருக்கா?",
+        "translated": "Have you actually vomited? Any weakness in hands or legs, or loss of vision?"
+      },
+      {
+        "speaker": "2",
+        "original": "இல்ல, அதெல்லாம் இல்ல.",
+        "translated": "No, none of that."
+      },
+      {
+        "speaker": "1",
+        "original": "சுகர், பிபி இருக்கா?",
+        "translated": "Do you have sugar or BP?"
+      },
+      {
+        "speaker": "2",
+        "original": "சுகர் இல்ல, பிபி இல்ல. தைராய்டு இருக்கு, Thyronorm 50 சாப்பிடறேன்.",
+        "translated": "No sugar, no BP. I have thyroid, I take Thyronorm 50."
+      }
+    ],
+    "senior_doctor": [
+      {
+        "speaker": "1",
+        "original": "This looks like migraine without aura.",
+        "translated": "This looks like migraine without aura."
+      },
+      {
+        "speaker": "1",
+        "original": "Start Flunarin 10 mg at night for one month.",
+        "translated": "Start Flunarin 10 mg at night for one month."
+      },
+      {
+        "speaker": "1",
+        "original": "தலைவலி வந்தா மட்டும் Suminat 50 போடுங்க.",
+        "translated": "Take Suminat 50 only when the headache comes."
+      },
+      {
+        "speaker": "1",
+        "original": "சாப்பாடு skip பண்ணாதீங்க, ஒரு headache diary maintain பண்ணுங்க.",
+        "translated": "Don't skip meals, and maintain a headache diary."
+      },
+      {
+        "speaker": "1",
+        "original": "ஒரு மாசம் கழிச்சு review வாங்க.",
+        "translated": "Come for review after one month."
+      }
+    ]
+  },
+  "expected": {
+    "bp": "130/84",
+    "pulse": "78",
+    "temp": "98.4",
+    "spo2": "98",
+    "weight": "62",
+    "height": "158",
+    "drug_allergy": {
+      "answer": false
+    },
+    "dm": false,
+    "ht": false,
+    "thyroid": true,
+    "past_medications": true,
+    "present_complaints": {
+      "mentions": [
+        [
+          "headache"
+        ],
+        [
+          "one year",
+          "1 year"
+        ],
+        [
+          "left"
+        ],
+        [
+          "throb"
+        ],
+        [
+          "vomit",
+          "nausea"
+        ],
+        [
+          "light",
+          "photophobia"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "no weakness",
+          "weakness"
+        ],
+        [
+          "vision",
+          "visual"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "migraine"
+        ]
+      ]
+    },
+    "medications": [
+      {
+        "drug": [
+          "flunarin",
+          "flunarizine"
+        ],
+        "strength": "10",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "1 month",
+          "one month",
+          "30 days"
+        ]
+      },
+      {
+        "drug": [
+          "suminat",
+          "sumatriptan"
+        ],
+        "strength": "50",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": false
+      }
+    ],
+    "review_date": [
+      "1 month",
+      "one month",
+      "4 weeks"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "meal"
+        ],
+        [
+          "diary"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "other_history_specify",
+    "nutritional_assessment_needed",
+    "patient_willing",
+    "bmi"
+  ],
+  "expected_terms": [
+    "Migraine without aura",
+    "Headache",
+    "Photophobia",
+    "Nausea"
+  ]
+}

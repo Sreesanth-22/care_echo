@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Text
+from sqlalchemy import Column, Index, Integer, Text
 from database import Base
 
 
@@ -11,3 +11,7 @@ class FormularyDrug(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     drug_name = Column(Text, nullable=False)
     chemical_name = Column(Text)
+
+    __table_args__ = (
+        Index("uq_formulary_drug_name", "drug_name", unique=True),
+    )

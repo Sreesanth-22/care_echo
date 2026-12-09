@@ -1,0 +1,550 @@
+{
+  "template_id": "orthopedics_initial_assessment",
+  "display_name": "Initial Assessment Record - OPD Orthopedics",
+  "department": "Orthopedics",
+  "consultant": "Dr. Ramesh",
+  "sections": [
+    {
+      "section_id": "vitals",
+      "title": "Vitals",
+      "columns": 6,
+      "fields": [
+        {
+          "key": "temp",
+          "label": "Temp (°F)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned."
+        },
+        {
+          "key": "pulse",
+          "label": "Pulse (bpm)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "rr",
+          "label": "RR (breaths/min)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Respiratory rate, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "bp",
+          "label": "BP (mmHg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "A measured blood pressure reading as systolic/diastolic numbers (e.g. '135/90'), if stated. \"BP\" meaning hypertension (has BP, BP tablets) is history, never a reading: leave this blank for it. Leave blank if no reading is mentioned."
+        },
+        {
+          "key": "height",
+          "label": "Height (cm)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "weight",
+          "label": "Weight (kg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "bmi",
+          "label": "BMI",
+          "type": "radio_group",
+          "options": [
+            "<18.5",
+            ">24.5"
+          ],
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Body mass index band: '<18.5' or '>24.5'. Leave blank if normal or not calculated."
+        }
+      ]
+    },
+    {
+      "section_id": "allergy",
+      "title": "Allergy",
+      "fields": [
+        {
+          "key": "drug_allergy",
+          "label": "History of allergy",
+          "type": "boolean_with_text",
+          "safety_checked": false,
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If allergy was never discussed in this conversation, leave \"answer\" as null and put \"Not discussed\" in \"text\" — do not guess NO from silence."
+        }
+      ]
+    },
+    {
+      "section_id": "past_history",
+      "title": "Nutritional screening",
+      "layout": "answer_board",
+      "fields": [
+        {
+          "key": "metabolic_diseases",
+          "label": "Metabolic Diseases",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Diabetes, thyroid disorder, gout, obesity or another metabolic disease (DM, sugar, thyroid, uric acid). Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "heart_diseases",
+          "label": "Heart Diseases",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Heart disease: CAD, MI, heart failure, valve disease, arrhythmia, stent or bypass. Hypertension alone is not heart disease; put it in Any other specify. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "renal_diseases",
+          "label": "Renal Diseases",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Kidney disease, CKD, renal impairment or dialysis. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "liver_diseases",
+          "label": "Liver Diseases",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Hepatitis, cirrhosis, fatty liver or another liver disease. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "gi_diseases",
+          "label": "Serious GI Diseases",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Serious stomach or bowel disease: peptic ulcer, GI bleed, IBD, malabsorption, major GI surgery. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "pregnancy",
+          "label": "Pregnancy",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Whether the patient is pregnant now. Only for women; null for men or if not discussed. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "past_medications",
+          "label": "Medications",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Currently taking regular medicines. Yes or No. Not discussed: null, never guess No from silence."
+        },
+        {
+          "key": "other_history_specify",
+          "label": "Any other specify",
+          "type": "text",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Any other significant past history: hypertension, asthma, previous fractures or orthopaedic surgery, implants, steroid use, osteoporosis. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "clinical_notes",
+      "title": "Clinical notes",
+      "fields": [
+        {
+          "key": "present_complaints",
+          "drug_check": true,
+          "label": "Present complaints",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "What the patient came in for, in their own words where possible: the pain or problem, which side and joint or part of the body, how long, how it started (fall, accident, sports injury, lifting, no injury), what makes it worse or better, swelling, stiffness, locking, giving way, numbness or tingling. This field owns the presenting problem: nothing written here may be repeated in Findings."
+        },
+        {
+          "key": "findings",
+          "drug_check": true,
+          "label": "Findings (positive and negative)",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "What the doctor found on examination or by asking, both positive and negative: tenderness, swelling, deformity, wasting, range of movement, special tests (e.g. SLR, McMurray, Lachman, drawer test), power, sensation, reflexes, distal pulses, gait, and symptoms the patient denied. Record stated negatives, not only abnormal findings. Never restate the presenting complaint. Do not repeat anything a dedicated field holds (vitals, nutritional screening, medications, tests)."
+        },
+        {
+          "key": "provisional_diagnosis",
+          "drug_check": true,
+          "label": "Provisional diagnosis",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Provisional diagnosis is the doctor's current suspected condition, not a confirmed diagnosis. Do not invent a firmer diagnosis than the doctor voiced."
+        }
+      ]
+    },
+    {
+      "section_id": "ortho_exam",
+      "title": "Ortho examination",
+      "fields": [
+        {
+          "key": "side",
+          "label": "Side",
+          "type": "radio_group",
+          "options": [
+            "Left",
+            "Right",
+            "Both"
+          ],
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Side of the problem if stated: Left, Right or Both (bilateral). Null if not stated or not a limb/side problem (e.g. back)."
+        },
+        {
+          "key": "site",
+          "label": "Site (joint / region)",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Joint or region involved, e.g. 'knee', 'shoulder', 'lumbar spine', 'wrist'. Blank if not stated."
+        },
+        {
+          "key": "mechanism_of_injury",
+          "label": "Mechanism of injury",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "How the injury happened if there was one: fall, road traffic accident (RTA), sports, twisting, lifting, assault. 'No injury' if the patient said there was none. Blank if not discussed."
+        },
+        {
+          "key": "pain_score",
+          "label": "Pain score (0-10)",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Pain score as a number from 0 to 10 if the patient or doctor stated one. Blank if not stated; never estimate."
+        },
+        {
+          "key": "range_of_movement",
+          "label": "Range of movement",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Range of movement as stated, e.g. 'knee flexion 0-90, painful', 'shoulder abduction restricted'. Blank if not examined."
+        },
+        {
+          "key": "neurovascular_status",
+          "label": "Neurovascular status",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Distal pulses, sensation and movement below the injury, e.g. 'distal pulses felt, sensation intact'. Blank if not checked."
+        }
+      ]
+    },
+    {
+      "section_id": "nutritional_assessment_need",
+      "title": "Nutritional Assessment",
+      "fields": [
+        {
+          "key": "nutritional_assessment_needed",
+          "label": "Is full nutritional assessment needed?",
+          "type": "boolean",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Whether full nutritional assessment is needed: Yes or No."
+        },
+        {
+          "key": "patient_willing",
+          "label": "If patient willing",
+          "type": "boolean",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Whether patient is willing for nutritional assessment: Yes or No."
+        }
+      ]
+    },
+    {
+      "section_id": "investigations",
+      "title": "Suggested investigation",
+      "fields": [
+        {
+          "key": "investigations",
+          "label": "Investigations",
+          "type": "checkbox_group",
+          "options": [
+            "ECG",
+            "CT",
+            "ECHO",
+            "MRI",
+            "USG",
+            "BMD",
+            "X-Ray",
+            "Mammogram"
+          ],
+          "vocab_domain": "investigation",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Only these 8 options, if ordered: ECG, CT, ECHO, MRI, USG, BMD, X-Ray, Mammogram. Any X-ray of any part (X-ray knee, X-ray LS spine) ticks X-Ray; any MRI ticks MRI; DEXA or bone density ticks BMD; ultrasound ticks USG. Only include an option if the doctor firmly ordered it now. Every test ticked here must also appear in Tests below, with the body part."
+        }
+      ]
+    },
+    {
+      "section_id": "tests",
+      "title": "Blood investigations / other tests",
+      "fields": [
+        {
+          "key": "tests",
+          "label": "Blood investigations / other tests",
+          "type": "list",
+          "line_format": "Test name",
+          "line_example": "Ex: X-Ray right knee AP/lateral",
+          "force_one_per_line": true,
+          "vocab_domain": "test",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Every test the doctor ordered, without exception, one per line, with the body part and side for imaging (e.g. 'X-Ray right knee AP/lateral', 'MRI LS spine'). Blood tests too (CBC, ESR, CRP, uric acid, vitamin D, RA factor). This is the complete list: include the ones also ticked in Investigations above."
+        }
+      ]
+    },
+    {
+      "section_id": "referral",
+      "title": "Consultants / Referral",
+      "fields": [
+        {
+          "key": "referred_to",
+          "label": "Referred to",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Department or doctor the patient is referred to (e.g. 'Physiotherapy', 'Rheumatology', 'Dr. X, Neurosurgery'). Blank if no referral."
+        }
+      ]
+    },
+    {
+      "section_id": "medications",
+      "title": "Treatment: drugs as per prescription",
+      "fields": [
+        {
+          "key": "medications",
+          "label": "Medications",
+          "type": "list",
+          "vocab_domain": "medication",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "item_fields": [
+            {
+              "key": "drug",
+              "label": "Drug with dosage",
+              "example": "Tab. Aceclofenac 100mg",
+              "vocab_domain": "medication"
+            },
+            {
+              "key": "morning",
+              "label": "Morning",
+              "type": "boolean"
+            },
+            {
+              "key": "afternoon",
+              "label": "Afternoon",
+              "type": "boolean"
+            },
+            {
+              "key": "evening",
+              "label": "Evening",
+              "type": "boolean"
+            },
+            {
+              "key": "night",
+              "label": "Night",
+              "type": "boolean"
+            },
+            {
+              "key": "duration",
+              "label": "Duration",
+              "example": "5 days"
+            }
+          ],
+          "instructions": "'drug': name + dose as on a prescription in English/Latin script. Spell it as heard, even if imperfect. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true ONLY if the doctor explicitly said evening; false otherwise, including for TID. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID / thrice daily / three times a day -> morning=true, afternoon=true, night=true, evening=false (at this hospital the third dose is at NIGHT, never evening); QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month', '2 weeks') or empty string '' if not specified. [] if no drug prescribed."
+        }
+      ]
+    },
+    {
+      "section_id": "treatment_plan",
+      "title": "Treatment: admission",
+      "fields": [
+        {
+          "key": "admission",
+          "label": "Admission",
+          "type": "boolean",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "YES only if the doctor said the patient is to be admitted (e.g. for surgery); NO only if admission was explicitly ruled out. Not mentioned: null."
+        },
+        {
+          "key": "admission_reason",
+          "label": "Reason for admission",
+          "type": "text",
+          "show_when": {
+            "field": "admission",
+            "equals": "YES"
+          },
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Blank if admission was not mentioned or no reason was stated."
+        },
+        {
+          "key": "admission_type",
+          "label": "Type of admission",
+          "type": "radio_group",
+          "options": [
+            "Ward",
+            "ICU",
+            "Observation"
+          ],
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "show_when": {
+            "field": "admission",
+            "equals": "YES"
+          },
+          "instructions": "Only when admission is YES and the type was stated. Otherwise null."
+        }
+      ]
+    },
+    {
+      "section_id": "instructions",
+      "title": "Any other instructions",
+      "fields": [
+        {
+          "key": "review_date",
+          "label": "Review on",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Structured follow-up / review date or timeframe stated by the doctor (e.g. '15 days', '1 month', '2026-12-15'). Null if not stated."
+        },
+        {
+          "key": "other_instructions",
+          "drug_check": true,
+          "label": "Any other instructions",
+          "type": "textarea",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Advice to the patient that no other field holds: rest, splint or brace use, weight-bearing status, physiotherapy exercises, ice or heat, warning signs. Blank if none."
+        }
+      ]
+    }
+  ]
+}

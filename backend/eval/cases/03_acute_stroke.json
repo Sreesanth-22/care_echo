@@ -1,0 +1,186 @@
+{
+  "id": "03_acute_stroke",
+  "title": "Acute stroke needing ICU admission",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "nurse": [
+      {
+        "speaker": "1",
+        "original": "BP 180/100, pulse 92, SpO2 96.",
+        "translated": "BP 180/100, pulse 92, SpO2 96."
+      },
+      {
+        "speaker": "1",
+        "original": "மருந்து அலர்ஜி ஏதாவது இருக்கா?",
+        "translated": "Any drug allergy?"
+      },
+      {
+        "speaker": "3",
+        "original": "Sulpha மாத்திரைக்கு அலர்ஜி இருக்கு.",
+        "translated": "He is allergic to sulpha tablets."
+      }
+    ],
+    "senior_doctor": [
+      {
+        "speaker": "3",
+        "original": "காலையில இருந்து வலது கை தூக்க முடியல, பேச்சு குழறுது.",
+        "translated": "Since morning he cannot lift his right hand, and his speech is slurred."
+      },
+      {
+        "speaker": "1",
+        "original": "எத்தனை மணிக்கு ஆரம்பிச்சது?",
+        "translated": "At what time did it start?"
+      },
+      {
+        "speaker": "3",
+        "original": "மூணு மணி நேரம் ஆச்சு.",
+        "translated": "It has been three hours."
+      },
+      {
+        "speaker": "1",
+        "original": "சுகர், BP இருக்கா? Heart problem?",
+        "translated": "Is there sugar or BP? Heart problem?"
+      },
+      {
+        "speaker": "3",
+        "original": "சுகர், BP ரெண்டும் இருக்கு. Heart problem இல்ல.",
+        "translated": "He has both sugar and BP. No heart problem."
+      },
+      {
+        "speaker": "1",
+        "original": "Right upper limb power 3 by 5, right facial deviation present.",
+        "translated": "Right upper limb power 3 by 5, right facial deviation present."
+      },
+      {
+        "speaker": "1",
+        "original": "Likely acute ischemic stroke, left MCA territory.",
+        "translated": "Likely acute ischemic stroke, left MCA territory."
+      },
+      {
+        "speaker": "1",
+        "original": "Urgent CT brain and ECG. Admit in ICU for stroke monitoring.",
+        "translated": "Urgent CT brain and ECG. Admit in ICU for stroke monitoring."
+      },
+      {
+        "speaker": "1",
+        "original": "Ecosprin 150 once daily, Atorva 40 at night.",
+        "translated": "Ecosprin 150 once daily, Atorva 40 at night."
+      }
+    ]
+  },
+  "expected": {
+    "bp": "180/100",
+    "pulse": "92",
+    "spo2": "96",
+    "drug_allergy": {
+      "answer": true,
+      "details_mentions": [
+        [
+          "sulpha",
+          "sulfa"
+        ]
+      ]
+    },
+    "dm": true,
+    "ht": true,
+    "cardiac_diseases": false,
+    "present_complaints": {
+      "mentions": [
+        [
+          "right"
+        ],
+        [
+          "hand",
+          "arm",
+          "limb"
+        ],
+        [
+          "speech",
+          "slurred"
+        ],
+        [
+          "three hours",
+          "3 hours"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "power",
+          "3/5",
+          "3 by 5"
+        ],
+        [
+          "facial"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "stroke",
+          "ischemic"
+        ]
+      ]
+    },
+    "investigations": [
+      "CT",
+      "ECG"
+    ],
+    "tests": [
+      [
+        "ct"
+      ],
+      [
+        "ecg"
+      ]
+    ],
+    "admission": true,
+    "admission_type": "ICU",
+    "admission_reason": {
+      "mentions": [
+        [
+          "stroke"
+        ]
+      ]
+    },
+    "medications": [
+      {
+        "drug": [
+          "ecosprin",
+          "aspirin"
+        ],
+        "strength": "150",
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": false
+      },
+      {
+        "drug": [
+          "atorva",
+          "atorvastatin"
+        ],
+        "strength": "40",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": true
+      }
+    ]
+  },
+  "optional": [
+    "other_history_specify",
+    "past_medications",
+    "other_instructions",
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Ischaemic stroke",
+    "Slurred speech",
+    "CT brain",
+    "ECG"
+  ]
+}

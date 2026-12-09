@@ -10,24 +10,32 @@ configured for -- about 1.9 MB per minute, which is why it is transcoded to Opus
 once the session ends: ~10x smaller, and a .pcm file has no header, so nothing
 can play it.
 
-Layout is date first, session last:
+Layout is date first, then one file per recording:
 
-    <AUDIO_DIR>/2026/08/31/<session_id>.opus
+    <AUDIO_DIR>/2026/08/31/<session_id>_<role>_t<take>_<HHMMSS>_<tag>.opus
+    <AUDIO_DIR>/2026/08/31/<session_id>_<role>_t<take>_full_<HHMMSS>_<tag>.opus
 
-so that deleting old audio is "remove one day's folder" rather than stat-ing
-every file, and no single directory grows to a size Windows struggles to list.
+`take` is the browser's id for one recording (Start to Stop). A network drop
+splits a recording into several live pieces with the same take id; the "full"
+file is the browser's own copy of the whole recording, uploaded at Stop.
+
+so no single directory grows to a size Windows struggles to list.
+
+Audio is never deleted by the app: every recording is kept, as the hospital's
+dataset. There is no retention window (it was removed on 8 Dec 2026). Back up
+AUDIO_DIR together with the database.
 """
 
 import asyncio
 import logging
 import subprocess
-import shutil
-from datetime import date, timedelta
+import uuid
+from datetime import date, datetime
 from pathlib import Path
 from fastapi import Request
 from fastapi.responses import FileResponse, Response, StreamingResponse
 
-from config import AUDIO_DIR, AUDIO_RETENTION_DAYS, FFMPEG_BIN
+from config import AUDIO_DIR, FFMPEG_BIN
 
 logger = logging.getLogger(__name__)
 
@@ -40,12 +48,23 @@ def _day_dir(when: date = None) -> Path:
     return AUDIO_DIR / f"{when or date.today():%Y/%m/%d}"
 
 
-def open_recording(session_id: str, suffix: str = "") -> tuple[Path, object]:
-    """Create the raw file and hand back an open handle to append chunks to."""
-    filename = f"{session_id}_{suffix}.pcm" if suffix else f"{session_id}.pcm"
-    path = _day_dir() / filename
+def _stem(session_id: str, suffix: str = "", take: str = "") -> str:
+    stem = f"{session_id}_{suffix}" if suffix else f"{session_id}"
+    return f"{stem}_t{take}" if take else stem
+
+
+def open_recording(session_id: str, suffix: str = "", take: str = "") -> tuple[Path, object]:
+    """Create a new raw file and hand back an open handle to append chunks to.
+
+    Every connection gets its own file (time + a random tag in the name), opened
+    with "xb" so an existing recording can never be overwritten: a second Start
+    for the same role, or a reconnect mid-recording, used to reopen
+    <session>_<role>.pcm and wipe what was recorded before.
+    """
+    stamp = f"{datetime.now():%H%M%S}_{uuid.uuid4().hex[:6]}"
+    path = _day_dir() / f"{_stem(session_id, suffix, take)}_{stamp}.pcm"
     path.parent.mkdir(parents=True, exist_ok=True)
-    return path, open(path, "wb")
+    return path, open(path, "xb")
 
 
 def save_batch_audio(session_id: str, audio_bytes: bytes, ext: str = "wav") -> Path:
@@ -57,6 +76,42 @@ def save_batch_audio(session_id: str, audio_bytes: bytes, ext: str = "wav") -> P
         f.write(audio_bytes)
     logger.info("Batch audio archived: %s (%.2f MB)", out_path.name, len(audio_bytes) / 1e6)
     return out_path
+
+
+def keep_upload(session_id: str, audio_bytes: bytes, suffix: str = "",
+                take: str = "", ext: str = "wav") -> Path:
+    """Keep the browser's copy of a whole recording, sent at Stop.
+
+    The live pieces miss whatever was said while the connection was down for
+    longer than the browser could hold it; this copy has all of it. Written to
+    a new file (never overwriting), then turned into Opus when ffmpeg can.
+    Blocking: call it in a worker thread.
+    """
+    ext = (ext or "wav").lower()
+    if not ext.isalnum():
+        ext = "bin"
+    stamp = f"{datetime.now():%H%M%S}_{uuid.uuid4().hex[:6]}"
+    path = _day_dir() / f"{_stem(session_id, suffix, take)}_full_{stamp}.{ext}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "xb") as f:
+        f.write(audio_bytes)
+    if ext != "wav":
+        return path
+    opus_path = path.with_suffix(".opus")
+    command = [FFMPEG_BIN, "-hide_banner", "-loglevel", "error", "-n",
+               "-i", str(path), "-c:a", "libopus", "-b:a", OPUS_BITRATE, str(opus_path)]
+    try:
+        process = subprocess.run(command, capture_output=True, check=False)
+    except FileNotFoundError:
+        logger.error("ffmpeg not found (%s) - keeping WAV at %s", FFMPEG_BIN, path)
+        return path
+    if process.returncode != 0:
+        logger.error("ffmpeg failed on upload (%s): %s", process.returncode,
+                     process.stderr.decode(errors="replace")[:400])
+        return path
+    path.unlink(missing_ok=True)
+    logger.info("Full recording kept: %s", opus_path.name)
+    return opus_path
 
 
 async def finalize(pcm_path: Path) -> Path | None:
@@ -113,27 +168,6 @@ def is_inside_archive(path: Path) -> bool:
         return AUDIO_DIR.resolve() in path.resolve().parents
     except OSError:
         return False
-
-
-def purge_expired(days: int = None) -> list[Path]:
-    """Delete day folders past the retention window. Returns what was removed.
-
-    Deliberately a plain function with no scheduling of its own: it belongs in a
-    task that can be monitored, not inside the API process where a silent
-    failure looks like nothing happening.
-    """
-    cutoff = date.today() - timedelta(days=days if days is not None else AUDIO_RETENTION_DAYS)
-    removed = []
-    for day_dir in sorted(AUDIO_DIR.glob("[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]")):
-        year, month, day = day_dir.parts[-3:]
-        try:
-            when = date(int(year), int(month), int(day))
-        except ValueError:
-            continue
-        if when < cutoff:
-            shutil.rmtree(day_dir, ignore_errors=True)
-            removed.append(day_dir)
-    return removed
 
 
 def _parse_byte_range(range_header: str, file_size: int) -> tuple[int, int] | None:

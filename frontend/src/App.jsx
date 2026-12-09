@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import DashboardPage from "./pages/DashboardPage";
 import ConsultationPage from "./pages/ConsultationPage";
+import DepartmentsPage from "./pages/DepartmentsPage";
+import { departmentById, departmentForTemplate } from "./config";
 
 function parseRoute() {
   const path = window.location.pathname || "/";
@@ -17,9 +19,9 @@ function parseRoute() {
       initialParams: {
         uhid: emrUhid,
         template_id: emrTemplate,
-        username: params.get("username") || "Dr. Sumathi S",
+        username: params.get("username") || departmentForTemplate(emrTemplate).consultant,
         role: params.get("role") || "SENIOR_DOCTOR",
-        department: params.get("dept") || "Cardiology",
+        department: params.get("dept") || departmentForTemplate(emrTemplate).name,
         patient_name: params.get("name") || "",
       },
     };
@@ -31,23 +33,28 @@ function parseRoute() {
       return {
         page: "consultation",
         sessionId: null,
-        templateId: params.get("template") || "cardiology_initial_assessment",
+        templateId: params.get("template") || "neurology_initial_assessment",
         initialParams: {
           uhid: params.get("uhid") || "",
           patient_name: params.get("name") || "",
-          template_id: params.get("template") || "cardiology_initial_assessment",
+          template_id: params.get("template") || "neurology_initial_assessment",
         },
       };
     }
     return {
       page: "consultation",
       sessionId: seg,
-      templateId: params.get("template") || "cardiology_initial_assessment",
+      templateId: params.get("template") || "neurology_initial_assessment",
       initialParams: {},
     };
   }
 
-  return { page: "dashboard" };
+  if (path.startsWith("/dept/")) {
+    const dept = departmentById(path.replace("/dept/", "").split("/")[0]);
+    if (dept) return { page: "dashboard", department: dept };
+  }
+
+  return { page: "departments" };
 }
 
 export default function App() {
@@ -64,15 +71,24 @@ export default function App() {
     setRoute(parseRoute());
   }, []);
 
-  const handleAddPatient = (templateId = "cardiology_initial_assessment") => {
+  const handleAddPatient = (templateId) => {
     navigate(`/consultation/new?template=${encodeURIComponent(templateId)}`);
+  };
+
+  const handleOpenDepartment = (dept) => {
+    navigate(`/dept/${encodeURIComponent(dept.id)}`);
   };
 
   const handleOpenSession = (session) => {
     navigate(`/consultation/${encodeURIComponent(session.id)}`);
   };
 
-  const handleBackToDashboard = () => {
+  // Back from a consultation goes to that form's department dashboard.
+  const handleBackToDashboard = (templateId) => {
+    navigate(`/dept/${encodeURIComponent(departmentForTemplate(templateId || route.templateId).id)}`);
+  };
+
+  const handleBackToDepartments = () => {
     navigate("/");
   };
 
@@ -92,10 +108,17 @@ export default function App() {
     );
   }
 
-  return (
-    <DashboardPage
-      onAddPatient={handleAddPatient}
-      onOpenSession={handleOpenSession}
-    />
-  );
+  if (route.page === "dashboard") {
+    return (
+      <DashboardPage
+        key={route.department.id}
+        department={route.department}
+        onAddPatient={handleAddPatient}
+        onOpenSession={handleOpenSession}
+        onBackToDepartments={handleBackToDepartments}
+      />
+    );
+  }
+
+  return <DepartmentsPage onOpenDepartment={handleOpenDepartment} />;
 }

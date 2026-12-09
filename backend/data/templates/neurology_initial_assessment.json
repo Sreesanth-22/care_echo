@@ -1,20 +1,21 @@
 {
-  "template_id": "cardiology_initial_assessment",
+  "template_id": "neurology_initial_assessment",
   "display_name": "Initial Assessment Record - Neurology",
+  "department": "Neurology",
   "sections": [
     {
       "section_id": "vitals",
       "title": "Vitals",
       "columns": 6,
       "fields": [
-        { "key": "temp", "label": "Temp (°F)", "type": "text", "roles": ["NURSE"], "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned." },
-        { "key": "pulse", "label": "Pulse (bpm)", "type": "text", "roles": ["NURSE"], "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned." },
-        { "key": "rr", "label": "RR (breaths/min)", "type": "text", "roles": ["NURSE"], "instructions": "Respiratory rate, if stated. Leave blank if not mentioned." },
-        { "key": "bp", "label": "BP (mmHg)", "type": "text", "roles": ["NURSE"], "instructions": "Blood pressure as systolic/diastolic (e.g. '135/90'), if stated. Leave blank if not mentioned." },
-        { "key": "spo2", "label": "SpO2 (%)", "type": "text", "roles": ["NURSE"], "instructions": "Oxygen saturation, if stated. Leave blank if not mentioned." },
-        { "key": "height", "label": "Height (cm)", "type": "text", "roles": ["NURSE"], "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned." },
-        { "key": "weight", "label": "Weight (kg)", "type": "text", "roles": ["NURSE"], "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned." },
-        { "key": "bmi", "label": "BMI", "type": "radio_group", "options": ["<18", ">24.5"], "roles": ["NURSE"], "instructions": "Body mass index: '<18' or '>24.5'. Leave blank if normal or not calculated." }
+        { "key": "temp", "label": "Temp (°F)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned." },
+        { "key": "pulse", "label": "Pulse (bpm)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned." },
+        { "key": "rr", "label": "RR (breaths/min)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Respiratory rate, if stated. Leave blank if not mentioned." },
+        { "key": "bp", "label": "BP (mmHg)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "A measured blood pressure reading as systolic/diastolic numbers (e.g. '135/90'), if stated. \"BP\" meaning hypertension (has BP, BP tablets) is history, never a reading: leave this blank for it. Leave blank if no reading is mentioned." },
+        { "key": "spo2", "label": "SpO2 (%)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Oxygen saturation, if stated. Leave blank if not mentioned." },
+        { "key": "height", "label": "Height (cm)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned." },
+        { "key": "weight", "label": "Weight (kg)", "type": "text", "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned." },
+        { "key": "bmi", "label": "BMI", "type": "radio_group", "options": ["<18", ">24.5"], "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"], "instructions": "Body mass index: '<18' or '>24.5'. Leave blank if normal or not calculated." }
       ]
     },
     {
@@ -23,8 +24,8 @@
       "fields": [
         {
           "key": "drug_allergy", "label": "Allergy", "type": "boolean_with_text",
-          "safety_checked": false, "roles": ["NURSE"],
-          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If the nurse and patient never discussed allergy at all, leave \"answer\" as null and put \"Not discussed\" in \"text\" — do not guess NO from silence."
+          "safety_checked": false, "roles": ["NURSE", "JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If allergy was never discussed in this conversation, leave \"answer\" as null and put \"Not discussed\" in \"text\" — do not guess NO from silence."
         }
       ]
     },
@@ -101,7 +102,7 @@
             { "key": "night", "label": "Night", "type": "boolean" },
             { "key": "duration", "label": "Duration", "example": "5 days" }
           ],
-          "instructions": "'drug': name + dose as on a prescription in English/Latin script. Spell it as heard, even if imperfect. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true if prescribed for evening, false if not specified. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID -> morning=true, afternoon=true, night=true; QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month', '2 weeks') or empty string '' if not specified. [] if no drug prescribed."
+          "instructions": "'drug': name + dose as on a prescription in English/Latin script. Spell it as heard, even if imperfect. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true ONLY if the doctor explicitly said evening; false otherwise, including for TID. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID / thrice daily / three times a day -> morning=true, afternoon=true, night=true, evening=false (at this hospital the third dose is at NIGHT, never evening); QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month', '2 weeks') or empty string '' if not specified. [] if no drug prescribed."
         }
       ]
     },

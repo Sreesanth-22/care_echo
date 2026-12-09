@@ -1,0 +1,110 @@
+{
+  "id": "04_parkinsons_followup",
+  "title": "Parkinson's follow-up, improved, new constipation",
+  "template_id": "neurology_reassessment_opd",
+  "transcripts": {
+    "senior_doctor": [
+      {
+        "speaker": "1",
+        "original": "எப்படி இருக்கீங்க? நடுக்கம் எப்படி இருக்கு?",
+        "translated": "How are you? How is the tremor?"
+      },
+      {
+        "speaker": "2",
+        "original": "கை நடுக்கம் நல்லா குறைஞ்சிருக்கு டாக்டர். நடக்கவும் கொஞ்சம் easy-ஆ இருக்கு.",
+        "translated": "The hand tremor has reduced a lot, doctor. Walking is also a little easier."
+      },
+      {
+        "speaker": "2",
+        "original": "ஆனா ரெண்டு வாரமா மலச்சிக்கல் இருக்கு.",
+        "translated": "But for two weeks I have had constipation."
+      },
+      {
+        "speaker": "1",
+        "original": "Mild rigidity in both upper limbs, gait is slow but steady.",
+        "translated": "Mild rigidity in both upper limbs, gait is slow but steady."
+      },
+      {
+        "speaker": "1",
+        "original": "Continue Syndopa Plus three times a day, Pacitane 2 mg twice daily.",
+        "translated": "Continue Syndopa Plus three times a day, Pacitane 2 mg twice daily."
+      },
+      {
+        "speaker": "1",
+        "original": "தண்ணி நிறைய குடிங்க, keerai, பழம் சாப்பிடுங்க.",
+        "translated": "Drink plenty of water, eat greens and fruits."
+      },
+      {
+        "speaker": "1",
+        "original": "ரெண்டு மாசம் கழிச்சு வாங்க.",
+        "translated": "Come after two months."
+      }
+    ]
+  },
+  "expected": {
+    "patient_improved": true,
+    "new_complaints_diagnosis": {
+      "mentions": [
+        [
+          "constipation"
+        ]
+      ]
+    },
+    "signs_and_symptoms": {
+      "mentions": [
+        [
+          "rigidity"
+        ],
+        [
+          "gait"
+        ]
+      ]
+    },
+    "medications": [
+      {
+        "drug": [
+          "syndopa"
+        ],
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "night": true
+      },
+      {
+        "drug": [
+          "pacitane",
+          "trihexyphenidyl"
+        ],
+        "strength": "2",
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": true
+      }
+    ],
+    "review_date": [
+      "2 months",
+      "two months",
+      "8 weeks"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "water",
+          "fluid"
+        ],
+        [
+          "fruit",
+          "green",
+          "fibre",
+          "fiber"
+        ]
+      ]
+    }
+  },
+  "optional": [],
+  "expected_terms": [
+    "Constipation",
+    "Rigidity"
+  ]
+}

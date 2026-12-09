@@ -112,7 +112,7 @@ def test_custom_realtime_asr_provider_plug_and_play():
 
     register_realtime_asr("mock_rt", MockRealtimeProvider)
     provider = get_realtime_asr("mock_rt")
-    sess = provider.create_session(ASRSessionConfig(department="Cardiology"))
+    sess = provider.create_session(ASRSessionConfig(department="Neurology"))
 
     async def _run():
         await sess.connect()

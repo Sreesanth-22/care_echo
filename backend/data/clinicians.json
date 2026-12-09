@@ -2,13 +2,13 @@
   {
     "clinician_id": 4501,
     "name": "VELONI S",
-    "designation": "Senior Consultant, Cardiology",
+    "designation": "Senior Consultant, Neurology",
     "signature_file": "veloni-s.png"
   },
   {
     "clinician_id": 4502,
     "name": "ABITHA S",
-    "designation": "Junior Resident, Cardiology",
+    "designation": "Junior Resident, Neurology",
     "signature_file": "abitha-s.png"
   },
   {
@@ -20,19 +20,44 @@
   {
     "clinician_id": 4182,
     "name": "SUMATHI S",
-    "designation": "Consultant Cardiologist",
+    "display_name": "Dr. Sumathi",
+    "aliases": [
+      "Dr. Sumathi",
+      "Dr. Sumathi S"
+    ],
+    "designation": "Consultant Neurologist",
     "signature_file": "sumathi-s.png"
   },
   {
     "clinician_id": 4311,
     "name": "VIGNESH S",
-    "designation": "Junior Resident, Cardiology",
+    "designation": "Junior Resident, Neurology",
     "signature_file": "vignesh-s.png"
   },
   {
     "clinician_id": 4402,
     "name": "PRIYA R",
     "designation": "Staff Nurse",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9101,
+    "name": "LATHA",
+    "display_name": "Dr. Latha",
+    "aliases": [
+      "Dr. Latha"
+    ],
+    "designation": "Consultant Nephrologist",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9201,
+    "name": "RAMESH",
+    "display_name": "Dr. Ramesh",
+    "aliases": [
+      "Dr. Ramesh"
+    ],
+    "designation": "Consultant Orthopaedic Surgeon",
     "signature_file": ""
   }
 ]

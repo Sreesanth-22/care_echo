@@ -4,10 +4,10 @@ boxed sections, a patient block at the top, tick boxes for yes/no answers and
 the senior doctor's signature along the bottom.
 
 It is still driven by the template the form was built from. The sections the
-cardiology form lays out in a special way (vitals, allergy, cardiac history with
+neurology form lays out in a special way (vitals, allergy, cardiac history with
 the clinical notes beside it, investigations, medications) are matched by
-`section_id`; any other section is drawn as a plain box, field by field, so a
-new template still prints.
+`section_id`, and the Orthopedics form reuses them; any other section is drawn
+as a plain box, field by field, so a new template still prints.
 """
 
 import io
@@ -15,6 +15,8 @@ import logging
 import re
 from datetime import date, datetime
 from pathlib import Path
+
+from services import clock
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -86,11 +88,10 @@ def _format(field: dict, value) -> list[str]:
         return [", ".join(str(v) for v in value)] if value else []
 
     if isinstance(value, dict):                     # boolean_with_date / _text
-        answer = value.get("answer")
-        extra = value.get("date") or value.get("text")
+        answer, extra = _answer(value)
         if not answer and not extra:
             return []
-        return [f"{answer or '—'}" + (f" ({extra})" if extra else "")]
+        return [f"{answer.title() if answer else '—'}" + (f" ({extra})" if extra else "")]
 
     return [str(value)]
 
@@ -189,11 +190,18 @@ def _checkbox(pdf, x, baseline, checked, size=3 * mm):
 
 
 def _answer(value) -> tuple[str | None, str]:
-    """A boolean field's stored value as (YES | NO | None, the date or text beside it)."""
+    """A boolean field's stored value as (YES | NO | None, the date or text beside it).
+    The form and the live draft store true/false and {answer, details}; older
+    notes used "YES"/"NO" and "text". All of them read the same here."""
     if isinstance(value, dict):
-        answer, extra = value.get("answer"), value.get("date") or value.get("text") or ""
+        answer = value.get("answer")
+        extra = value.get("date") or value.get("details") or value.get("text") or ""
     else:
         answer, extra = value, ""
+    if answer is True:
+        answer = "YES"
+    elif answer is False:
+        answer = "NO"
     answer = str(answer).strip().upper() if answer else None
     return (answer if answer in ("YES", "NO") else None), str(extra).strip()
 
@@ -302,9 +310,9 @@ def _stack(rows):
 
 # ------------------------------------------------------------------- the blocks
 
-def _header_block(title, note, name, age, sex):
+def _header_block(title, note, name, age, sex, consultant=None):
     stamp = note.created_at
-    date_text = (note.visit_date or date.today()).strftime("%d %b %Y")
+    date_text = (note.visit_date or clock.today()).strftime("%d %b %Y")
     sexes = {"M": "Male", "F": "Female"}
     rows = [
         ("Name", name or "—"),
@@ -314,7 +322,9 @@ def _header_block(title, note, name, age, sex):
         ("Date", date_text),
         ("Time", stamp.strftime("%H:%M") if stamp else "—"),
     ]
-    height = 28 * mm
+    if consultant:
+        rows.append(("Consultant", consultant))
+    height = (28 if len(rows) <= 6 else 32) * mm
     logo_w, info_w = 26 * mm, 66 * mm
 
     def draw(pdf, x, top, w, h):
@@ -356,21 +366,32 @@ def _vitals_block(section, values):
         elif value:
             vitals.append((*_name_unit(f.get("label", f["key"])), value))
 
-    vitals_w = WIDTH * 0.52
+    has_nutrition = bool(nutrition)
+    vitals_w = WIDTH * 0.52 if has_nutrition else WIDTH
+    bmi_field = nutrition.get("bmi", ({}, ""))[0] or {}
+    bmi_options = [str(o) for o in bmi_field.get("options") or ["<18", ">24.5"]]
+    low = next((o for o in bmi_options if o.strip().startswith("<")), None)
+    high = next((o for o in bmi_options if o.strip().startswith(">")), None)
+
+    def _limit(option):
+        return float(re.sub(r"[<>\s]", "", option))
 
     def vitals_body(pdf, x, top, w):
         if not vitals:
             _text(pdf, x, top - ROW * 0.7, "Not recorded", FONT, BODY, 0.55)
             return
-        col = w / 2
+        col = w / (2 if has_nutrition else 3)
         for i, (name, unit, value) in enumerate(vitals):
-            cx, base = x + (i % 2) * col, top - ROW * (i // 2 + 0.7)
+            per = 2 if has_nutrition else 3
+            cx, base = x + (i % per) * col, top - ROW * (i // per + 0.7)
             _text(pdf, cx, base, f"{name}:", FONT, BODY, 0.35)
             _text(pdf, cx + pdfmetrics.stringWidth(f"{name}: ", FONT, BODY), base,
                   f"{value} {unit}".strip(), FONT_BOLD, BODY)
 
-    v_rows = max(2, (len(vitals) + 1) // 2)
+    v_rows = max(2, (len(vitals) + 1) // 2) if has_nutrition else max(1, -(-len(vitals) // 3))
     left = _titled("Vitals", v_rows * ROW, vitals_body)
+    if not has_nutrition:
+        return left
 
     def part(key):
         f, value = nutrition.get(key, (None, ""))
@@ -388,10 +409,10 @@ def _vitals_block(section, values):
             if h_num > 0 and w_num > 0:
                 h_m = h_num / 100.0 if h_num > 30 else h_num
                 calc_bmi = w_num / (h_m * h_m)
-                if calc_bmi < 18:
-                    bmi_val = "<18"
-                elif calc_bmi > 24.5:
-                    bmi_val = ">24.5"
+                if low and calc_bmi < _limit(low):
+                    bmi_val = low
+                elif high and calc_bmi > _limit(high):
+                    bmi_val = high
         except (ValueError, TypeError):
             pass
 
@@ -409,10 +430,13 @@ def _vitals_block(section, values):
 
         base2 = top - ROW * 1.7
         _text(pdf, x, base2, "BMI:", FONT_BOLD, SMALL, 0.25)
-        bx1 = _checkbox(pdf, x + 9 * mm, base2, bmi_val == "<18")
-        _text(pdf, bx1 + 1.5 * mm, base2, "<18", FONT, BODY)
-        bx2 = _checkbox(pdf, bx1 + 15 * mm, base2, bmi_val == ">24.5")
-        _text(pdf, bx2 + 1.5 * mm, base2, ">24.5", FONT, BODY)
+        bx = x + 9 * mm
+        for option in (low, high):
+            if not option:
+                continue
+            bx = _checkbox(pdf, bx, base2, bmi_val == option)
+            _text(pdf, bx + 1.5 * mm, base2, option, FONT, BODY)
+            bx += 1.5 * mm + pdfmetrics.stringWidth(option, FONT, BODY) + 5 * mm
 
     right = _titled("Nutritional screening", v_rows * ROW, nutrition_body)
     height = max(left[0], right[0])
@@ -443,21 +467,15 @@ def _allergy_block(section, values):
 
 
 def _history_block(section, notes_section, values):
-    """Past history as a Yes / No table, with the clinical notes in a column beside it."""
-    history_keys = [
-        ("dm", "DM"),
-        ("ht", "HT"),
-        ("thyroid", "Thyroid"),
-        ("respiratory_diseases", "Respiratory Diseases"),
-        ("cardiac_diseases", "Cardiac Diseases"),
-        ("renal_diseases", "Renal Diseases"),
-        ("liver_diseases", "Liver Diseases"),
-        ("past_medications", "Medications"),
-    ]
+    """Past history as a Yes / No table, with the clinical notes in a column beside it.
+
+    The rows are the section's Yes / No fields, in template order (Neurology:
+    DM, HT, Thyroid ...; Orthopedics: Metabolic, Heart, Renal ... diseases)."""
     rows = []
-    for key, label in history_keys:
-        answer, _ = _answer(values.get(key))
-        rows.append((label, answer))
+    for f in section.get("fields", []):
+        if f.get("type") == "boolean":
+            answer, _ = _answer(values.get(f["key"]))
+            rows.append((f.get("label", f["key"]), answer))
 
     other_text = str(values.get("other_history_specify") or "").strip()
 
@@ -480,7 +498,7 @@ def _history_block(section, notes_section, values):
         c_no = x + left_w - no_w
         c_yes = c_no - yes_w
         header_base = top - ROW * 0.7
-        _text(pdf, x + PAD, header_base, "PAST HISTORY", FONT_BOLD, SMALL, 0.2)
+        _text(pdf, x + PAD, header_base, str(section.get("title") or "Past history").upper(), FONT_BOLD, SMALL, 0.2)
         _text(pdf, c_yes + 2 * mm, header_base, "Yes", FONT_BOLD, SMALL, 0.2)
         _text(pdf, c_no + 2 * mm, header_base, "No", FONT_BOLD, SMALL, 0.2)
 
@@ -526,7 +544,8 @@ def _history_block(section, notes_section, values):
 def _reassessment_block(section, values):
     """Clinical reassessment block for regular OPD follow-up patients."""
     ans, _ = _answer(values.get("patient_improved"))
-    lbl_improved = "Has the Patients improved?"
+    improved_field = next((f for f in section.get("fields", []) if f.get("key") == "patient_improved"), {})
+    lbl_improved = improved_field.get("label") or "Has the Patients improved?"
 
     new_comp = values.get("new_complaints_diagnosis") or ""
     lines_comp = _lines(new_comp, FONT, BODY, WIDTH - 2 * PAD) if new_comp else ["None"]
@@ -721,6 +740,39 @@ def _medications_block(section, values):
     return _titled(section.get("title", "Medications (Rx)"), body_h, body)
 
 
+def _symptom_table_block(section, values):
+    """Symptom | Yes | No | Duration, split into two tables side by side, as on
+    the Nephrology paper form."""
+    fields = section.get("fields", [])
+    half = -(-len(fields) // 2)
+    columns = [fields[:half], fields[half:]]
+    row_h = ROW * 0.92
+    body_h = row_h * (half + 1)
+
+    def body(pdf, x, top, w):
+        gap = 3 * mm
+        tw = (w - gap) / 2
+        for c, col_fields in enumerate(columns):
+            tx = x + c * (tw + gap)
+            xs = (tx, tx + tw * 0.38, tx + tw * 0.50, tx + tw * 0.62)
+            base = top - row_h * 0.7
+            for cx, head in zip(xs, ("Symptom", "Yes", "No", "Duration")):
+                _text(pdf, cx, base, head, FONT_BOLD, SMALL, 0.25)
+            _hline(pdf, tx, tx + tw, top - row_h, 0.6)
+            for r, f in enumerate(col_fields):
+                answer, extra = _answer(values.get(f["key"]))
+                base = top - row_h * (r + 1.7)
+                _text(pdf, xs[0], base, f.get("label", f["key"]), FONT, BODY)
+                _checkbox(pdf, xs[1] + 1 * mm, base, answer == "YES")
+                _checkbox(pdf, xs[2] + 1 * mm, base, answer == "NO")
+                if extra:
+                    width = tx + tw - xs[3]
+                    _text(pdf, xs[3], base, (_lines(extra, FONT, BODY, width) or [""])[0], FONT, BODY)
+                _hline(pdf, tx, tx + tw, top - row_h * (r + 2), 0.85)
+
+    return _titled(section.get("title", "Symptoms"), body_h, body)
+
+
 def _plain_block(section, values, extra_rows=()):
     """Any other section: a titled box, its fields one under another."""
     inner = WIDTH - 2 * PAD
@@ -746,7 +798,9 @@ def _signoff_block(approvals: dict):
     never split across two sheets."""
     signed = [(r, d) for r, d in approvals.items() if d.get("at") and r.upper() in SIGNING_ROLES]
     role, data = signed[0] if signed else (None, None)
-    prepared = [d.get("by") for r, d in approvals.items() if r != role and d.get("by")]
+    role_label = {"NURSE": "Nurse", "JUNIOR_DOCTOR": "Jr. Doctor", "SENIOR_DOCTOR": "Sr. Doctor"}
+    prepared = [f"{d.get('by')} ({role_label.get(r.upper(), r.replace('_', ' ').title())})"
+                for r, d in approvals.items() if r != role and d.get("by")]
 
     widths = [WIDTH * p for p in (0.40, 0.28, 0.20, 0.12)]
     labels = ("DOCTOR'S NAME", "SIGNATURE AND SEAL", "TIME", "REVIEW ON")
@@ -824,18 +878,27 @@ class _NumberedCanvas(canvas.Canvas):
 
 
 def build_note_pdf(template: dict, note, patient_name: str | None = None,
-                   patient_age=None, patient_sex: str | None = None) -> bytes:
-    """The note as it stands, laid out like the paper form. Returns PDF bytes."""
+                   patient_age=None, patient_sex: str | None = None,
+                   amended_on: str | None = None) -> bytes:
+    """The note as it stands, laid out like the paper form. Returns PDF bytes.
+
+    amended_on: set when the note was signed more than once (re-signed); the
+    title then says "Amended" with that date ("" when the date is unknown)."""
     buffer = io.BytesIO()
     pdf = _NumberedCanvas(buffer, pagesize=A4)
     title = template.get("display_name", template.get("template_id", "Note"))
+    if amended_on is not None:
+        title = f"{title} (Amended{' ' + amended_on if amended_on else ''})"
     pdf.setTitle(f"{title} — {note.uhid}")
 
     values = note.field_values or {}
     sections = template.get("sections", [])
     by_id = {s.get("section_id"): s for s in sections}
 
-    blocks = [_header_block(title, note, patient_name, patient_age, patient_sex)]
+    # The consultant who signed; before sign-off, the department's consultant.
+    signed_by = ((note.approvals or {}).get("SENIOR_DOCTOR") or {}).get("by")
+    consultant = signed_by or template.get("consultant")
+    blocks = [_header_block(title, note, patient_name, patient_age, patient_sex, consultant)]
     consumed = set()
 
     for section in sections:
@@ -859,7 +922,10 @@ def build_note_pdf(template: dict, note, patient_name: str | None = None,
             continue
         elif sid == "reassessment_findings":
             block = _reassessment_block(section, values)
-        elif sid == "investigations" and section["fields"][0].get("type") == "checkbox_group":
+        elif section.get("layout") == "symptom_table":
+            block = _symptom_table_block(section, values)
+        elif (sid == "investigations" and len(section["fields"]) == 1
+              and section["fields"][0].get("type") == "checkbox_group"):
             tests = by_id.get("tests")
             consumed.add("tests")
             block = _investigation_block(section, tests["fields"][0] if tests else None, values)

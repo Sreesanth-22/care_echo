@@ -1,0 +1,59 @@
+{
+  "id": "09_silence_is_not_no",
+  "title": "Short visit: questions left unanswered, nothing prescribed",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "junior_doctor": [
+      {
+        "speaker": "2",
+        "original": "ரெண்டு நாளா தலை வலிக்குது.",
+        "translated": "I have had a headache for two days."
+      },
+      {
+        "speaker": "1",
+        "original": "சுகர் இருக்கா?",
+        "translated": "Do you have sugar?"
+      },
+      {
+        "speaker": "2",
+        "original": "டாக்டர், நேத்து ராத்திரி தூக்கமே வரல.",
+        "translated": "Doctor, I could not sleep at all last night."
+      },
+      {
+        "speaker": "1",
+        "original": "BP இருக்கா?",
+        "translated": "Do you have BP?"
+      },
+      {
+        "speaker": "2",
+        "original": "தெரியல, check பண்ணதே இல்ல.",
+        "translated": "I don't know, I have never checked."
+      },
+      {
+        "speaker": "1",
+        "original": "சரி, senior doctor பாப்பாங்க. Wait பண்ணுங்க.",
+        "translated": "Okay, the senior doctor will see you. Please wait."
+      }
+    ]
+  },
+  "expected": {
+    "present_complaints": {
+      "mentions": [
+        [
+          "headache"
+        ],
+        [
+          "two days",
+          "2 days"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "findings",
+    "other_history_specify"
+  ],
+  "expected_terms": [
+    "Headache"
+  ]
+}

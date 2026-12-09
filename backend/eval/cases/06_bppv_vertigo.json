@@ -1,0 +1,145 @@
+{
+  "id": "06_bppv_vertigo",
+  "title": "Positional vertigo; three-times-daily dosing",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "nurse": [
+      {
+        "speaker": "1",
+        "original": "BP 124/80, pulse 72.",
+        "translated": "BP 124/80, pulse 72."
+      },
+      {
+        "speaker": "1",
+        "original": "அலர்ஜி?",
+        "translated": "Allergy?"
+      },
+      {
+        "speaker": "2",
+        "original": "எதுவும் இல்லம்மா.",
+        "translated": "Nothing, ma'am."
+      }
+    ],
+    "senior_doctor": [
+      {
+        "speaker": "2",
+        "original": "ஒரு வாரமா தலை சுத்துது, படுக்கும்போது திரும்பினா ரூம் சுத்தற மாதிரி இருக்கு.",
+        "translated": "For a week I have had giddiness; when I turn in bed the room seems to spin."
+      },
+      {
+        "speaker": "2",
+        "original": "ஒரு தடவை வாந்தி எடுத்தேன்.",
+        "translated": "I vomited once."
+      },
+      {
+        "speaker": "1",
+        "original": "காது கேக்கறது சரியா இருக்கா? காதுல சத்தம்?",
+        "translated": "Is your hearing fine? Any noise in the ear?"
+      },
+      {
+        "speaker": "2",
+        "original": "காது நல்லா கேக்குது, சத்தம் எதுவும் இல்ல.",
+        "translated": "I can hear well, there is no noise."
+      },
+      {
+        "speaker": "1",
+        "original": "Dix-Hallpike positive on the right. This is BPPV.",
+        "translated": "Dix-Hallpike positive on the right. This is BPPV."
+      },
+      {
+        "speaker": "1",
+        "original": "Vertin 16 three times a day for five days.",
+        "translated": "Vertin 16 three times a day for five days."
+      },
+      {
+        "speaker": "1",
+        "original": "நான் சொல்லிக்குடுத்த exercise வீட்ல தினமும் பண்ணுங்க. One week-ல வாங்க.",
+        "translated": "Do the exercise I taught you at home every day. Come in one week."
+      }
+    ]
+  },
+  "expected": {
+    "bp": "124/80",
+    "pulse": "72",
+    "drug_allergy": {
+      "answer": false
+    },
+    "present_complaints": {
+      "mentions": [
+        [
+          "giddiness",
+          "vertigo",
+          "spin"
+        ],
+        [
+          "week"
+        ],
+        [
+          "turn",
+          "position"
+        ],
+        [
+          "vomit"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "hearing"
+        ],
+        [
+          "dix",
+          "hallpike"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "bppv",
+          "positional vertigo"
+        ]
+      ]
+    },
+    "medications": [
+      {
+        "drug": [
+          "vertin",
+          "betahistine"
+        ],
+        "strength": "16",
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "5 days",
+          "five days"
+        ]
+      }
+    ],
+    "review_date": [
+      "1 week",
+      "one week",
+      "7 days"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "exercise"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "other_history_specify",
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Benign paroxysmal positional vertigo",
+    "Positive Dix-Hallpike test",
+    "Vomiting"
+  ]
+}

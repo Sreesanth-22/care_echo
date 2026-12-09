@@ -1,0 +1,112 @@
+{
+  "id": "08_epilepsy_followup_misheard_drug",
+  "title": "Epilepsy follow-up; drug name misheard by speech-to-text",
+  "template_id": "neurology_reassessment_opd",
+  "transcripts": {
+    "senior_doctor": [
+      {
+        "speaker": "1",
+        "original": "போன மாசத்துல இருந்து வலிப்பு வந்துச்சா?",
+        "translated": "Since last month, did you get fits?"
+      },
+      {
+        "speaker": "3",
+        "original": "ஒரு தடவை வந்துச்சு டாக்டர், பத்து நாள் முன்னாடி.",
+        "translated": "It came once, doctor, ten days ago."
+      },
+      {
+        "speaker": "3",
+        "original": "அப்புறம் ரொம்ப கோபப்படறாரு, எரிச்சலா இருக்காரு.",
+        "translated": "Also he gets very angry, he is irritable."
+      },
+      {
+        "speaker": "1",
+        "original": "Mood irritability probably from levetiracetam. Neuro examination normal.",
+        "translated": "Mood irritability probably from levetiracetam. Neuro examination normal."
+      },
+      {
+        "speaker": "1",
+        "original": "Continue Levi pill 750 twice daily.",
+        "translated": "Continue Levi pill 750 twice daily."
+      },
+      {
+        "speaker": "1",
+        "original": "Add Frisium 10 at night for one month. Repeat EEG.",
+        "translated": "Add Frisium 10 at night for one month. Repeat EEG."
+      },
+      {
+        "speaker": "1",
+        "original": "One month-ல வாங்க.",
+        "translated": "Come in one month."
+      }
+    ]
+  },
+  "expected": {
+    "patient_improved": false,
+    "new_complaints_diagnosis": {
+      "mentions": [
+        [
+          "irritab",
+          "angry",
+          "anger"
+        ]
+      ]
+    },
+    "signs_and_symptoms": {
+      "mentions": [
+        [
+          "seizure",
+          "fits"
+        ],
+        [
+          "normal"
+        ]
+      ]
+    },
+    "tests": [
+      [
+        "eeg"
+      ]
+    ],
+    "medications": [
+      {
+        "drug": [
+          "levipil",
+          "levetiracetam"
+        ],
+        "strength": "750",
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": true
+      },
+      {
+        "drug": [
+          "frisium",
+          "clobazam"
+        ],
+        "strength": "10",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "1 month",
+          "one month"
+        ]
+      }
+    ],
+    "review_date": [
+      "1 month",
+      "one month"
+    ]
+  },
+  "optional": [
+    "other_instructions"
+  ],
+  "expected_terms": [
+    "Irritability",
+    "Normal neurological examination",
+    "EEG"
+  ]
+}

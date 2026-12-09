@@ -57,10 +57,14 @@ Guidelines:
 """
 
 
-async def translate_to_english(transcript_text: str) -> str:
-    """Translate Tamil or code-mixed transcript to natural English using Groq."""
+async def translate_to_english_checked(transcript_text: str) -> tuple[str, bool]:
+    """Translate Tamil or code-mixed text to English.
+
+    Returns (text, ok). On failure `text` is the input unchanged and `ok` is
+    False, so callers can flag the line instead of passing Tamil off as English.
+    """
     if not transcript_text or not transcript_text.strip():
-        return ""
+        return "", True
 
     import json
     try:
@@ -68,11 +72,18 @@ async def translate_to_english(transcript_text: str) -> str:
         parsed = json.loads(raw_json)
         translated = parsed.get("english_translation", "").strip()
         if translated:
-            return translated
+            return translated, True
     except Exception as e:
-        logger.warning(f"Translation to English failed: {type(e).__name__}: {e}")
+        logger.warning(f"Translation to English failed: {type(e).__name__}")
 
-    return transcript_text.strip()
+    return transcript_text.strip(), False
+
+
+async def translate_to_english(transcript_text: str) -> str:
+    """Translate Tamil or code-mixed transcript to natural English using Groq.
+    Falls back to the input text when translation fails."""
+    text, _ok = await translate_to_english_checked(transcript_text)
+    return text
 
 
 async def normalize_transcript_with_qwen(transcript_text: str) -> str:

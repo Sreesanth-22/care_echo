@@ -119,7 +119,7 @@ export default function NursePanel({ data, template, flush = false }) {
           )}
         </div>
 
-        {/* As many tiles per row as fit: the cardiology form has eight readings
+        {/* As many tiles per row as fit: the neurology form has eight readings
             (seven vitals and allergy), the SOAP form seven. */}
         <dl
           className="grid min-w-0 flex-1 gap-x-3 gap-y-1"

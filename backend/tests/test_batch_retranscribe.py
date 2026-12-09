@@ -25,6 +25,9 @@ class _DummyDB:
     def commit(self):
         pass
 
+    def refresh(self, obj):
+        pass
+
     def close(self):
         pass
 
@@ -43,8 +46,8 @@ def test_retranscribe_stored_pcm_and_wav_for_roles(tmp_path, monkeypatch):
         uhid="UHID-TEST-1",
         username="doc",
         role="SENIOR_DOCTOR",
-        template_id="cardiology_initial_assessment",
-        department="Cardiology",
+        template_id="neurology_initial_assessment",
+        department="Neurology",
         status="started",
         audio_path=str(wav_file),
         junior_audio_path=str(pcm_file),
@@ -69,12 +72,8 @@ def test_retranscribe_stored_pcm_and_wav_for_roles(tmp_path, monkeypatch):
         seen_stt_calls.append((file_format, len(audio_bytes), department))
         return [{"original": "நெஞ்சு வலி", "translated": "chest pain"}]
 
-    async def fake_normalize(text):
-        return f"Normalized: {text}"
-
     monkeypatch.setattr(batch_router, "save_transcript", fake_save_transcript)
     monkeypatch.setattr(batch_router, "transcribe_audio", fake_transcribe_audio)
-    monkeypatch.setattr(batch_router, "normalize_transcript_with_qwen", fake_normalize)
 
     app = FastAPI()
     app.include_router(batch_router.router)
@@ -132,3 +131,37 @@ def test_parse_batch_tokens_segments_by_translation_and_speaker():
         "translated": "Take Aspirin.",
         "speaker": "1",
     }
+
+
+def test_transcription_failure_returns_402_or_502_not_500(tmp_path, monkeypatch):
+    """A Soniox failure must reach the client as 402 (no credit) or 502, not a
+    bare 500. The handler used to call type(e) while a parameter named `type`
+    hid the builtin, so the error path itself crashed."""
+    monkeypatch.setattr(audio_archive, "AUDIO_DIR", tmp_path)
+    wav_file = tmp_path / "sess_doctor.wav"
+    wav_file.write_bytes(batch_router._wrap_pcm_as_wav(b"\x02\x00" * 1600))
+
+    sess = SimpleNamespace(
+        id="22222222-2222-2222-2222-222222222222", uhid="U2", username="doc",
+        role="SENIOR_DOCTOR", template_id="neurology_initial_assessment",
+        department="Neurology", status="started", audio_path=str(wav_file),
+        junior_audio_path=None, nurse_audio_path=None,
+    )
+    monkeypatch.setattr(batch_router, "get_db", lambda: iter([_DummyDB()]))
+    monkeypatch.setattr(batch_router, "get_session", lambda db, sid: sess)
+
+    messages = iter(["Account balance exhausted", "upstream timeout"])
+
+    async def failing_transcribe(audio_bytes, file_format="wav", department=None):
+        raise RuntimeError(next(messages))
+
+    monkeypatch.setattr(batch_router, "transcribe_audio", failing_transcribe)
+
+    app = FastAPI()
+    app.include_router(batch_router.router)
+    client = TestClient(app, raise_server_exceptions=False)
+
+    first = client.post("/api/batch/retranscribe", data={"session_id": sess.id, "type": "senior_doctor"})
+    assert first.status_code == 402
+    second = client.post("/api/batch/retranscribe", data={"session_id": sess.id, "type": "senior_doctor"})
+    assert second.status_code == 502

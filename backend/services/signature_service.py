@@ -63,13 +63,19 @@ def _load_registry() -> list:
     return _registry
 
 
+def _norm(name: str) -> str:
+    return " ".join((name or "").split()).casefold()
+
+
 def _matches(name: str) -> list:
-    """Exact match, case- and whitespace-insensitive. Never fuzzy."""
-    wanted = " ".join((name or "").split()).casefold()
+    """Exact match on the registry name or one of its listed aliases, case- and
+    whitespace-insensitive. Never fuzzy: an alias is written into the registry
+    on purpose (e.g. the "Dr. Sumathi" login used for UAT)."""
+    wanted = _norm(name)
     if not wanted:
         return []
     return [c for c in _load_registry()
-            if " ".join((c.get("name") or "").split()).casefold() == wanted]
+            if wanted in {_norm(n) for n in [c.get("name"), *(c.get("aliases") or [])]}]
 
 
 def resolve(name: str) -> dict:
@@ -94,7 +100,7 @@ def resolve(name: str) -> dict:
 
     clinician = found[0]
     record = {
-        "name": clinician.get("name") or name,
+        "name": clinician.get("display_name") or clinician.get("name") or name,
         "clinician_id": clinician.get("clinician_id"),
         "designation": clinician.get("designation"),
         "image_path": None,

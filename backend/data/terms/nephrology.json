@@ -1,0 +1,905 @@
+{
+ "_about": "Nephrology terms for the correction layer (starter list, needs a nephrologist's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "neph.symptom.edema",
+   "term": "Edema",
+   "category": "symptom",
+   "aliases": [
+    "oedema",
+    "swelling",
+    "pedal edema",
+    "leg swelling",
+    "kaal veekam",
+    "kaal veekkam",
+    "veekam"
+   ]
+  },
+  {
+   "id": "neph.symptom.facial_puffiness",
+   "term": "Facial puffiness",
+   "category": "symptom",
+   "aliases": [
+    "puffy face",
+    "periorbital puffiness",
+    "periorbital edema",
+    "face swelling",
+    "mugam veekam"
+   ]
+  },
+  {
+   "id": "neph.symptom.breathlessness",
+   "term": "Breathlessness",
+   "category": "symptom",
+   "aliases": [
+    "dyspnoea",
+    "dyspnea",
+    "shortness of breath",
+    "SOB",
+    "moochu vaanguthal",
+    "moochu thinaral"
+   ]
+  },
+  {
+   "id": "neph.symptom.orthopnoea",
+   "term": "Orthopnoea",
+   "category": "symptom",
+   "aliases": [
+    "orthopnea"
+   ]
+  },
+  {
+   "id": "neph.symptom.hematuria",
+   "term": "Hematuria",
+   "category": "symptom",
+   "aliases": [
+    "haematuria",
+    "blood in urine",
+    "siruneeril ratham"
+   ]
+  },
+  {
+   "id": "neph.symptom.frothy_urine",
+   "term": "Frothy urine",
+   "category": "symptom",
+   "aliases": [
+    "foamy urine",
+    "noorai siruneer"
+   ]
+  },
+  {
+   "id": "neph.symptom.decreased_urine_output",
+   "term": "Decreased urine output",
+   "category": "symptom",
+   "aliases": [
+    "reduced urine output",
+    "oliguria",
+    "less urine"
+   ]
+  },
+  {
+   "id": "neph.symptom.anuria",
+   "term": "Anuria",
+   "category": "symptom",
+   "aliases": [
+    "no urine output"
+   ]
+  },
+  {
+   "id": "neph.symptom.polyuria",
+   "term": "Polyuria",
+   "category": "symptom",
+   "aliases": [
+    "excess urine"
+   ]
+  },
+  {
+   "id": "neph.symptom.increased_frequency_of_urination",
+   "term": "Increased frequency of urination",
+   "category": "symptom",
+   "aliases": [
+    "frequency of micturition",
+    "urinary frequency"
+   ]
+  },
+  {
+   "id": "neph.symptom.nocturia",
+   "term": "Nocturia",
+   "category": "symptom",
+   "aliases": [
+    "night urination"
+   ]
+  },
+  {
+   "id": "neph.symptom.burning_micturition",
+   "term": "Burning micturition",
+   "category": "symptom",
+   "aliases": [
+    "dysuria",
+    "painful urination",
+    "siruneer erichal"
+   ]
+  },
+  {
+   "id": "neph.symptom.straining_to_pass_urine",
+   "term": "Straining to pass urine",
+   "category": "symptom",
+   "aliases": [
+    "straining",
+    "hesitancy"
+   ]
+  },
+  {
+   "id": "neph.symptom.poor_urinary_stream",
+   "term": "Poor urinary stream",
+   "category": "symptom",
+   "aliases": [
+    "poor stream",
+    "weak stream"
+   ]
+  },
+  {
+   "id": "neph.symptom.incomplete_voiding",
+   "term": "Incomplete voiding",
+   "category": "symptom",
+   "aliases": [
+    "incomplete evacuation",
+    "feeling of incomplete emptying"
+   ]
+  },
+  {
+   "id": "neph.symptom.flank_pain",
+   "term": "Flank pain",
+   "category": "symptom",
+   "aliases": [
+    "loin pain",
+    "renal colic",
+    "loin to groin pain"
+   ]
+  },
+  {
+   "id": "neph.symptom.pruritus",
+   "term": "Pruritus",
+   "category": "symptom",
+   "aliases": [
+    "itching",
+    "arippu"
+   ]
+  },
+  {
+   "id": "neph.symptom.nausea",
+   "term": "Nausea",
+   "category": "symptom",
+   "aliases": [
+    "queasiness"
+   ]
+  },
+  {
+   "id": "neph.symptom.vomiting",
+   "term": "Vomiting",
+   "category": "symptom",
+   "aliases": [
+    "vaanthi",
+    "emesis"
+   ]
+  },
+  {
+   "id": "neph.symptom.loss_of_appetite",
+   "term": "Loss of appetite",
+   "category": "symptom",
+   "aliases": [
+    "anorexia",
+    "poor appetite",
+    "pasi illai"
+   ]
+  },
+  {
+   "id": "neph.symptom.fatigue",
+   "term": "Fatigue",
+   "category": "symptom",
+   "aliases": [
+    "tiredness",
+    "sorvu"
+   ]
+  },
+  {
+   "id": "neph.symptom.fever",
+   "term": "Fever",
+   "category": "symptom",
+   "aliases": [
+    "pyrexia",
+    "kaichal",
+    "jvaram"
+   ]
+  },
+  {
+   "id": "neph.symptom.cough",
+   "term": "Cough",
+   "category": "symptom",
+   "aliases": [
+    "irumal"
+   ]
+  },
+  {
+   "id": "neph.symptom.skin_rash",
+   "term": "Skin rash",
+   "category": "symptom",
+   "aliases": [
+    "rash"
+   ]
+  },
+  {
+   "id": "neph.symptom.muscle_cramps",
+   "term": "Muscle cramps",
+   "category": "symptom",
+   "aliases": [
+    "cramps"
+   ]
+  },
+  {
+   "id": "neph.symptom.hiccups",
+   "term": "Hiccups",
+   "category": "symptom",
+   "aliases": [
+    "hiccough"
+   ]
+  },
+  {
+   "id": "neph.sign.pallor",
+   "term": "Pallor",
+   "category": "sign",
+   "aliases": [
+    "anaemia on examination"
+   ]
+  },
+  {
+   "id": "neph.sign.pitting_edema",
+   "term": "Pitting edema",
+   "category": "sign",
+   "aliases": [
+    "pitting pedal edema",
+    "bilateral pitting edema"
+   ]
+  },
+  {
+   "id": "neph.sign.raised_jvp",
+   "term": "Raised JVP",
+   "category": "sign",
+   "aliases": [
+    "elevated JVP",
+    "raised jugular venous pressure"
+   ]
+  },
+  {
+   "id": "neph.sign.basal_crepitations",
+   "term": "Basal crepitations",
+   "category": "sign",
+   "aliases": [
+    "bibasal crepitations",
+    "crepts",
+    "basal crepts"
+   ]
+  },
+  {
+   "id": "neph.sign.pericardial_rub",
+   "term": "Pericardial rub",
+   "category": "sign",
+   "aliases": [
+    "friction rub"
+   ]
+  },
+  {
+   "id": "neph.sign.uremic_fetor",
+   "term": "Uremic fetor",
+   "category": "sign",
+   "aliases": [
+    "uraemic breath"
+   ]
+  },
+  {
+   "id": "neph.sign.asterixis",
+   "term": "Asterixis",
+   "category": "sign",
+   "aliases": [
+    "flapping tremor"
+   ]
+  },
+  {
+   "id": "neph.sign.av_fistula_thrill",
+   "term": "AV fistula thrill",
+   "category": "sign",
+   "aliases": [
+    "thrill present",
+    "fistula thrill",
+    "good thrill"
+   ]
+  },
+  {
+   "id": "neph.sign.ascites",
+   "term": "Ascites",
+   "category": "sign",
+   "aliases": [
+    "free fluid"
+   ]
+  },
+  {
+   "id": "neph.sign.renal_angle_tenderness",
+   "term": "Renal angle tenderness",
+   "category": "sign",
+   "aliases": [
+    "costovertebral angle tenderness",
+    "CVA tenderness"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.chronic_kidney_disease",
+   "term": "Chronic kidney disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CKD",
+    "chronic renal failure",
+    "CRF"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.end_stage_renal_disease",
+   "term": "End stage renal disease",
+   "category": "diagnosis",
+   "aliases": [
+    "ESRD",
+    "ESKD",
+    "end stage kidney disease",
+    "CKD stage 5",
+    "CKD 5D"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.acute_kidney_injury",
+   "term": "Acute kidney injury",
+   "category": "diagnosis",
+   "aliases": [
+    "AKI",
+    "acute renal failure",
+    "ARF"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.diabetic_nephropathy",
+   "term": "Diabetic nephropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "diabetic kidney disease",
+    "DKD"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.hypertensive_nephrosclerosis",
+   "term": "Hypertensive nephrosclerosis",
+   "category": "diagnosis",
+   "aliases": [
+    "hypertensive nephropathy",
+    "hypertensive kidney disease"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.nephrotic_syndrome",
+   "term": "Nephrotic syndrome",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neph.diagnosis.nephritic_syndrome",
+   "term": "Nephritic syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "acute nephritic syndrome"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.glomerulonephritis",
+   "term": "Glomerulonephritis",
+   "category": "diagnosis",
+   "aliases": [
+    "GN"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.rapidly_progressive_glomerulonephritis",
+   "term": "Rapidly progressive glomerulonephritis",
+   "category": "diagnosis",
+   "aliases": [
+    "RPGN"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.iga_nephropathy",
+   "term": "IgA nephropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "IgAN",
+    "Berger's disease"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.membranous_nephropathy",
+   "term": "Membranous nephropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "membranous glomerulonephritis"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.focal_segmental_glomerulosclerosis",
+   "term": "Focal segmental glomerulosclerosis",
+   "category": "diagnosis",
+   "aliases": [
+    "FSGS"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.minimal_change_disease",
+   "term": "Minimal change disease",
+   "category": "diagnosis",
+   "aliases": [
+    "MCD"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.lupus_nephritis",
+   "term": "Lupus nephritis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neph.diagnosis.polycystic_kidney_disease",
+   "term": "Polycystic kidney disease",
+   "category": "diagnosis",
+   "aliases": [
+    "ADPKD",
+    "PKD"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.obstructive_uropathy",
+   "term": "Obstructive uropathy",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neph.diagnosis.hydronephrosis",
+   "term": "Hydronephrosis",
+   "category": "diagnosis",
+   "aliases": [
+    "HDN"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.renal_calculus",
+   "term": "Renal calculus",
+   "category": "diagnosis",
+   "aliases": [
+    "kidney stone",
+    "renal stone",
+    "nephrolithiasis",
+    "urolithiasis"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.ureteric_calculus",
+   "term": "Ureteric calculus",
+   "category": "diagnosis",
+   "aliases": [
+    "ureteric stone"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.urinary_tract_infection",
+   "term": "Urinary tract infection",
+   "category": "diagnosis",
+   "aliases": [
+    "UTI"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.pyelonephritis",
+   "term": "Pyelonephritis",
+   "category": "diagnosis",
+   "aliases": [
+    "acute pyelonephritis"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.benign_prostatic_hyperplasia",
+   "term": "Benign prostatic hyperplasia",
+   "category": "diagnosis",
+   "aliases": [
+    "BPH",
+    "prostate enlargement"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.hyperkalemia",
+   "term": "Hyperkalemia",
+   "category": "diagnosis",
+   "aliases": [
+    "hyperkalaemia",
+    "high potassium"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.hyponatremia",
+   "term": "Hyponatremia",
+   "category": "diagnosis",
+   "aliases": [
+    "hyponatraemia",
+    "low sodium"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.metabolic_acidosis",
+   "term": "Metabolic acidosis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "neph.diagnosis.anaemia_of_ckd",
+   "term": "Anaemia of CKD",
+   "category": "diagnosis",
+   "aliases": [
+    "renal anaemia",
+    "anemia of CKD"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.ckd_mineral_bone_disorder",
+   "term": "CKD mineral bone disorder",
+   "category": "diagnosis",
+   "aliases": [
+    "CKD-MBD",
+    "renal osteodystrophy"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.secondary_hyperparathyroidism",
+   "term": "Secondary hyperparathyroidism",
+   "category": "diagnosis",
+   "aliases": [
+    "SHPT"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.hypertension",
+   "term": "Hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "HTN",
+    "systemic hypertension"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.type_2_diabetes_mellitus",
+   "term": "Type 2 diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "T2DM",
+    "type 2 diabetes",
+    "DM2"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.fluid_overload",
+   "term": "Fluid overload",
+   "category": "diagnosis",
+   "aliases": [
+    "volume overload"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.uremia",
+   "term": "Uremia",
+   "category": "diagnosis",
+   "aliases": [
+    "uraemia",
+    "uremic syndrome"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.kidney_transplant_recipient",
+   "term": "Kidney transplant recipient",
+   "category": "diagnosis",
+   "aliases": [
+    "renal transplant recipient",
+    "post renal transplant",
+    "RTR"
+   ]
+  },
+  {
+   "id": "neph.diagnosis.graft_rejection",
+   "term": "Graft rejection",
+   "category": "diagnosis",
+   "aliases": [
+    "transplant rejection"
+   ]
+  },
+  {
+   "id": "neph.test.serum_creatinine",
+   "term": "Serum creatinine",
+   "category": "test",
+   "aliases": [
+    "S. creatinine",
+    "creatinine",
+    "sr creatinine"
+   ]
+  },
+  {
+   "id": "neph.test.blood_urea",
+   "term": "Blood urea",
+   "category": "test",
+   "aliases": [
+    "urea",
+    "BUN",
+    "blood urea nitrogen"
+   ]
+  },
+  {
+   "id": "neph.test.egfr",
+   "term": "eGFR",
+   "category": "test",
+   "aliases": [
+    "estimated GFR",
+    "GFR"
+   ]
+  },
+  {
+   "id": "neph.test.serum_electrolytes",
+   "term": "Serum electrolytes",
+   "category": "test",
+   "aliases": [
+    "electrolytes",
+    "sodium potassium"
+   ]
+  },
+  {
+   "id": "neph.test.serum_potassium",
+   "term": "Serum potassium",
+   "category": "test",
+   "aliases": [
+    "S. potassium",
+    "potassium"
+   ]
+  },
+  {
+   "id": "neph.test.urine_routine",
+   "term": "Urine routine",
+   "category": "test",
+   "aliases": [
+    "urine routine examination",
+    "urine R/E",
+    "urine analysis",
+    "urinalysis"
+   ]
+  },
+  {
+   "id": "neph.test.urine_albumin_creatinine_ratio",
+   "term": "Urine albumin creatinine ratio",
+   "category": "test",
+   "aliases": [
+    "UACR",
+    "ACR",
+    "urine ACR"
+   ]
+  },
+  {
+   "id": "neph.test.urine_protein_creatinine_ratio",
+   "term": "Urine protein creatinine ratio",
+   "category": "test",
+   "aliases": [
+    "UPCR",
+    "PCR",
+    "spot PCR"
+   ]
+  },
+  {
+   "id": "neph.test.24_hour_urine_protein",
+   "term": "24-hour urine protein",
+   "category": "test",
+   "aliases": [
+    "24 hour urine protein",
+    "24 hr urine protein"
+   ]
+  },
+  {
+   "id": "neph.test.urine_culture",
+   "term": "Urine culture",
+   "category": "test",
+   "aliases": [
+    "urine C/S",
+    "urine culture and sensitivity"
+   ]
+  },
+  {
+   "id": "neph.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "hemogram",
+    "haemogram"
+   ]
+  },
+  {
+   "id": "neph.test.hba1c",
+   "term": "HbA1c",
+   "category": "test",
+   "aliases": [
+    "glycated hemoglobin"
+   ]
+  },
+  {
+   "id": "neph.test.serum_calcium",
+   "term": "Serum calcium",
+   "category": "test",
+   "aliases": [
+    "calcium"
+   ]
+  },
+  {
+   "id": "neph.test.serum_phosphorus",
+   "term": "Serum phosphorus",
+   "category": "test",
+   "aliases": [
+    "phosphorus",
+    "phosphate"
+   ]
+  },
+  {
+   "id": "neph.test.intact_pth",
+   "term": "Intact PTH",
+   "category": "test",
+   "aliases": [
+    "iPTH",
+    "PTH",
+    "parathyroid hormone"
+   ]
+  },
+  {
+   "id": "neph.test.iron_studies",
+   "term": "Iron studies",
+   "category": "test",
+   "aliases": [
+    "serum ferritin",
+    "ferritin",
+    "TSAT"
+   ]
+  },
+  {
+   "id": "neph.test.serum_albumin",
+   "term": "Serum albumin",
+   "category": "test",
+   "aliases": [
+    "albumin"
+   ]
+  },
+  {
+   "id": "neph.test.uric_acid",
+   "term": "Uric acid",
+   "category": "test",
+   "aliases": [
+    "serum uric acid"
+   ]
+  },
+  {
+   "id": "neph.test.viral_markers",
+   "term": "Viral markers",
+   "category": "test",
+   "aliases": [
+    "virus package",
+    "HBsAg",
+    "HCV",
+    "HIV"
+   ]
+  },
+  {
+   "id": "neph.test.anti_hbs_titre",
+   "term": "Anti-HBs titre",
+   "category": "test",
+   "aliases": [
+    "anti HBs",
+    "anti HBs titre",
+    "hepatitis B antibody titre"
+   ]
+  },
+  {
+   "id": "neph.test.usg_kub",
+   "term": "USG KUB",
+   "category": "test",
+   "aliases": [
+    "ultrasound KUB",
+    "USG abdomen",
+    "ultrasound abdomen"
+   ]
+  },
+  {
+   "id": "neph.test.post_void_residual_urine",
+   "term": "Post void residual urine",
+   "category": "test",
+   "aliases": [
+    "PVR",
+    "post void residue"
+   ]
+  },
+  {
+   "id": "neph.test.renal_doppler",
+   "term": "Renal Doppler",
+   "category": "test",
+   "aliases": [
+    "renal artery doppler"
+   ]
+  },
+  {
+   "id": "neph.test.renal_biopsy",
+   "term": "Renal biopsy",
+   "category": "test",
+   "aliases": [
+    "kidney biopsy"
+   ]
+  },
+  {
+   "id": "neph.test.ana",
+   "term": "ANA",
+   "category": "test",
+   "aliases": [
+    "antinuclear antibody"
+   ]
+  },
+  {
+   "id": "neph.test.complement_c3_c4",
+   "term": "Complement C3 C4",
+   "category": "test",
+   "aliases": [
+    "C3",
+    "C4",
+    "complement levels"
+   ]
+  },
+  {
+   "id": "neph.test.tacrolimus_trough_level",
+   "term": "Tacrolimus trough level",
+   "category": "test",
+   "aliases": [
+    "tac level",
+    "tacrolimus level"
+   ]
+  },
+  {
+   "id": "neph.test.haemodialysis",
+   "term": "Haemodialysis",
+   "category": "test",
+   "aliases": [
+    "hemodialysis",
+    "HD",
+    "dialysis"
+   ]
+  },
+  {
+   "id": "neph.test.capd",
+   "term": "CAPD",
+   "category": "test",
+   "aliases": [
+    "peritoneal dialysis",
+    "PD"
+   ]
+  },
+  {
+   "id": "neph.test.av_fistula_creation",
+   "term": "AV fistula creation",
+   "category": "test",
+   "aliases": [
+    "AVF",
+    "AV fistula",
+    "arteriovenous fistula"
+   ]
+  }
+ ]
+}

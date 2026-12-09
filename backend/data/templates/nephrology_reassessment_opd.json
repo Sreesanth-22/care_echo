@@ -1,0 +1,158 @@
+{
+  "template_id": "nephrology_reassessment_opd",
+  "display_name": "Re-Assessment Record - OPD Nephrology",
+  "department": "Nephrology",
+  "consultant": "Dr. Latha",
+  "sections": [
+    {
+      "section_id": "vitals",
+      "title": "Vitals",
+      "columns": 6,
+      "fields": [
+        {
+          "key": "temp",
+          "label": "Temp (°F)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned."
+        },
+        {
+          "key": "pulse",
+          "label": "Pulse (bpm)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "bp",
+          "label": "BP (mmHg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "A measured blood pressure reading as systolic/diastolic numbers (e.g. '135/90'), if stated. \"BP\" meaning hypertension (has BP, BP tablets) is history, never a reading: leave this blank for it. Leave blank if no reading is mentioned."
+        }
+      ]
+    },
+    {
+      "section_id": "reassessment",
+      "title": "Re-assessment",
+      "fields": [
+        {
+          "key": "present_condition",
+          "drug_check": true,
+          "label": "Present condition / Signs and symptoms",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "How the patient is now compared with the last visit, current symptoms (swelling, breathlessness, urine output, itching) and examination signs. New complaints go here too."
+        },
+        {
+          "key": "investigation",
+          "drug_check": true,
+          "label": "Investigation",
+          "type": "textarea",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Results the doctor read out or reviewed (e.g. 'S. creatinine 3.2, K 5.6, Hb 9.1') and any new tests ordered now. Blank if none."
+        },
+        {
+          "key": "plan",
+          "drug_check": true,
+          "label": "Plan",
+          "type": "textarea",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Plan for the patient other than prescriptions: diet / fluid advice, dialysis decisions, procedures, referrals, admission. Drugs prescribed go in Medications, not here. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "medications",
+      "title": "Care plan: medications",
+      "fields": [
+        {
+          "key": "medications",
+          "label": "Medications",
+          "type": "list",
+          "vocab_domain": "medication",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "item_fields": [
+            {
+              "key": "drug",
+              "label": "Drug with dosage",
+              "example": "Tab. Furosemide 40mg",
+              "vocab_domain": "medication"
+            },
+            {
+              "key": "morning",
+              "label": "Morning",
+              "type": "boolean"
+            },
+            {
+              "key": "afternoon",
+              "label": "Afternoon",
+              "type": "boolean"
+            },
+            {
+              "key": "evening",
+              "label": "Evening",
+              "type": "boolean"
+            },
+            {
+              "key": "night",
+              "label": "Night",
+              "type": "boolean"
+            },
+            {
+              "key": "duration",
+              "label": "Duration",
+              "example": "1 month"
+            }
+          ],
+          "instructions": "'drug': name + dose as on a prescription in English/Latin script. Spell it as heard, even if imperfect. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true ONLY if the doctor explicitly said evening; false otherwise, including for TID. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID / thrice daily / three times a day -> morning=true, afternoon=true, night=true, evening=false (at this hospital the third dose is at NIGHT, never evening); QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month') or empty string '' if not specified. Dialysis sessions are not drugs: put them in Care plan, not here. [] if no drug prescribed."
+        }
+      ]
+    },
+    {
+      "section_id": "follow_up",
+      "title": "Review",
+      "fields": [
+        {
+          "key": "review_date",
+          "label": "Review on",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Review / follow-up date or timeframe stated by the doctor. Blank if not stated."
+        }
+      ]
+    }
+  ]
+}

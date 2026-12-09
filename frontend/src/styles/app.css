@@ -1,0 +1,43 @@
+/* CareEcho app tokens, layered on top of the vendored PISTHA tokens.
+   Role colours are deliberately NOT amber, red or green: those are reserved
+   for "needs review", "recording / error" and "saved / formulary match", so a
+   role can never be mistaken for a status. Every role colour is paired with a
+   text label (N / Jr / Sr) so colour is never the only signal. */
+:root {
+  --role-nurse: #6d28d9;
+  --role-nurse-surface: #f5f3ff;
+  --role-nurse-border: #c4b5fd;
+
+  --role-junior: #0f766e;
+  --role-junior-surface: #f0fdfa;
+  --role-junior-border: #5eead4;
+
+  --role-senior: #1d4ed8;
+  --role-senior-surface: #eff6ff;
+  --role-senior-border: #93c5fd;
+
+  --recording: #dc2626;
+  --recording-surface: #fef2f2;
+
+  /* Field provenance */
+  --source-ai: #256c92;
+  --source-ai-surface: #f3f8fb;
+  --source-highlight: #e0f2fe;
+  --source-highlight-border: #0284c7;
+}
+
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.rec-pulse { animation: rec-pulse 1.2s ease-in-out infinite; }
+
+@keyframes field-flash {
+  0% { box-shadow: 0 0 0 0 rgba(187, 77, 0, 0.45); }
+  100% { box-shadow: 0 0 0 10px rgba(187, 77, 0, 0); }
+}
+.field-flash { animation: field-flash 0.9s ease-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-pulse, .field-flash { animation: none; }
+}

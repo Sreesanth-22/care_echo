@@ -1,7 +1,50 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useLayoutEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { searchFormulary } from "../api/client";
+import { medRowResolved } from "../services/review";
+import { Icon, RoleBadge } from "./ui";
+import TermChips from "./TermChips";
 
 const NURSE_SECTION_IDS = new Set(["vitals", "allergy"]);
+const DOSE_SLOTS = [
+  { key: "morning", short: "M", label: "Morning" },
+  { key: "afternoon", short: "A", label: "Afternoon" },
+  { key: "evening", short: "E", label: "Evening" },
+  { key: "night", short: "N", label: "Night" },
+];
+
+const INPUT =
+  "w-full rounded-md border border-[var(--border-input)] bg-white px-2.5 py-1.5 text-[13.5px] text-[var(--text-heading)] " +
+  "placeholder:text-[var(--text-placeholder)] focus:border-[var(--primary)] focus:outline-none focus:shadow-[0_0_0_3px_rgba(37,108,146,0.15)]";
+
+// Same rule the PDF uses (backend/services/pdf_service.py, _vitals_block):
+// height above 30 is taken as cm, otherwise metres. Keep the two in step.
+// The bands come from the template's BMI options ("<18" for Neurology, "<18.5"
+// for Nephrology, ">24.5" for both).
+function calculateBmi(height, weight, options = ["<18", ">24.5"]) {
+  const h = parseFloat(height);
+  const w = parseFloat(weight);
+  if (!(h > 0) || !(w > 0)) return null;
+  const m = h > 30 ? h / 100 : h;
+  const bmi = w / (m * m);
+  if (!Number.isFinite(bmi)) return null;
+  const low = options.find((o) => o.trim().startsWith("<"));
+  const high = options.find((o) => o.trim().startsWith(">"));
+  const limit = (o) => parseFloat(o.replace(/[<>\s]/g, ""));
+  const band = low && bmi < limit(low) ? low : high && bmi > limit(high) ? high : null;
+  return { value: bmi, band };
+}
+
+/** "Nurse: Kayal R" style chip for the role strip. */
+function RoleName({ role, label, name }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <RoleBadge role={role} />
+      <span className="text-[var(--text-secondary)]">{label}:</span>
+      <span className={name ? "font-semibold text-[var(--text-heading)]" : "italic text-[var(--text-tertiary)]"}>{name || "Not set"}</span>
+    </span>
+  );
+}
 
 function formatDiffValue(val) {
   if (val === null || val === undefined || val === "") return "—";
@@ -20,20 +63,114 @@ function formatDiffValue(val) {
   return String(val);
 }
 
-function DrugAutocompleteInput({
-  value,
-  chemicalName,
-  formularyMatched,
-  ambiguity,
-  onChange,
-  onSelectFormulary,
-  onFocusField,
-}) {
+function isEmptyValue(v) {
+  if (v === null || v === undefined || v === "") return true;
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === "object") return Object.values(v).every((x) => x === null || x === undefined || x === "");
+  return false;
+}
+
+/** Yes / No as two large buttons instead of tiny radios. */
+function YesNo({ value, onChange, onFocus, name }) {
+  return (
+    <div role="radiogroup" aria-label={name} className="inline-flex shrink-0 overflow-hidden rounded-md border border-[var(--border-input)] bg-white">
+      {[
+        { label: "Yes", v: true },
+        { label: "No", v: false },
+      ].map((opt, i) => {
+        const on = value === opt.v;
+        return (
+          <button
+            key={opt.label}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(on ? null : opt.v)}
+            onFocus={onFocus}
+            title={on ? "Click again to clear" : undefined}
+            className={`min-w-[52px] px-3 py-1.5 text-[13px] font-bold transition-colors ${i === 0 ? "" : "border-l border-[var(--border-input)]"} ${
+              on
+                ? opt.v
+                  ? "bg-[var(--primary)] text-white"
+                  : "bg-[var(--text-secondary)] text-white"
+                : "text-[var(--text-secondary)] hover:bg-[var(--surface-soft)]"
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Chip({ checked, onClick, onFocus, children, multi = false }) {
+  return (
+    <button
+      type="button"
+      role={multi ? "checkbox" : "radio"}
+      aria-checked={checked}
+      onClick={onClick}
+      onFocus={onFocus}
+      className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[12.5px] font-semibold transition-colors ${
+        checked
+          ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+          : "border-[var(--border-input)] bg-white text-[var(--text-primary)] hover:border-[var(--primary)] hover:bg-[var(--surface-soft)]"
+      }`}
+    >
+      {checked && multi && <Icon.Check size={12} />}
+      {children}
+    </button>
+  );
+}
+
+// The list is drawn on document.body, not inside the medication table: the
+// table scrolls sideways and its section clips overflow, which used to hide
+// the list. It opens below the box when there is room, otherwise above.
+const LIST_MAX = 260;   // px, tallest the list gets
+const LIST_MIN = 120;   // px, below this it flips to the roomier side
+const LIST_GAP = 4;
+const VIEW_PAD = 8;
+
+function placeList(anchor) {
+  const r = anchor.getBoundingClientRect();
+  const below = window.innerHeight - r.bottom - LIST_GAP - VIEW_PAD;
+  const above = r.top - LIST_GAP - VIEW_PAD;
+  const up = below < Math.min(LIST_MAX, LIST_MIN * 2) && above > below;
+  const room = Math.max(LIST_MIN, Math.min(LIST_MAX, up ? above : below));
+  const width = Math.min(Math.max(r.width, 260), window.innerWidth - 2 * VIEW_PAD);
+  return {
+    position: "fixed",
+    left: Math.max(VIEW_PAD, Math.min(r.left, window.innerWidth - width - VIEW_PAD)),
+    width,
+    maxHeight: room,
+    ...(up ? { bottom: window.innerHeight - r.top + LIST_GAP } : { top: r.bottom + LIST_GAP }),
+  };
+}
+
+function DrugAutocompleteInput({ value, onChange, onSelectFormulary, onFocusField, flagged }) {
   const [suggestions, setSuggestions] = useState([]);
   const [open, setOpen] = useState(false);
+  const [listStyle, setListStyle] = useState(null);
   const timerRef = useRef(null);
+  const inputRef = useRef(null);
+  const showList = open && suggestions.length > 0;
 
-  const candidates = ambiguity?.candidates || [];
+  const reposition = useCallback(() => {
+    if (inputRef.current) setListStyle(placeList(inputRef.current));
+  }, []);
+
+  // Follow the box while the page or the table scrolls, or the window resizes.
+  useLayoutEffect(() => {
+    if (!showList) return undefined;
+    reposition();
+    window.addEventListener("scroll", reposition, true);
+    window.addEventListener("resize", reposition);
+    return () => {
+      window.removeEventListener("scroll", reposition, true);
+      window.removeEventListener("resize", reposition);
+    };
+  }, [showList, reposition]);
 
   const handleInput = (text) => {
     onChange(text);
@@ -50,91 +187,256 @@ function DrugAutocompleteInput({
     }
   };
 
-  const dropdownList = suggestions.length > 0 ? suggestions : candidates;
-
   return (
     <div className="relative w-full">
-      <div className="flex items-center gap-1.5">
-        <input
-          type="text"
-          value={value || ""}
-          onChange={(e) => handleInput(e.target.value)}
-          onFocus={() => {
-            onFocusField?.();
-            if (dropdownList.length > 0) setOpen(true);
-          }}
-          onBlur={() => setTimeout(() => setOpen(false), 180)}
-          placeholder="Type drug name or pick from formulary..."
-          className={`w-full rounded border px-2 py-1 text-xs focus:outline-none focus:ring-1 ${
-            ambiguity
-              ? "border-amber-400 bg-amber-50/40 focus:ring-amber-500"
-              : "border-gray-300 bg-white focus:border-indigo-500 focus:ring-indigo-500"
-          }`}
-        />
-        {formularyMatched && (
-          <span
-            title={chemicalName || "Matched in hospital formulary"}
-            className="shrink-0 rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700"
-          >
-            ✓ Formulary
-          </span>
-        )}
-      </div>
+      <input
+        ref={inputRef}
+        type="text"
+        value={value || ""}
+        onChange={(e) => handleInput(e.target.value)}
+        onFocus={() => {
+          onFocusField?.();
+          if (suggestions.length > 0) setOpen(true);
+        }}
+        onBlur={() => setTimeout(() => setOpen(false), 180)}
+        placeholder="Drug name and strength"
+        className={`${INPUT} font-semibold ${flagged ? "border-[var(--warning-border-strong)] bg-[var(--warning-surface-soft)]" : ""}`}
+      />
 
-      {chemicalName && (
-        <div className="mt-0.5 text-[10px] text-gray-500 truncate">
-          Generic: {chemicalName}
-        </div>
-      )}
-
-      {/* Uncertain drug dropdown prompt */}
-      {ambiguity && candidates.length > 0 && (
-        <div className="mt-1 flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-semibold text-amber-700">
-            Uncertain match — select or keep typed:
-          </span>
-          <select
-            value=""
-            onChange={(e) => {
-              const chosen = candidates.find((c) => c.drug_name === e.target.value);
-              if (chosen) onSelectFormulary(chosen);
-            }}
-            className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-900 focus:outline-none"
-          >
-            <option value="">Choose relevant medicine…</option>
-            {candidates.map((c) => (
-              <option key={c.drug_name} value={c.drug_name}>
-                {c.drug_name} {c.chemical_name ? `(${c.chemical_name})` : ""}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {/* Live autocomplete dropdown when typing manually */}
-      {open && dropdownList.length > 0 && (
-        <div className="absolute left-0 right-0 z-30 mt-1 max-h-44 overflow-y-auto rounded-md border border-gray-200 bg-white shadow-lg">
-          {dropdownList.map((item) => (
+      {showList && listStyle && createPortal(
+        <div
+          style={listStyle}
+          role="listbox"
+          className="z-40 overflow-y-auto rounded-lg border border-[var(--border-soft)] bg-white shadow-lg"
+          onMouseDown={(e) => e.preventDefault()}
+        >
+          <div className="border-b border-[var(--border-soft)] px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[var(--text-tertiary)]">
+            Hospital formulary
+          </div>
+          {suggestions.map((item) => (
             <button
-              key={item.drug_name}
+              key={`${item.kind || "brand"}:${item.drug_name}`}
               type="button"
               onMouseDown={(e) => {
                 e.preventDefault();
                 onSelectFormulary(item);
                 setOpen(false);
               }}
-              className="flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs hover:bg-indigo-50 border-b border-gray-100 last:border-b-0"
+              className="flex w-full items-center justify-between gap-2 border-b border-[var(--border-soft)] px-3 py-2 text-left text-[13px] last:border-b-0 hover:bg-[var(--surface-soft)]"
             >
-              <span className="font-semibold text-gray-900">{item.drug_name}</span>
+              <span className="font-bold text-[var(--text-heading)]">
+                {item.drug_name}
+                {item.kind === "generic" ? <span className="ml-1 font-semibold text-[var(--text-tertiary)]">(generic)</span> : null}
+              </span>
               {item.chemical_name && (
-                <span className="ml-2 text-[10px] text-gray-500 truncate max-w-[45%]">
-                  {item.chemical_name}
-                </span>
+                <span className="max-w-[50%] truncate text-[11.5px] text-[var(--text-secondary)]">{item.chemical_name}</span>
               )}
             </button>
           ))}
-        </div>
+        </div>,
+        document.body
       )}
+    </div>
+  );
+}
+
+function MedicationsTable({ meds, medAmbs, onFieldChange, inspect }) {
+  const updateRow = (idx, patch) => {
+    const next = meds.map((m, i) => (i === idx ? { ...(typeof m === "object" ? m : { drug: m }), ...patch } : m));
+    onFieldChange("medications", next);
+  };
+
+  return (
+    <div className="space-y-2">
+      <div className="overflow-x-auto rounded-lg border border-[var(--border-default)]">
+        <table className="w-full min-w-[560px] text-left">
+          <thead className="bg-[var(--canvas)] text-[10.5px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+            <tr>
+              <th className="px-3 py-2">Drug</th>
+              <th className="px-2 py-2 text-center" title="Morning · Afternoon · Evening · Night">
+                Dose times
+              </th>
+              <th className="w-28 px-2 py-2">Duration</th>
+              <th className="w-10 px-2 py-2">
+                <span className="sr-only">Remove</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border-soft)]">
+            {meds.length === 0 && (
+              <tr>
+                <td colSpan={4} className="px-3 py-5 text-center text-[12.5px] text-[var(--text-tertiary)]">
+                  No medications yet. They appear here when the doctor prescribes, or add one below.
+                </td>
+              </tr>
+            )}
+            {meds.map((item, idx) => {
+              const row = typeof item === "object" && item !== null ? item : { drug: String(item || "") };
+              const amb = medAmbs[String(idx)];
+              const matched = Boolean(row.formulary_matched || row.formulary_verified);
+              const flagged = Boolean(amb) && !medRowResolved(row);
+              const candidates = amb?.candidates || [];
+              const hasDrug = Boolean((row.drug || "").trim());
+
+              return (
+                <tr
+                  key={idx}
+                  id={`med-row-${idx}`}
+                  className={`align-top ${flagged ? "bg-[var(--warning-surface-soft)]" : "bg-white"}`}
+                  style={flagged ? { boxShadow: "inset var(--status-border-width) 0 0 var(--warning-border-strong)" } : undefined}
+                >
+                  <td className="px-3 py-2">
+                    <DrugAutocompleteInput
+                      value={row.drug}
+                      flagged={flagged}
+                      onFocusField={() => inspect("medications")}
+                      onChange={(text) =>
+                        updateRow(idx, {
+                          drug: text,
+                          chemical_name: "",
+                          intent: undefined,
+                          formulary_verified: false,
+                          formulary_matched: false,
+                          confirmed: false,
+                        })
+                      }
+                      onSelectFormulary={(chosen) =>
+                        updateRow(idx, {
+                          drug: chosen.drug_name,
+                          chemical_name: chosen.chemical_name || "",
+                          intent: chosen.kind || "brand",
+                          formulary_matched: true,
+                          formulary_verified: true,
+                        })
+                      }
+                    />
+
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                      {matched ? (
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full border border-[var(--success-border)] bg-[var(--success-surface)] px-2 py-0.5 font-bold text-[var(--success)]"
+                          title="Matched in the hospital formulary"
+                        >
+                          <Icon.Check size={11} /> Formulary
+                        </span>
+                      ) : row.confirmed ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--canvas)] px-2 py-0.5 font-bold text-[var(--text-secondary)]">
+                          <Icon.Lock size={10} /> Kept as typed
+                        </span>
+                      ) : hasDrug && !flagged ? (
+                        <span className="font-semibold text-[var(--text-tertiary)]">Not matched to formulary</span>
+                      ) : null}
+                      {row.chemical_name && (
+                        <span className="truncate text-[var(--text-secondary)]">
+                          Generic: <span className="font-semibold">{row.chemical_name}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    {flagged && (
+                      <div className="mt-2 rounded-md border border-[var(--warning-border)] bg-white p-2">
+                        <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold text-[var(--warning-dark)]">
+                          <Icon.Alert size={12} />
+                          {candidates.length > 0 ? "Did you mean:" : amb.message || "Check this drug name"}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {candidates.map((c) => (
+                            <button
+                              key={`${c.kind || "brand"}:${c.drug_name}`}
+                              type="button"
+                              onClick={() =>
+                                updateRow(idx, {
+                                  drug: c.drug_name,
+                                  chemical_name: c.chemical_name || "",
+                                  intent: c.kind || "brand",
+                                  formulary_matched: true,
+                                  formulary_verified: true,
+                                })
+                              }
+                              title={c.chemical_name || undefined}
+                              className="rounded-full border border-[var(--primary)] bg-[var(--surface-soft)] px-2.5 py-1 text-[12px] font-bold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
+                            >
+                              {c.drug_name}
+                              {c.kind === "generic" ? " (generic)" : c.chemical_name ? ` · ${c.chemical_name}` : ""}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => updateRow(idx, { confirmed: true })}
+                            disabled={!hasDrug}
+                            className="rounded-full border border-[var(--border-default)] bg-white px-2.5 py-1 text-[12px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)] disabled:opacity-50"
+                          >
+                            Keep “{(row.drug || "").trim() || "…"}” as typed
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </td>
+                  <td className="px-2 py-2">
+                    <div className="flex justify-center gap-1">
+                      {DOSE_SLOTS.map((slot) => {
+                        const on = Boolean(row[slot.key]);
+                        return (
+                          <button
+                            key={slot.key}
+                            type="button"
+                            role="checkbox"
+                            aria-checked={on}
+                            aria-label={slot.label}
+                            title={slot.label}
+                            onClick={() => updateRow(idx, { [slot.key]: !on })}
+                            onFocus={() => inspect("medications")}
+                            className={`h-9 w-9 rounded-md border text-[13px] font-extrabold transition-colors ${
+                              on
+                                ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+                                : "border-[var(--border-input)] bg-white text-[var(--text-tertiary)] hover:border-[var(--primary)]"
+                            }`}
+                          >
+                            {slot.short}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </td>
+                  <td className="px-2 py-2">
+                    <input
+                      type="text"
+                      value={row.duration || ""}
+                      onChange={(e) => updateRow(idx, { duration: e.target.value })}
+                      onFocus={() => inspect("medications")}
+                      placeholder="5 days"
+                      className={INPUT}
+                    />
+                  </td>
+                  <td className="px-2 py-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => onFieldChange("medications", meds.filter((_, i) => i !== idx))}
+                      className="flex h-9 w-9 items-center justify-center rounded-md text-[var(--text-tertiary)] hover:bg-[var(--danger-surface)] hover:text-[var(--danger)]"
+                      title="Remove medication"
+                      aria-label={`Remove ${row.drug || "medication"}`}
+                    >
+                      <Icon.X size={15} />
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <button
+        type="button"
+        onClick={() =>
+          onFieldChange("medications", [
+            ...meds,
+            { drug: "", morning: false, afternoon: false, evening: false, night: false, duration: "" },
+          ])
+        }
+        className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-[var(--primary)] bg-white px-3 py-1.5 text-[12.5px] font-bold text-[var(--primary)] hover:bg-[var(--surface-soft)]"
+      >
+        <Icon.Plus size={13} /> Add medication
+      </button>
     </div>
   );
 }
@@ -143,130 +445,216 @@ export default function PdfAssessmentForm({
   template,
   uhid,
   onUhidChange,
+  onUhidCommit,
   patientName,
   onPatientNameChange,
   values = {},
-  jrValues = {},
   diffs = {},
   lockedFields = [],
   sourceMap = {},
   ambiguities = {},
+  termChips = {},
+  onPickTerm,
+  conflicts = {},
+  onOpenConflict,
   onFieldChange,
   onRevertField,
   onInspectField,
+  onShowSource,
+  roleNames = {},
   juniorDoctorName,
-  seniorDoctorName = "Dr. Sumathi S",
+  seniorDoctorName = "",
+  showDiffs = true,
+  onShowDiffsChange,
+  readOnlyIdentity = false,
+  readOnly = false,
 }) {
-  const [showDiffs, setShowDiffs] = useState(true);
-  const [expandedDiffKey, setExpandedDiffKey] = useState(null);
-
   if (!template) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-xl border border-gray-200 bg-white text-sm text-gray-400">
-        Loading A4 assessment template…
+      <div className="flex h-64 items-center justify-center gap-2 rounded-xl border border-[var(--border-soft)] bg-white text-[13px] text-[var(--text-tertiary)]">
+        <Icon.Spinner size={16} /> Loading assessment form…
       </div>
     );
   }
 
   const lockedSet = new Set(lockedFields || []);
+  // Honour template `show_when` (e.g. admission reason only when Admission = YES).
+  const asYesNo = (v) => (v === true || v === "YES" ? "YES" : v === false || v === "NO" ? "NO" : null);
+  const isFieldVisible = (f) => !f.show_when || asYesNo(values[f.show_when.field]) === f.show_when.equals;
   const diffCount = Object.keys(diffs || {}).length;
   const sections = template.sections || [];
   const nurseSections = sections.filter((s) => NURSE_SECTION_IDS.has(s.section_id || s.id));
   const doctorSections = sections.filter((s) => !NURSE_SECTION_IDS.has(s.section_id || s.id));
 
-  const inspect = (key) => {
-    onInspectField?.(key);
+  const inspect = (key) => onInspectField?.(key);
+  const names = {
+    nurse: roleNames.nurse || "",
+    junior_doctor: roleNames.junior_doctor || juniorDoctorName || "",
+    senior_doctor: roleNames.senior_doctor || seniorDoctorName || template.consultant || "",
   };
 
-  const renderFieldWrapper = (field, content) => {
+  const renderFieldWrapper = (field, content, { inline = false } = {}) => {
     const key = field.key;
+    const val = values[key];
     const hasDiff = showDiffs && Boolean(diffs[key]);
-    const hasSource = Boolean(sourceMap[key]?.length);
+    const sourceCount = sourceMap[key]?.length || 0;
     const amb = ambiguities[key];
     const isLocked = lockedSet.has(key);
+    const isMeds = key === "medications";
+    // Medications carry per-row flags in the table; only the model's own note
+    // on the whole list shows at field level.
+    // Recordings that disagree on this field (or on a drug in it).
+    const fieldConflicts = Object.entries(conflicts || {}).filter(
+      ([ck, c]) => !ck.startsWith("_") && c && (c.field || ck) === key
+    );
+    const openConflictsHere = fieldConflicts.filter(([, c]) => c.status === "open");
+    const fieldReview =
+      openConflictsHere.length > 0 || (amb && amb.message && !isLocked && (!isMeds || amb.origin === "ai"));
+    const aiFilled = !isLocked && !isEmptyValue(val);
+
+    const accent = fieldReview
+      ? "var(--warning-border-strong)"
+      : hasDiff
+      ? "var(--role-senior)"
+      : aiFilled
+      ? "var(--source-ai)"
+      : "transparent";
+    const bg = fieldReview ? "var(--warning-surface-soft)" : hasDiff ? "var(--role-senior-surface)" : aiFilled ? "var(--source-ai-surface)" : "transparent";
+
+    const meta = (
+      <div className="flex shrink-0 flex-wrap items-center gap-1">
+        {fieldConflicts.map(([ck, c]) =>
+          c.status === "open" ? (
+            <button
+              key={ck}
+              type="button"
+              onClick={() => onOpenConflict?.(ck)}
+              title="The recordings gave different values. Tap to pick one."
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--warning-border-strong)] px-2 py-0.5 text-[10.5px] font-extrabold text-[var(--warning-dark)] hover:brightness-95"
+            >
+              <Icon.Alert size={10} /> {c.row ? `${c.row}: ` : ""}
+              {(c.candidates || []).length} versions
+            </button>
+          ) : (
+            <button
+              key={ck}
+              type="button"
+              onClick={() => onOpenConflict?.(ck)}
+              title="See the versions the recordings gave"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-default)] bg-white px-1.5 py-0.5 text-[10.5px] font-bold text-[var(--text-secondary)]"
+            >
+              {c.row ? `${c.row}: ` : ""}Chosen by {c.by || "clinician"}
+            </button>
+          )
+        )}
+        {fieldReview && openConflictsHere.length === 0 && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--warning-border-strong)] px-2 py-0.5 text-[10.5px] font-extrabold text-[var(--warning-dark)]">
+            <Icon.Alert size={10} /> Needs review
+          </span>
+        )}
+        {hasDiff && (
+          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold text-white" style={{ background: "var(--role-senior)" }}>
+            Changed by Sr.
+          </span>
+        )}
+        {isLocked ? (
+          <span
+            title="Edited by a clinician. The AI will not overwrite this field."
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-default)] bg-white px-1.5 py-0.5 text-[10.5px] font-bold text-[var(--text-secondary)]"
+          >
+            <Icon.Lock size={10} /> Edited
+          </span>
+        ) : aiFilled ? (
+          <span
+            title="Filled in by the AI from the conversation"
+            className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10.5px] font-bold text-[var(--source-ai)]"
+          >
+            <Icon.Sparkle size={10} /> AI
+          </span>
+        ) : null}
+        {sourceCount > 0 && (
+          <button
+            type="button"
+            onClick={() => onShowSource?.(key)}
+            title="Show where this was said in the transcript"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--source-highlight-border)] bg-white px-1.5 py-0.5 text-[10.5px] font-bold text-[var(--source-highlight-border)] hover:bg-[var(--source-highlight)]"
+          >
+            <Icon.Link size={10} /> {sourceCount}
+          </button>
+        )}
+      </div>
+    );
 
     return (
       <div
         key={key}
+        id={`field-${key}`}
         onMouseEnter={() => inspect(key)}
         onFocus={() => inspect(key)}
-        className={`rounded p-1.5 transition-colors ${
-          hasDiff
-            ? "bg-amber-50/70 ring-1 ring-amber-400"
-            : amb
-            ? "bg-orange-50/60 ring-1 ring-orange-300"
-            : "hover:bg-slate-50/80"
-        }`}
+        className="rounded-md px-2.5 py-2 transition-colors"
+        style={{ background: bg, boxShadow: `inset var(--status-border-width) 0 0 ${accent}` }}
       >
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <label className="text-[11px] font-semibold text-gray-700 flex items-center gap-1.5">
-            <span>{field.label || key}</span>
-            {isLocked && (
-              <span title="Manually edited (locked from AI overwrite)" className="text-[10px] text-indigo-600 font-medium">
-                (Edited)
-              </span>
-            )}
-            {hasSource && (
-              <span title="Hover or focus to highlight source in transcript" className="h-1.5 w-1.5 rounded-full bg-indigo-400 inline-block" />
-            )}
-          </label>
+        {inline ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <label className="text-[13px] font-semibold text-[var(--text-heading)]">{field.label || key}</label>
+              {meta}
+            </div>
+            {content}
+          </div>
+        ) : (
+          <>
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
+              <label className="text-[12px] font-bold text-[var(--text-heading)]">{field.label || key}</label>
+              {meta}
+            </div>
+            {content}
+          </>
+        )}
 
-          {hasDiff && (
-            <button
-              type="button"
-              onClick={() => {
-                setExpandedDiffKey(expandedDiffKey === key ? null : key);
-                inspect(key);
-              }}
-              className="rounded-full bg-amber-100 border border-amber-300 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-200"
-            >
-              Modified by Sr.
-            </button>
-          )}
-        </div>
+        {!readOnly && <TermChips field={key} chips={termChips[key]} onPick={onPickTerm} />}
 
-        {content}
-
-        {hasDiff && expandedDiffKey !== key && (
-          <div className="mt-1 flex items-center justify-between gap-2 rounded bg-amber-100/70 px-2 py-0.5 text-[10px] text-amber-900">
-            <span className="truncate">
-              <strong>Jr. Doctor:</strong>{" "}
-              <span className="line-through text-gray-600">{formatDiffValue(diffs[key].jr)}</span>
+        {hasDiff && (
+          <div className="mt-1.5 flex items-center justify-between gap-2 rounded-md border border-[var(--role-senior-border)] bg-white px-2.5 py-1 text-[12px]">
+            <span className="min-w-0 truncate">
+              <span className="font-bold" style={{ color: "var(--role-junior)" }}>
+                Jr. wrote:
+              </span>{" "}
+              <span className="text-[var(--text-secondary)] line-through">{formatDiffValue(diffs[key].jr)}</span>
             </span>
-            <button
-              type="button"
-              onClick={() => onRevertField?.(key)}
-              className="shrink-0 font-semibold text-amber-900 underline hover:text-amber-700"
-            >
-              Revert
-            </button>
-          </div>
-        )}
-
-        {amb && (
-          <div className="mt-1 rounded bg-orange-100/80 px-2 py-1 text-[10px] text-orange-900">
-            <strong>Needs clinician check:</strong> {amb.message}
-          </div>
-        )}
-
-        {hasDiff && expandedDiffKey === key && (
-          <div className="mt-1.5 rounded border border-amber-300 bg-white p-2 text-[11px] shadow-xs space-y-1">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="font-semibold text-red-700">Jr. Doctor: </span>
-                <span className="line-through text-gray-600">{formatDiffValue(diffs[key].jr)}</span>
-              </div>
+            {!readOnly && (
               <button
                 type="button"
                 onClick={() => onRevertField?.(key)}
-                className="shrink-0 rounded border border-gray-300 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 hover:bg-gray-100"
+                className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 font-bold text-[var(--role-senior)] hover:bg-[var(--role-senior-surface)]"
               >
-                Revert to Jr.
+                <Icon.Undo size={12} /> Revert to Jr.
               </button>
-            </div>
-            <div>
-              <span className="font-semibold text-emerald-700">Sr. Doctor: </span>
-              <span className="text-gray-900">{formatDiffValue(diffs[key].sr)}</span>
+            )}
+          </div>
+        )}
+
+        {fieldReview && (
+          <div className="mt-1.5 rounded-md border border-[var(--warning-border)] bg-white px-2.5 py-2 text-[12px] text-[var(--warning-dark)]">
+            <div className="font-semibold">{amb.message}</div>
+            {amb.quote && <div className="mt-0.5 text-[var(--text-secondary)]">“{amb.quote}”</div>}
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => onFieldChange(key, values[key] ?? null)}
+                className="inline-flex items-center gap-1 rounded-md bg-[var(--warning)] px-2.5 py-1 text-[12px] font-bold text-white hover:bg-[var(--warning-dark)]"
+              >
+                <Icon.Check size={12} /> {isMeds ? "Confirm list" : "Confirm as is"}
+              </button>
+              {sourceCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onShowSource?.(key)}
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-default)] bg-white px-2.5 py-1 text-[12px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--canvas)]"
+                >
+                  <Icon.Link size={12} /> Show in transcript
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -277,6 +665,7 @@ export default function PdfAssessmentForm({
   const renderFieldInput = (field) => {
     const key = field.key;
     const val = values[key];
+    const focus = () => inspect(key);
 
     if (field.type === "textarea") {
       return (
@@ -284,83 +673,70 @@ export default function PdfAssessmentForm({
           rows={3}
           value={val || ""}
           onChange={(e) => onFieldChange(key, e.target.value)}
-          onFocus={() => inspect(key)}
+          onFocus={focus}
           placeholder="Speak or type here…"
-          className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-900 focus:border-indigo-500 focus:outline-none"
+          className={`${INPUT} min-h-[76px] resize-y leading-relaxed`}
         />
       );
     }
 
     if (field.type === "boolean") {
-      return (
-        <div className="flex items-center gap-3">
-          {[
-            { label: "Yes", v: true },
-            { label: "No", v: false },
-          ].map((opt) => (
-            <label key={opt.label} className="inline-flex items-center gap-1 text-xs cursor-pointer">
-              <input
-                type="radio"
-                name={`bool_${key}`}
-                checked={val === opt.v}
-                onChange={() => onFieldChange(key, opt.v)}
-                onFocus={() => inspect(key)}
-                className="accent-indigo-600"
-              />
-              <span>{opt.label}</span>
-            </label>
-          ))}
-        </div>
-      );
+      const b = val === true || val === "YES" ? true : val === false || val === "NO" ? false : null;
+      return <YesNo name={field.label} value={b} onChange={(v) => onFieldChange(key, v)} onFocus={focus} />;
     }
 
     if (field.type === "boolean_with_text") {
-      const obj = typeof val === "object" && val !== null ? val : { answer: null, details: "" };
+      const rawObj = typeof val === "object" && val !== null ? val : {};
+      const asBool = (a) => (a === true || a === "YES" ? true : a === false || a === "NO" ? false : null);
+      // Older drafts stored the text under "text"; the form and PDF use "details".
+      const obj = { answer: asBool(rawObj.answer), details: rawObj.details ?? rawObj.text ?? "" };
+      const compact = field.detail_label === "Duration";
       return (
-        <div className="flex flex-wrap items-center gap-3">
-          {[
-            { label: "Yes", v: true },
-            { label: "No", v: false },
-          ].map((opt) => (
-            <label key={opt.label} className="inline-flex items-center gap-1 text-xs cursor-pointer">
-              <input
-                type="radio"
-                name={`bwt_${key}`}
-                checked={obj.answer === opt.v}
-                onChange={() => onFieldChange(key, { ...obj, answer: opt.v })}
-                onFocus={() => inspect(key)}
-                className="accent-indigo-600"
-              />
-              <span>{opt.label}</span>
-            </label>
-          ))}
+        <div className={`flex items-center gap-2 ${compact ? "flex-nowrap" : "flex-wrap"}`}>
+          <YesNo name={field.label} value={obj.answer} onChange={(v) => onFieldChange(key, { ...obj, answer: v })} onFocus={focus} />
           <input
             type="text"
             value={obj.details || ""}
             onChange={(e) => onFieldChange(key, { ...obj, details: e.target.value })}
-            onFocus={() => inspect(key)}
-            placeholder="Specify details if Yes…"
-            className="flex-1 min-w-44 rounded border border-gray-300 bg-white px-2 py-1 text-xs focus:border-indigo-500 focus:outline-none"
+            onFocus={focus}
+            placeholder={field.detail_label || (obj.answer === true ? "Which drug, what reaction?" : "Details if Yes")}
+            aria-label={`${field.label} ${field.detail_label || "details"}`}
+            className={compact ? `${INPUT.replace("w-full ", "")} w-36 flex-none` : `${INPUT} min-w-44 flex-1`}
           />
+        </div>
+      );
+    }
+
+    if (field.type === "radio_group" && key === "bmi") {
+      const calc = calculateBmi(values.height, values.weight, field.options);
+      // An option someone picked wins; otherwise show what the PDF will tick.
+      const shown = val || calc?.band || null;
+      return (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div role="radiogroup" className="flex flex-wrap gap-1.5">
+            {(field.options || []).map((opt) => (
+              <Chip key={opt} checked={shown === opt} onFocus={focus} onClick={() => onFieldChange(key, val === opt ? null : opt)}>
+                {opt}
+              </Chip>
+            ))}
+          </div>
+          {calc && (
+            <span className="text-[12px] text-[var(--text-secondary)]" title="Worked out from height and weight, same as the PDF">
+              BMI <span className="font-bold text-[var(--text-heading)]">{calc.value.toFixed(1)}</span> (calculated
+              {calc.band ? "" : ", normal range"})
+            </span>
+          )}
         </div>
       );
     }
 
     if (field.type === "radio_group") {
       return (
-        <div className="flex flex-wrap gap-2">
+        <div role="radiogroup" className="flex flex-wrap gap-1.5">
           {(field.options || []).map((opt) => (
-            <label key={opt} className="inline-flex items-center gap-1 rounded border border-gray-200 bg-white px-2 py-0.5 text-[11px] cursor-pointer">
-              <input
-                type="radio"
-                name={`rg_${key}`}
-                checked={val === opt}
-                onChange={() => onFieldChange(key, opt)}
-                onFocus={() => inspect(key)}
-                className="accent-indigo-600"
-              />
-              <span>{opt}</span>
-            </label>
+            <Chip key={opt} checked={val === opt} onFocus={focus} onClick={() => onFieldChange(key, val === opt ? null : opt)}>
+              {opt}
+            </Chip>
           ))}
         </div>
       );
@@ -369,28 +745,19 @@ export default function PdfAssessmentForm({
     if (field.type === "checkbox_group") {
       const arr = Array.isArray(val) ? val : [];
       return (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {(field.options || []).map((opt) => {
             const checked = arr.includes(opt);
             return (
-              <label
+              <Chip
                 key={opt}
-                className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] cursor-pointer ${
-                  checked ? "border-indigo-400 bg-indigo-50 text-indigo-800 font-semibold" : "border-gray-200 bg-white text-gray-700"
-                }`}
+                multi
+                checked={checked}
+                onFocus={focus}
+                onClick={() => onFieldChange(key, checked ? arr.filter((x) => x !== opt) : [...arr, opt])}
               >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={(e) => {
-                    const next = e.target.checked ? [...arr, opt] : arr.filter((x) => x !== opt);
-                    onFieldChange(key, next);
-                  }}
-                  onFocus={() => inspect(key)}
-                  className="accent-indigo-600"
-                />
-                <span>{opt}</span>
-              </label>
+                {opt}
+              </Chip>
             );
           })}
         </div>
@@ -399,107 +766,8 @@ export default function PdfAssessmentForm({
 
     if (field.type === "list" && key === "medications") {
       const meds = Array.isArray(val) ? val : [];
-      const medAmbs = ambiguities.medications || {};
-      return (
-        <div className="space-y-2">
-          <div className="overflow-x-auto border border-gray-300 rounded">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-gray-100 border-b border-gray-300 text-[10px] uppercase text-gray-600">
-                <tr>
-                  <th className="py-1.5 px-2">Drug & Dosage (Formulary)</th>
-                  <th className="py-1.5 px-1.5 text-center w-8">M</th>
-                  <th className="py-1.5 px-1.5 text-center w-8">A</th>
-                  <th className="py-1.5 px-1.5 text-center w-8">E</th>
-                  <th className="py-1.5 px-1.5 text-center w-8">N</th>
-                  <th className="py-1.5 px-2 w-24">Duration</th>
-                  <th className="py-1.5 px-1.5 w-8"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {meds.length === 0 && (
-                  <tr>
-                    <td colSpan={7} className="py-2 px-2 text-center text-[11px] text-gray-400 italic">
-                      No medications drafted yet.
-                    </td>
-                  </tr>
-                )}
-                {meds.map((item, idx) => {
-                  const row = typeof item === "object" && item !== null ? item : { drug: String(item || "") };
-                  const updateRow = (patch) => {
-                    const next = meds.map((m, i) => (i === idx ? { ...(typeof m === "object" ? m : { drug: m }), ...patch } : m));
-                    onFieldChange("medications", next);
-                  };
-                  return (
-                    <tr key={idx} className="bg-white align-top">
-                      <td className="p-1.5">
-                        <DrugAutocompleteInput
-                          value={row.drug}
-                          chemicalName={row.chemical_name}
-                          formularyMatched={row.formulary_matched || row.formulary_verified}
-                          ambiguity={medAmbs[String(idx)]}
-                          onFocusField={() => inspect("medications")}
-                          onChange={(text) => updateRow({ drug: text, formulary_verified: false, formulary_matched: false })}
-                          onSelectFormulary={(chosen) =>
-                            updateRow({
-                              drug: chosen.drug_name,
-                              chemical_name: chosen.chemical_name || "",
-                              formulary_matched: true,
-                              formulary_verified: true,
-                            })
-                          }
-                        />
-                      </td>
-                      {["morning", "afternoon", "evening", "night"].map((slot) => (
-                        <td key={slot} className="p-1.5 text-center pt-2.5">
-                          <input
-                            type="checkbox"
-                            checked={Boolean(row[slot])}
-                            onChange={(e) => updateRow({ [slot]: e.target.checked })}
-                            onFocus={() => inspect("medications")}
-                            className="accent-indigo-600"
-                          />
-                        </td>
-                      ))}
-                      <td className="p-1.5">
-                        <input
-                          type="text"
-                          value={row.duration || ""}
-                          onChange={(e) => updateRow({ duration: e.target.value })}
-                          onFocus={() => inspect("medications")}
-                          placeholder="5 days"
-                          className="w-full rounded border border-gray-300 px-1.5 py-1 text-xs focus:border-indigo-500 focus:outline-none"
-                        />
-                      </td>
-                      <td className="p-1.5 text-center pt-2">
-                        <button
-                          type="button"
-                          onClick={() => onFieldChange("medications", meds.filter((_, i) => i !== idx))}
-                          className="text-red-500 hover:text-red-700 font-bold text-xs"
-                          title="Remove medication"
-                        >
-                          ×
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              onFieldChange("medications", [
-                ...meds,
-                { drug: "", morning: false, afternoon: false, evening: false, night: false, duration: "" },
-              ])
-            }
-            className="rounded border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100"
-          >
-            + Add Medication
-          </button>
-        </div>
-      );
+      const medAmbs = ambiguities.medications?.rows ?? ambiguities.medications ?? {};
+      return <MedicationsTable meds={meds} medAmbs={medAmbs} onFieldChange={onFieldChange} inspect={inspect} />;
     }
 
     if (field.type === "list") {
@@ -520,9 +788,9 @@ export default function PdfAssessmentForm({
                 .filter(Boolean)
             )
           }
-          onFocus={() => inspect(key)}
+          onFocus={focus}
           placeholder="One item per line…"
-          className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs focus:border-indigo-500 focus:outline-none"
+          className={`${INPUT} resize-y leading-relaxed`}
         />
       );
     }
@@ -532,117 +800,216 @@ export default function PdfAssessmentForm({
         type="text"
         value={val || ""}
         onChange={(e) => onFieldChange(key, e.target.value)}
-        onFocus={() => inspect(key)}
+        onFocus={focus}
         placeholder="—"
-        className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-900 focus:border-indigo-500 focus:outline-none"
+        className={INPUT}
       />
     );
   };
 
-  const renderSectionBox = (section) => {
+  const renderSectionBox = (section, { narrow = false } = {}) => {
     const secId = section.section_id || section.id;
     const isVitals = secId === "vitals";
+    const fields = (section.fields || []).filter(isFieldVisible);
+    // Yes / No / Duration table (Nephrology symptoms): one compact row per symptom, two columns.
+    if (section.layout === "symptom_table") {
+      return (
+        <section key={secId} className="overflow-hidden rounded-lg border border-[var(--border-soft)] bg-white">
+          <h3 className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--surface-soft)] px-3 py-1.5 text-[11.5px] font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
+            <span>{section.title || secId}</span>
+            <span className="font-bold normal-case tracking-normal text-[var(--text-tertiary)]">Yes / No · Duration</span>
+          </h3>
+          <div className="space-y-0.5 p-2">
+            {fields.map((f) =>
+              renderFieldWrapper(
+                f,
+                <fieldset disabled={readOnly} className="contents">
+                  {renderFieldInput(f)}
+                </fieldset>,
+                { inline: true }
+              )
+            )}
+          </div>
+        </section>
+      );
+    }
+    const allBoolean = fields.length > 1 && fields.every((f) => f.type === "boolean" || (f.type === "text" && /specify|other/i.test(f.key)));
     return (
-      <div key={secId} className="border border-gray-400 bg-white">
-        <div className="border-b border-gray-400 bg-gray-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-gray-800">
+      <section key={secId} className="overflow-hidden rounded-lg border border-[var(--border-soft)] bg-white">
+        <h3 className="border-b border-[var(--border-soft)] bg-[var(--surface-soft)] px-3 py-1.5 text-[11.5px] font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">
           {section.title || secId}
+        </h3>
+        <div
+          className={`p-2 ${
+            isVitals ? "grid grid-cols-2 gap-1.5 sm:grid-cols-4" : allBoolean && !narrow ? "grid grid-cols-1 gap-1 sm:grid-cols-2" : allBoolean ? "space-y-1" : "space-y-1.5"
+          }`}
+        >
+          {fields.map((f) => {
+            const inline = f.type === "boolean";
+            const wide = allBoolean && !narrow && f.type !== "boolean";
+            const node = renderFieldWrapper(
+              f,
+              <fieldset disabled={readOnly} className="contents">
+                {renderFieldInput(f)}
+              </fieldset>,
+              { inline }
+            );
+            return wide ? (
+              <div key={f.key} className="sm:col-span-2">
+                {node}
+              </div>
+            ) : (
+              node
+            );
+          })}
         </div>
-        <div className={`p-2.5 ${isVitals ? "grid grid-cols-2 sm:grid-cols-4 gap-2" : "space-y-2"}`}>
-          {(section.fields || []).map((f) => renderFieldWrapper(f, renderFieldInput(f)))}
-        </div>
-      </div>
+      </section>
     );
   };
 
-  // Initial Assessment pairs cardiac_history + clinical_notes side by side like the A4 PDF
-  const historySec = doctorSections.find((s) => (s.section_id || s.id) === "cardiac_history");
+  // Initial Assessment pairs the Yes / No history (Neurology "cardiac_history",
+  // Orthopedics "past_history") with clinical_notes side by side like the A4 PDF
+  const HISTORY_IDS = ["cardiac_history", "past_history"];
+  const historySec = doctorSections.find((s) => HISTORY_IDS.includes(s.section_id || s.id));
   const notesSec = doctorSections.find((s) => (s.section_id || s.id) === "clinical_notes");
-  const otherDoctorSections = doctorSections.filter(
-    (s) => !["cardiac_history", "clinical_notes"].includes(s.section_id || s.id)
-  );
+  const paired = new Set(historySec && notesSec ? [historySec.section_id || historySec.id, "clinical_notes"] : []);
+  const otherDoctorSections = doctorSections.filter((s) => !paired.has(s.section_id || s.id));
+
+  const uhidMissing = !uhid.trim();
 
   return (
-    <div className="mx-auto max-w-[820px] rounded-sm border border-gray-400 bg-white shadow-md p-5 space-y-3 text-gray-900">
-      {/* Hospital A4 Header */}
-      <div className="border-b-2 border-gray-800 pb-2 flex flex-wrap items-end justify-between gap-2">
+    <div className="mx-auto max-w-[880px] space-y-4 rounded-xl border border-[var(--border-soft)] bg-white p-4 shadow-sm sm:p-5">
+      {/* Hospital header */}
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--text-heading)] pb-2">
         <div>
-          <div className="text-sm font-extrabold tracking-wide uppercase text-gray-900">
-            KG Hospital, Coimbatore
-          </div>
-          <div className="text-xs font-bold text-indigo-800">
-            {template.title || template.template_id}
+          <div className="text-[13px] font-extrabold uppercase tracking-wide text-[var(--text-heading)]">KG Hospital, Coimbatore</div>
+          <div className="text-[13px] font-bold text-[var(--primary)]">
+            {template.title || template.display_name || template.template_id}
           </div>
         </div>
-        <div className="text-[11px] text-gray-600 text-right">
+        <div className="text-right text-[11.5px] text-[var(--text-secondary)]">
           <div>Date: {new Date().toLocaleDateString()}</div>
           <div>
-            Consultant: <span className="font-semibold text-gray-900">{seniorDoctorName}</span>
-            {juniorDoctorName ? ` • Jr: ${juniorDoctorName}` : ""}
+            Consultant: <span className="font-semibold text-[var(--text-heading)]">{names.senior_doctor || "—"}</span>
           </div>
         </div>
       </div>
 
-      {/* Patient Block */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border border-gray-400 bg-gray-50/70 p-2.5">
+      {/* Who is on this note, by role */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-md border border-[var(--border-soft)] px-3 py-2 text-[12px]" aria-label="Care team">
+        <RoleName role="nurse" label="Nurse" name={names.nurse} />
+        <RoleName role="junior_doctor" label="Jr. Doctor" name={names.junior_doctor} />
+        <RoleName role="senior_doctor" label="Sr. Doctor (Consultant)" name={names.senior_doctor} />
+      </div>
+
+      {/* Patient block */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="block text-[10px] font-bold uppercase text-gray-600 mb-0.5">
-            Patient UHID *
+          <label htmlFor="patient-uhid" className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+            Patient UHID <span className="text-[var(--danger)]">*</span>
           </label>
           <input
+            id="patient-uhid"
             type="text"
             value={uhid}
+            readOnly={readOnly || readOnlyIdentity}
+            disabled={readOnly}
             onChange={(e) => onUhidChange(e.target.value)}
+            onBlur={() => onUhidCommit?.()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
             placeholder="e.g. KG-2026-001"
-            className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs font-mono font-semibold focus:border-indigo-500 focus:outline-none"
+            className={`${INPUT} font-mono font-bold ${uhidMissing ? "border-[var(--warning-border-strong)] bg-[var(--warning-surface-soft)]" : ""} ${
+              readOnly || readOnlyIdentity ? "bg-[var(--canvas)]" : ""
+            }`}
           />
+          {uhidMissing && (
+            <p className="mt-1 text-[11.5px] font-semibold text-[var(--warning)]">Required before you can record or save.</p>
+          )}
         </div>
         <div>
-          <label className="block text-[10px] font-bold uppercase text-gray-600 mb-0.5">
-            Patient Name
+          <label htmlFor="patient-name" className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+            Patient name
           </label>
           <input
+            id="patient-name"
             type="text"
             value={patientName}
+            readOnly={readOnly}
+            disabled={readOnly}
             onChange={(e) => onPatientNameChange(e.target.value)}
             placeholder="Patient full name"
-            className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs focus:border-indigo-500 focus:outline-none"
+            className={`${INPUT} ${readOnly ? "bg-[var(--canvas)]" : ""}`}
           />
         </div>
       </div>
 
-      {/* SECTION 1: NURSE SECTION */}
+      {/* Legend */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md bg-[var(--canvas)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-1 rounded-full bg-[var(--source-ai)]" /> AI filled
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Icon.Lock size={11} /> Edited (AI won’t overwrite)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-1 rounded-full bg-[var(--warning-border-strong)]" /> Needs review
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-1 rounded-full" style={{ background: "var(--role-senior)" }} /> Changed by Sr.
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-[var(--source-highlight-border)]">
+          <Icon.Link size={11} /> Show source
+        </span>
+      </div>
+
+      {/* Section 1: vitals & allergy (nurse, Jr. or Sr. doctor) */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between bg-indigo-900 text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-          <span>Section 1 — Nurse Assessment (Vitals & Allergy)</span>
+        <div className="flex items-center gap-2 rounded-md px-3 py-1.5" style={{ background: "var(--role-nurse-surface)" }}>
+          <RoleBadge role="nurse" />
+          <span className="text-[12px] font-extrabold uppercase tracking-wide" style={{ color: "var(--role-nurse)" }}>
+            {nurseSections.some((s) => (s.section_id || s.id) === "allergy") ? <>Vitals &amp; allergy</> : "Vitals"}
+          </span>
+          {names.nurse && <span className="text-[12px] font-semibold text-[var(--text-secondary)]">· {names.nurse}</span>}
         </div>
         {nurseSections.map(renderSectionBox)}
       </div>
 
-      {/* SECTION 2: DOCTOR SECTION */}
-      <div className="space-y-2 pt-1">
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-          <span>Section 2 — Doctor Assessment (Jr. & Sr. Shared)</span>
+      {/* Section 2: doctor */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-1.5" style={{ background: "var(--role-senior-surface)" }}>
+          <div className="flex items-center gap-2">
+            <RoleBadge role="junior_doctor" />
+            <RoleBadge role="senior_doctor" className="-ml-1.5 ring-2 ring-white" />
+            <span className="text-[12px] font-extrabold uppercase tracking-wide" style={{ color: "var(--role-senior)" }}>
+              Doctor assessment
+            </span>
+            <span className="text-[12px] font-semibold text-[var(--text-secondary)]">
+              · {[names.junior_doctor && `Jr: ${names.junior_doctor}`, names.senior_doctor && `Sr: ${names.senior_doctor}`].filter(Boolean).join(" · ")}
+            </span>
+          </div>
           <div className="flex items-center gap-2">
             {diffCount > 0 && (
-              <span className="rounded-full bg-amber-400 text-gray-900 px-2 py-0.5 text-[10px] font-bold">
-                {diffCount} Jr vs Sr {diffCount === 1 ? "change" : "changes"}
+              <span className="rounded-full px-2 py-0.5 text-[11px] font-bold text-white" style={{ background: "var(--role-senior)" }}>
+                {diffCount} {diffCount === 1 ? "change" : "changes"} by Sr.
               </span>
             )}
-            <label className="inline-flex items-center gap-1 text-[10px] font-medium normal-case cursor-pointer">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={showDiffs}
-                onChange={(e) => setShowDiffs(e.target.checked)}
-                className="accent-amber-400"
+                onChange={(e) => onShowDiffsChange?.(e.target.checked)}
+                className="h-3.5 w-3.5 accent-[var(--role-senior)]"
               />
-              <span>Show Jr vs Sr diffs</span>
+              Show Jr vs Sr changes
             </label>
           </div>
         </div>
 
         {historySec && notesSec ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            {renderSectionBox(historySec)}
+          <div className="grid grid-cols-1 gap-2 xl:grid-cols-2">
+            {renderSectionBox(historySec, { narrow: true })}
             {renderSectionBox(notesSec)}
           </div>
         ) : null}

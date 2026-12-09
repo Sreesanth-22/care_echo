@@ -1,0 +1,1055 @@
+{
+ "_about": "Orthopedics terms for the correction layer (starter list, needs an orthopaedic surgeon's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "ortho.symptom.joint_pain",
+   "term": "Joint pain",
+   "category": "symptom",
+   "aliases": [
+    "arthralgia",
+    "moottu vali",
+    "mootu vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.knee_pain",
+   "term": "Knee pain",
+   "category": "symptom",
+   "aliases": [
+    "muzhangaal vali",
+    "mulangal vali",
+    "muttu vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.low_back_pain",
+   "term": "Low back pain",
+   "category": "symptom",
+   "aliases": [
+    "LBP",
+    "lower back pain",
+    "low backache",
+    "backache",
+    "back pain",
+    "idupu vali",
+    "iduppu vali",
+    "mudhugu vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.neck_pain",
+   "term": "Neck pain",
+   "category": "symptom",
+   "aliases": [
+    "cervical pain",
+    "kazhuthu vali",
+    "kaluthu vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.shoulder_pain",
+   "term": "Shoulder pain",
+   "category": "symptom",
+   "aliases": [
+    "thol vali",
+    "tholpattai vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.hip_pain",
+   "term": "Hip pain",
+   "category": "symptom",
+   "aliases": [
+    "hip joint pain"
+   ]
+  },
+  {
+   "id": "ortho.symptom.ankle_pain",
+   "term": "Ankle pain",
+   "category": "symptom",
+   "aliases": []
+  },
+  {
+   "id": "ortho.symptom.heel_pain",
+   "term": "Heel pain",
+   "category": "symptom",
+   "aliases": [
+    "kuthikaal vali",
+    "kuthikal vali"
+   ]
+  },
+  {
+   "id": "ortho.symptom.wrist_pain",
+   "term": "Wrist pain",
+   "category": "symptom",
+   "aliases": []
+  },
+  {
+   "id": "ortho.symptom.radiating_pain",
+   "term": "Radiating pain",
+   "category": "symptom",
+   "aliases": [
+    "radiating to leg",
+    "shooting pain"
+   ]
+  },
+  {
+   "id": "ortho.symptom.joint_swelling",
+   "term": "Joint swelling",
+   "category": "symptom",
+   "aliases": [
+    "swollen joint",
+    "moottu veekam"
+   ]
+  },
+  {
+   "id": "ortho.symptom.joint_stiffness",
+   "term": "Joint stiffness",
+   "category": "symptom",
+   "aliases": [
+    "stiffness",
+    "morning stiffness"
+   ]
+  },
+  {
+   "id": "ortho.symptom.locking",
+   "term": "Locking",
+   "category": "symptom",
+   "aliases": [
+    "knee locking",
+    "joint locking"
+   ]
+  },
+  {
+   "id": "ortho.symptom.giving_way",
+   "term": "Giving way",
+   "category": "symptom",
+   "aliases": [
+    "instability",
+    "knee giving way",
+    "buckling"
+   ]
+  },
+  {
+   "id": "ortho.symptom.numbness",
+   "term": "Numbness",
+   "category": "symptom",
+   "aliases": [
+    "maraththu poguthu",
+    "marathu pogudhu",
+    "maruthu poguthal"
+   ]
+  },
+  {
+   "id": "ortho.symptom.tingling",
+   "term": "Tingling",
+   "category": "symptom",
+   "aliases": [
+    "paresthesia",
+    "pins and needles",
+    "jivvunu",
+    "kooruthal"
+   ]
+  },
+  {
+   "id": "ortho.symptom.weakness",
+   "term": "Weakness",
+   "category": "symptom",
+   "aliases": [
+    "limb weakness",
+    "balaheenam"
+   ]
+  },
+  {
+   "id": "ortho.symptom.difficulty_walking",
+   "term": "Difficulty walking",
+   "category": "symptom",
+   "aliases": [
+    "unable to walk",
+    "nadakka mudiyala",
+    "nadakka mudiyavillai"
+   ]
+  },
+  {
+   "id": "ortho.symptom.difficulty_squatting",
+   "term": "Difficulty squatting",
+   "category": "symptom",
+   "aliases": [
+    "cannot squat",
+    "unable to squat"
+   ]
+  },
+  {
+   "id": "ortho.symptom.limp",
+   "term": "Limp",
+   "category": "symptom",
+   "aliases": [
+    "limping"
+   ]
+  },
+  {
+   "id": "ortho.symptom.muscle_cramps",
+   "term": "Muscle cramps",
+   "category": "symptom",
+   "aliases": [
+    "cramps",
+    "thasai pidippu"
+   ]
+  },
+  {
+   "id": "ortho.symptom.fall",
+   "term": "Fall",
+   "category": "symptom",
+   "aliases": [
+    "fell down",
+    "kezhe vizhunthen",
+    "keela vizhundhen",
+    "slip and fall"
+   ]
+  },
+  {
+   "id": "ortho.sign.tenderness",
+   "term": "Tenderness",
+   "category": "sign",
+   "aliases": [
+    "local tenderness",
+    "point tenderness"
+   ]
+  },
+  {
+   "id": "ortho.sign.swelling",
+   "term": "Swelling",
+   "category": "sign",
+   "aliases": [
+    "soft tissue swelling",
+    "veekam"
+   ]
+  },
+  {
+   "id": "ortho.sign.deformity",
+   "term": "Deformity",
+   "category": "sign",
+   "aliases": [
+    "visible deformity"
+   ]
+  },
+  {
+   "id": "ortho.sign.crepitus",
+   "term": "Crepitus",
+   "category": "sign",
+   "aliases": [
+    "crepitations",
+    "joint crepitus"
+   ]
+  },
+  {
+   "id": "ortho.sign.effusion",
+   "term": "Effusion",
+   "category": "sign",
+   "aliases": [
+    "knee effusion",
+    "joint effusion"
+   ]
+  },
+  {
+   "id": "ortho.sign.restricted_range_of_movement",
+   "term": "Restricted range of movement",
+   "category": "sign",
+   "aliases": [
+    "restricted ROM",
+    "reduced ROM",
+    "ROM restricted",
+    "limited range of motion"
+   ]
+  },
+  {
+   "id": "ortho.sign.full_range_of_movement",
+   "term": "Full range of movement",
+   "category": "sign",
+   "aliases": [
+    "full ROM",
+    "ROM full"
+   ]
+  },
+  {
+   "id": "ortho.sign.muscle_wasting",
+   "term": "Muscle wasting",
+   "category": "sign",
+   "aliases": [
+    "quadriceps wasting",
+    "wasting"
+   ]
+  },
+  {
+   "id": "ortho.sign.spasm",
+   "term": "Spasm",
+   "category": "sign",
+   "aliases": [
+    "paraspinal spasm",
+    "muscle spasm"
+   ]
+  },
+  {
+   "id": "ortho.sign.positive_slr",
+   "term": "Positive SLR",
+   "category": "sign",
+   "aliases": [
+    "SLR positive",
+    "straight leg raise positive",
+    "straight leg raising positive"
+   ]
+  },
+  {
+   "id": "ortho.sign.mcmurray_test_positive",
+   "term": "McMurray test positive",
+   "category": "sign",
+   "aliases": [
+    "McMurray positive",
+    "positive McMurray"
+   ]
+  },
+  {
+   "id": "ortho.sign.lachman_test_positive",
+   "term": "Lachman test positive",
+   "category": "sign",
+   "aliases": [
+    "Lachman positive",
+    "positive Lachman"
+   ]
+  },
+  {
+   "id": "ortho.sign.anterior_drawer_test_positive",
+   "term": "Anterior drawer test positive",
+   "category": "sign",
+   "aliases": [
+    "anterior drawer positive",
+    "positive anterior drawer"
+   ]
+  },
+  {
+   "id": "ortho.sign.tinel_sign_positive",
+   "term": "Tinel sign positive",
+   "category": "sign",
+   "aliases": [
+    "Tinel's positive",
+    "Tinel positive"
+   ]
+  },
+  {
+   "id": "ortho.sign.phalen_test_positive",
+   "term": "Phalen test positive",
+   "category": "sign",
+   "aliases": [
+    "Phalen's positive",
+    "Phalen positive"
+   ]
+  },
+  {
+   "id": "ortho.sign.distal_pulses_felt",
+   "term": "Distal pulses felt",
+   "category": "sign",
+   "aliases": [
+    "distal pulse present",
+    "DP felt",
+    "pulses felt"
+   ]
+  },
+  {
+   "id": "ortho.sign.distal_neurovascular_intact",
+   "term": "Distal neurovascular intact",
+   "category": "sign",
+   "aliases": [
+    "DNVI",
+    "neurovascular intact",
+    "NV intact"
+   ]
+  },
+  {
+   "id": "ortho.sign.antalgic_gait",
+   "term": "Antalgic gait",
+   "category": "sign",
+   "aliases": [
+    "painful gait"
+   ]
+  },
+  {
+   "id": "ortho.sign.varus_deformity",
+   "term": "Varus deformity",
+   "category": "sign",
+   "aliases": [
+    "genu varum",
+    "bow legs"
+   ]
+  },
+  {
+   "id": "ortho.sign.valgus_deformity",
+   "term": "Valgus deformity",
+   "category": "sign",
+   "aliases": [
+    "genu valgum",
+    "knock knees"
+   ]
+  },
+  {
+   "id": "ortho.sign.fixed_flexion_deformity",
+   "term": "Fixed flexion deformity",
+   "category": "sign",
+   "aliases": [
+    "FFD"
+   ]
+  },
+  {
+   "id": "ortho.sign.abnormal_mobility",
+   "term": "Abnormal mobility",
+   "category": "sign",
+   "aliases": [
+    "abnormal movement at fracture site"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.fracture",
+   "term": "Fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "broken bone",
+    "elumbu murivu",
+    "elumbu murinjirukku",
+    "bone crack"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.hairline_fracture",
+   "term": "Hairline fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "undisplaced fracture",
+    "crack fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.displaced_fracture",
+   "term": "Displaced fracture",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ortho.diagnosis.compound_fracture",
+   "term": "Compound fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "open fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.distal_radius_fracture",
+   "term": "Distal radius fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "Colles fracture",
+    "Colles' fracture",
+    "lower end radius fracture",
+    "DER fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.neck_of_femur_fracture",
+   "term": "Neck of femur fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "NOF fracture",
+    "fracture neck of femur",
+    "hip fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.intertrochanteric_fracture",
+   "term": "Intertrochanteric fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "IT fracture",
+    "trochanteric fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.shaft_of_femur_fracture",
+   "term": "Shaft of femur fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "femur shaft fracture",
+    "fracture shaft femur"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.tibia_fracture",
+   "term": "Tibia fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "fracture tibia",
+    "both bone leg fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.ankle_fracture",
+   "term": "Ankle fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "bimalleolar fracture",
+    "trimalleolar fracture",
+    "malleolus fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.clavicle_fracture",
+   "term": "Clavicle fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "fracture clavicle",
+    "collar bone fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.scaphoid_fracture",
+   "term": "Scaphoid fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "fracture scaphoid"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.vertebral_compression_fracture",
+   "term": "Vertebral compression fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "compression fracture",
+    "wedge compression fracture"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.dislocation",
+   "term": "Dislocation",
+   "category": "diagnosis",
+   "aliases": [
+    "joint dislocation",
+    "moottu vilagal"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.shoulder_dislocation",
+   "term": "Shoulder dislocation",
+   "category": "diagnosis",
+   "aliases": [
+    "anterior shoulder dislocation"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.sprain",
+   "term": "Sprain",
+   "category": "diagnosis",
+   "aliases": [
+    "ligament sprain",
+    "sulukku",
+    "chulukku"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.ankle_sprain",
+   "term": "Ankle sprain",
+   "category": "diagnosis",
+   "aliases": [
+    "ankle twist",
+    "kaal sulukku"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.osteoarthritis",
+   "term": "Osteoarthritis",
+   "category": "diagnosis",
+   "aliases": [
+    "OA",
+    "degenerative joint disease",
+    "DJD"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.osteoarthritis_knee",
+   "term": "Osteoarthritis knee",
+   "category": "diagnosis",
+   "aliases": [
+    "OA knee",
+    "knee OA",
+    "OA knees",
+    "bilateral OA knee"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.rheumatoid_arthritis",
+   "term": "Rheumatoid arthritis",
+   "category": "diagnosis",
+   "aliases": [
+    "RA"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.gouty_arthritis",
+   "term": "Gouty arthritis",
+   "category": "diagnosis",
+   "aliases": [
+    "gout"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.osteoporosis",
+   "term": "Osteoporosis",
+   "category": "diagnosis",
+   "aliases": [
+    "low bone density",
+    "elumbu theimanam"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.osteopenia",
+   "term": "Osteopenia",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ortho.diagnosis.lumbar_disc_prolapse",
+   "term": "Lumbar disc prolapse",
+   "category": "diagnosis",
+   "aliases": [
+    "PIVD",
+    "prolapsed intervertebral disc",
+    "disc prolapse",
+    "slipped disc",
+    "disc bulge"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.lumbar_spondylosis",
+   "term": "Lumbar spondylosis",
+   "category": "diagnosis",
+   "aliases": [
+    "LS spondylosis",
+    "lumbar spondylitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.cervical_spondylosis",
+   "term": "Cervical spondylosis",
+   "category": "diagnosis",
+   "aliases": [
+    "cervical spondylitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.sciatica",
+   "term": "Sciatica",
+   "category": "diagnosis",
+   "aliases": [
+    "lumbar radiculopathy"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.cervical_radiculopathy",
+   "term": "Cervical radiculopathy",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ortho.diagnosis.spondylolisthesis",
+   "term": "Spondylolisthesis",
+   "category": "diagnosis",
+   "aliases": [
+    "listhesis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.lumbar_canal_stenosis",
+   "term": "Lumbar canal stenosis",
+   "category": "diagnosis",
+   "aliases": [
+    "LCS",
+    "spinal stenosis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.frozen_shoulder",
+   "term": "Frozen shoulder",
+   "category": "diagnosis",
+   "aliases": [
+    "adhesive capsulitis",
+    "periarthritis shoulder",
+    "PA shoulder"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.rotator_cuff_tear",
+   "term": "Rotator cuff tear",
+   "category": "diagnosis",
+   "aliases": [
+    "RC tear",
+    "supraspinatus tear"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.shoulder_impingement",
+   "term": "Shoulder impingement",
+   "category": "diagnosis",
+   "aliases": [
+    "impingement syndrome"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.tennis_elbow",
+   "term": "Tennis elbow",
+   "category": "diagnosis",
+   "aliases": [
+    "lateral epicondylitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.golfer_s_elbow",
+   "term": "Golfer's elbow",
+   "category": "diagnosis",
+   "aliases": [
+    "medial epicondylitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.carpal_tunnel_syndrome",
+   "term": "Carpal tunnel syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "CTS"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.de_quervain_s_tenosynovitis",
+   "term": "De Quervain's tenosynovitis",
+   "category": "diagnosis",
+   "aliases": [
+    "De Quervain",
+    "De Quervain's"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.trigger_finger",
+   "term": "Trigger finger",
+   "category": "diagnosis",
+   "aliases": [
+    "trigger thumb"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.acl_tear",
+   "term": "ACL tear",
+   "category": "diagnosis",
+   "aliases": [
+    "anterior cruciate ligament tear",
+    "ACL injury"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.pcl_tear",
+   "term": "PCL tear",
+   "category": "diagnosis",
+   "aliases": [
+    "posterior cruciate ligament tear"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.meniscus_tear",
+   "term": "Meniscus tear",
+   "category": "diagnosis",
+   "aliases": [
+    "meniscal tear",
+    "medial meniscus tear",
+    "lateral meniscus tear"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.plantar_fasciitis",
+   "term": "Plantar fasciitis",
+   "category": "diagnosis",
+   "aliases": [
+    "calcaneal spur",
+    "heel spur"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.tendo_achilles_tendinitis",
+   "term": "Tendo Achilles tendinitis",
+   "category": "diagnosis",
+   "aliases": [
+    "Achilles tendinitis",
+    "TA tendinitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.avascular_necrosis",
+   "term": "Avascular necrosis",
+   "category": "diagnosis",
+   "aliases": [
+    "AVN",
+    "AVN hip",
+    "osteonecrosis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.osteomyelitis",
+   "term": "Osteomyelitis",
+   "category": "diagnosis",
+   "aliases": [
+    "bone infection"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.septic_arthritis",
+   "term": "Septic arthritis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ortho.diagnosis.bursitis",
+   "term": "Bursitis",
+   "category": "diagnosis",
+   "aliases": [
+    "prepatellar bursitis",
+    "olecranon bursitis"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.ganglion_cyst",
+   "term": "Ganglion cyst",
+   "category": "diagnosis",
+   "aliases": [
+    "ganglion"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.soft_tissue_injury",
+   "term": "Soft tissue injury",
+   "category": "diagnosis",
+   "aliases": [
+    "contusion",
+    "STI"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.mechanical_low_back_pain",
+   "term": "Mechanical low back pain",
+   "category": "diagnosis",
+   "aliases": [
+    "mechanical LBP"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.coccydynia",
+   "term": "Coccydynia",
+   "category": "diagnosis",
+   "aliases": [
+    "tailbone pain"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.vitamin_d_deficiency",
+   "term": "Vitamin D deficiency",
+   "category": "diagnosis",
+   "aliases": [
+    "vit D deficiency",
+    "low vitamin D"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.malunion",
+   "term": "Malunion",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ortho.diagnosis.non_union",
+   "term": "Non-union",
+   "category": "diagnosis",
+   "aliases": [
+    "nonunion"
+   ]
+  },
+  {
+   "id": "ortho.diagnosis.post_operative_stiffness",
+   "term": "Post-operative stiffness",
+   "category": "diagnosis",
+   "aliases": [
+    "post op stiffness"
+   ]
+  },
+  {
+   "id": "ortho.test.x_ray",
+   "term": "X-Ray",
+   "category": "test",
+   "aliases": [
+    "Xray",
+    "X ray",
+    "radiograph",
+    "skiagram"
+   ]
+  },
+  {
+   "id": "ortho.test.x_ray_knee_ap_lateral",
+   "term": "X-Ray knee AP/lateral",
+   "category": "test",
+   "aliases": [
+    "X-ray knee AP lateral",
+    "knee X-ray"
+   ]
+  },
+  {
+   "id": "ortho.test.x_ray_ls_spine",
+   "term": "X-Ray LS spine",
+   "category": "test",
+   "aliases": [
+    "X-ray lumbosacral spine",
+    "LS spine X-ray"
+   ]
+  },
+  {
+   "id": "ortho.test.x_ray_cervical_spine",
+   "term": "X-Ray cervical spine",
+   "category": "test",
+   "aliases": [
+    "cervical spine X-ray",
+    "X-ray C spine"
+   ]
+  },
+  {
+   "id": "ortho.test.mri",
+   "term": "MRI",
+   "category": "test",
+   "aliases": [
+    "MRI scan"
+   ]
+  },
+  {
+   "id": "ortho.test.mri_ls_spine",
+   "term": "MRI LS spine",
+   "category": "test",
+   "aliases": [
+    "MRI lumbosacral spine",
+    "MRI lumbar spine"
+   ]
+  },
+  {
+   "id": "ortho.test.mri_knee",
+   "term": "MRI knee",
+   "category": "test",
+   "aliases": []
+  },
+  {
+   "id": "ortho.test.mri_shoulder",
+   "term": "MRI shoulder",
+   "category": "test",
+   "aliases": []
+  },
+  {
+   "id": "ortho.test.ct_scan",
+   "term": "CT scan",
+   "category": "test",
+   "aliases": [
+    "CT"
+   ]
+  },
+  {
+   "id": "ortho.test.bone_mineral_density",
+   "term": "Bone mineral density",
+   "category": "test",
+   "aliases": [
+    "BMD",
+    "DEXA",
+    "DEXA scan",
+    "bone density test"
+   ]
+  },
+  {
+   "id": "ortho.test.nerve_conduction_study",
+   "term": "Nerve conduction study",
+   "category": "test",
+   "aliases": [
+    "NCS",
+    "NCV"
+   ]
+  },
+  {
+   "id": "ortho.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "complete hemogram"
+   ]
+  },
+  {
+   "id": "ortho.test.esr",
+   "term": "ESR",
+   "category": "test",
+   "aliases": []
+  },
+  {
+   "id": "ortho.test.crp",
+   "term": "CRP",
+   "category": "test",
+   "aliases": [
+    "C-reactive protein"
+   ]
+  },
+  {
+   "id": "ortho.test.serum_uric_acid",
+   "term": "Serum uric acid",
+   "category": "test",
+   "aliases": [
+    "uric acid"
+   ]
+  },
+  {
+   "id": "ortho.test.vitamin_d",
+   "term": "Vitamin D",
+   "category": "test",
+   "aliases": [
+    "25-OH vitamin D",
+    "vit D"
+   ]
+  },
+  {
+   "id": "ortho.test.serum_calcium",
+   "term": "Serum calcium",
+   "category": "test",
+   "aliases": [
+    "calcium"
+   ]
+  },
+  {
+   "id": "ortho.test.ra_factor",
+   "term": "RA factor",
+   "category": "test",
+   "aliases": [
+    "rheumatoid factor",
+    "RF"
+   ]
+  },
+  {
+   "id": "ortho.test.anti_ccp",
+   "term": "Anti-CCP",
+   "category": "test",
+   "aliases": [
+    "anti CCP antibody"
+   ]
+  },
+  {
+   "id": "ortho.test.hla_b27",
+   "term": "HLA-B27",
+   "category": "test",
+   "aliases": [
+    "HLA B27"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "10_memory_loss",
+  "title": "Memory loss told by daughter; suspected dementia",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "nurse": [
+      {
+        "speaker": "1",
+        "original": "BP 150/90, pulse 70, weight 58.",
+        "translated": "BP 150/90, pulse 70, weight 58."
+      }
+    ],
+    "senior_doctor": [
+      {
+        "speaker": "3",
+        "original": "ஒரு வருஷமா அம்மாவுக்கு மறதி அதிகமா இருக்கு டாக்டர். பேர் எல்லாம் மறந்துடறாங்க.",
+        "translated": "For a year, mother has been very forgetful, doctor. She forgets names."
+      },
+      {
+        "speaker": "3",
+        "original": "போன வாரம் கோயிலுக்கு போயிட்டு வழி தெரியாம தொலைஞ்சு போயிட்டாங்க.",
+        "translated": "Last week she went to the temple and got lost, not knowing the way."
+      },
+      {
+        "speaker": "1",
+        "original": "BP மாத்திரை சாப்பிடறாங்களா? சுகர்?",
+        "translated": "Is she taking BP tablets? Sugar?"
+      },
+      {
+        "speaker": "3",
+        "original": "BP இருக்கு, Telma 40 சாப்பிடறாங்க. சுகர் இல்ல.",
+        "translated": "She has BP, she takes Telma 40. No sugar."
+      },
+      {
+        "speaker": "1",
+        "original": "MMSE 19 out of 30. Suspected Alzheimer's dementia.",
+        "translated": "MMSE 19 out of 30. Suspected Alzheimer's dementia."
+      },
+      {
+        "speaker": "1",
+        "original": "MRI brain, thyroid profile, vitamin B12 எடுங்க.",
+        "translated": "Take MRI brain, thyroid profile and vitamin B12."
+      },
+      {
+        "speaker": "1",
+        "original": "Donepezil 5 mg at night. One month கழிச்சு reports-ஓட வாங்க.",
+        "translated": "Donepezil 5 mg at night. Come after one month with the reports."
+      },
+      {
+        "speaker": "1",
+        "original": "அவங்கள தனியா வெளிய அனுப்பாதீங்க.",
+        "translated": "Do not send her out alone."
+      }
+    ]
+  },
+  "expected": {
+    "bp": "150/90",
+    "pulse": "70",
+    "weight": "58",
+    "dm": false,
+    "ht": true,
+    "past_medications": true,
+    "present_complaints": {
+      "mentions": [
+        [
+          "forget",
+          "memory"
+        ],
+        [
+          "year"
+        ],
+        [
+          "names"
+        ],
+        [
+          "lost"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "mmse",
+          "19"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "dementia",
+          "alzheimer"
+        ]
+      ]
+    },
+    "investigations": [
+      "MRI"
+    ],
+    "tests": [
+      [
+        "mri"
+      ],
+      [
+        "thyroid",
+        "tsh"
+      ],
+      [
+        "b12"
+      ]
+    ],
+    "medications": [
+      {
+        "drug": [
+          "donepezil",
+          "aricep",
+          "donep"
+        ],
+        "strength": "5",
+        "morning": false,
+        "afternoon": false,
+        "evening": false,
+        "night": true
+      }
+    ],
+    "review_date": [
+      "1 month",
+      "one month"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "alone"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "other_history_specify",
+    "drug_allergy",
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Alzheimer's disease",
+    "Memory loss",
+    "MRI brain",
+    "Thyroid profile",
+    "Vitamin B12"
+  ]
+}

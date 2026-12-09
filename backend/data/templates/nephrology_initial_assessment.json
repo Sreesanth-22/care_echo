@@ -1,0 +1,584 @@
+{
+  "template_id": "nephrology_initial_assessment",
+  "display_name": "Initial Assessment - Nephrology",
+  "department": "Nephrology",
+  "consultant": "Dr. Latha",
+  "sections": [
+    {
+      "section_id": "vitals",
+      "title": "Vitals & nutritional screening",
+      "columns": 6,
+      "fields": [
+        {
+          "key": "temp",
+          "label": "Temp (°F)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned."
+        },
+        {
+          "key": "pulse",
+          "label": "Pulse (bpm)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "bp",
+          "label": "BP (mmHg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "A measured blood pressure reading as systolic/diastolic numbers (e.g. '135/90'), if stated. \"BP\" meaning hypertension (has BP, BP tablets) is history, never a reading: leave this blank for it. Leave blank if no reading is mentioned."
+        },
+        {
+          "key": "height",
+          "label": "Height (cm)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Height in cm, number only, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "weight",
+          "label": "Weight (kg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "bmi",
+          "label": "BMI",
+          "type": "radio_group",
+          "options": [
+            "<18.5",
+            ">24.5"
+          ],
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Body mass index band: '<18.5' or '>24.5'. Leave blank if normal or not calculated."
+        }
+      ]
+    },
+    {
+      "section_id": "allergy",
+      "title": "Drug allergy",
+      "fields": [
+        {
+          "key": "drug_allergy",
+          "label": "Drug allergy",
+          "type": "boolean_with_text",
+          "safety_checked": false,
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Whether the patient has a known drug allergy (Yes) or denies one (No). If yes, name the allergen(s) only, no reaction details. If allergy was never discussed in this conversation, leave \"answer\" as null and put \"Not discussed\" in \"text\"; do not guess No from silence."
+        }
+      ]
+    },
+    {
+      "section_id": "informant",
+      "title": "Informant & referral",
+      "fields": [
+        {
+          "key": "significant_person",
+          "label": "Significant person / Informant",
+          "type": "text",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Who gave the history if not the patient (e.g. 'Son', 'Wife'), as stated. Blank if not mentioned."
+        },
+        {
+          "key": "referred_by",
+          "label": "Referred by",
+          "type": "text",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Referring doctor or hospital, as stated. Blank if not mentioned."
+        }
+      ]
+    },
+    {
+      "section_id": "history",
+      "title": "History",
+      "fields": [
+        {
+          "key": "complaints",
+          "drug_check": true,
+          "label": "Complaints",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "The patient's chief complaints, short, with duration, in their own words where possible."
+        },
+        {
+          "key": "history_present_illness",
+          "drug_check": true,
+          "label": "History of present illness",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "How the present problem started and progressed, previous treatment for it, relevant labs or dialysis already done. Do not repeat the Yes/No symptom table or the chief complaints word for word."
+        },
+        {
+          "key": "past_personal_history",
+          "drug_check": true,
+          "label": "Past history / Personal history",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Past illnesses, surgeries, previous kidney disease, family history, diet, alcohol, occupation, current regular medicines. Diabetes, BP and smoking go in the symptom table, not here."
+        }
+      ]
+    },
+    {
+      "section_id": "symptom_review",
+      "title": "Symptoms",
+      "layout": "symptom_table",
+      "fields": [
+        {
+          "key": "sx_diabetes",
+          "label": "Diabetes",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Diabetes mellitus. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_bp",
+          "label": "BP",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Hypertension / high BP history (not a BP reading). \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_smoking",
+          "label": "Smoking",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Smoking habit. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_hematuria",
+          "label": "Hematuria",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Blood in urine. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_stones",
+          "label": "Stones",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Kidney / urinary stones. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_frequency",
+          "label": "Frequency",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Passing urine more often than usual. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_nocturia",
+          "label": "Nocturia",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Waking at night to pass urine. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_straining",
+          "label": "Straining",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Straining to pass urine. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_dyspnoea",
+          "label": "Dyspnoea",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Breathlessness. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_edema",
+          "label": "Edema",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Swelling of legs, face or body. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_cough",
+          "label": "Cough",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Cough. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_fever",
+          "label": "Fever",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Fever. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_skin_rash",
+          "label": "Skin rash",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Skin rash. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_pruritus",
+          "label": "Pruritus",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Itching. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_nausea",
+          "label": "Nausea",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Nausea. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        },
+        {
+          "key": "sx_vomiting",
+          "label": "Vomiting",
+          "type": "boolean_with_text",
+          "detail_label": "Duration",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Vomiting. \"answer\": Yes only if the patient has it, No only if the patient explicitly denies it; null if not discussed (silence is never No). \"text\": how long it has been present as stated (e.g. '2 years', '3 days'), else ''."
+        }
+      ]
+    },
+    {
+      "section_id": "blood",
+      "title": "Blood transfusion & group",
+      "fields": [
+        {
+          "key": "blood_transfusion",
+          "label": "Blood transfusion",
+          "type": "boolean_with_text",
+          "detail_label": "Details",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Past blood transfusion: Yes or No only when stated; null if not discussed. \"text\": when / how many units / reaction, if stated, else ''."
+        },
+        {
+          "key": "blood_group",
+          "label": "Blood group",
+          "type": "text",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "ABO and Rh group as stated (e.g. 'B+', 'O negative' -> 'O-'). Blank if not mentioned."
+        }
+      ]
+    },
+    {
+      "section_id": "diagnosis",
+      "title": "Diagnosis",
+      "fields": [
+        {
+          "key": "diagnosis",
+          "drug_check": true,
+          "label": "Diagnosis",
+          "type": "textarea",
+          "default": "Not discussed",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "The diagnosis the doctor voiced (e.g. 'CKD stage 4, diabetic nephropathy'). Do not invent a firmer diagnosis than the doctor said."
+        }
+      ]
+    },
+    {
+      "section_id": "investigations",
+      "title": "Care plan: investigations",
+      "fields": [
+        {
+          "key": "investigation_packages",
+          "label": "Investigations",
+          "type": "checkbox_group",
+          "options": [
+            "Nephro OP Package",
+            "Virus Package",
+            "Transplant Package",
+            "Haemodialysis Package",
+            "CAPD Package",
+            "USG with Post void residual urine",
+            "Others"
+          ],
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Tick a package only if the doctor ordered it now. 'USG with Post void residual urine' = ultrasound KUB with PVR. Any other test ordered (e.g. renal biopsy, 24-hour urine protein): tick 'Others' and list it in Other investigations."
+        },
+        {
+          "key": "investigations_other",
+          "label": "Other investigations",
+          "type": "text",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Tests ordered that are not one of the packages, comma separated. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "medications",
+      "title": "Care plan: medications",
+      "fields": [
+        {
+          "key": "medications",
+          "label": "Medications",
+          "type": "list",
+          "vocab_domain": "medication",
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "item_fields": [
+            {
+              "key": "drug",
+              "label": "Drug with dosage",
+              "example": "Tab. Furosemide 40mg",
+              "vocab_domain": "medication"
+            },
+            {
+              "key": "morning",
+              "label": "Morning",
+              "type": "boolean"
+            },
+            {
+              "key": "afternoon",
+              "label": "Afternoon",
+              "type": "boolean"
+            },
+            {
+              "key": "evening",
+              "label": "Evening",
+              "type": "boolean"
+            },
+            {
+              "key": "night",
+              "label": "Night",
+              "type": "boolean"
+            },
+            {
+              "key": "duration",
+              "label": "Duration",
+              "example": "1 month"
+            }
+          ],
+          "instructions": "'drug': name + dose as on a prescription in English/Latin script. Spell it as heard, even if imperfect. 'morning': true if prescribed for morning, false if not specified. 'afternoon': true if prescribed for afternoon, false if not specified. 'evening': true ONLY if the doctor explicitly said evening; false otherwise, including for TID. 'night': true if prescribed for night, false if not specified. (e.g. OD -> morning=true; BD -> morning=true, night=true; TID / thrice daily / three times a day -> morning=true, afternoon=true, night=true, evening=false (at this hospital the third dose is at NIGHT, never evening); QID -> morning=true, afternoon=true, evening=true, night=true; if doctor did not specify time, keep all false). 'duration': duration string (e.g. '5 days', '1 month') or empty string '' if not specified. Dialysis sessions are not drugs: put them in Care plan, not here. [] if no drug prescribed."
+        }
+      ]
+    },
+    {
+      "section_id": "care_plan",
+      "title": "Care plan: advice",
+      "fields": [
+        {
+          "key": "care_plan",
+          "drug_check": true,
+          "label": "Care plan / advice",
+          "type": "textarea",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Plan and advice that no other field holds: diet (salt, fluid, potassium, protein), dialysis plan, AV fistula, admission, referrals. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "vaccination",
+      "title": "Kidney vaccination",
+      "fields": [
+        {
+          "key": "vaccines_advised",
+          "label": "Vaccines advised today",
+          "type": "checkbox_group",
+          "options": [
+            "Hepatitis B",
+            "Anti-HBs titre",
+            "PCV-13",
+            "PPV-23",
+            "Influenza",
+            "Others"
+          ],
+          "safety_checked": false,
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Tick only vaccines (or the Anti-HBs titre test) the doctor advised in this consultation. Pneumococcal conjugate = PCV-13; pneumococcal polysaccharide = PPV-23. Do not tick from past vaccination history."
+        },
+        {
+          "key": "vaccines_other",
+          "label": "Other vaccines",
+          "type": "text",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Name of any other vaccine advised. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "follow_up",
+      "title": "Review",
+      "fields": [
+        {
+          "key": "review_date",
+          "label": "Review on",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Review / follow-up date or timeframe stated by the doctor (e.g. '2 weeks', '1 month', '2026-12-15'). Blank if not stated."
+        },
+        {
+          "key": "review_investigation",
+          "label": "Review investigation",
+          "type": "text",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Tests to bring or repeat at the review visit (e.g. 'S. creatinine, potassium'). Blank if not stated."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "02_first_seizure",
+  "title": "First seizure; diabetes asked but never answered",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "senior_doctor": [
+      {
+        "speaker": "1",
+        "original": "என்ன ஆச்சு?",
+        "translated": "What happened?"
+      },
+      {
+        "speaker": "3",
+        "original": "ரெண்டு நாள் முன்னாடி இவருக்கு வலிப்பு வந்துச்சு டாக்டர், கை கால் எல்லாம் இழுத்துச்சு.",
+        "translated": "Two days ago he had fits, doctor, his hands and legs were all jerking."
+      },
+      {
+        "speaker": "3",
+        "original": "நாக்கு கடிச்சுட்டாரு, அப்புறம் அரை மணி நேரம் confused-ஆ இருந்தாரு.",
+        "translated": "He bit his tongue, and after that he was confused for half an hour."
+      },
+      {
+        "speaker": "1",
+        "original": "இதுக்கு முன்னாடி இப்படி வந்திருக்கா? ஜுரம் இருந்துச்சா?",
+        "translated": "Has this happened before? Was there fever?"
+      },
+      {
+        "speaker": "3",
+        "original": "இதுதான் first time. ஜுரம் இல்ல.",
+        "translated": "This is the first time. No fever."
+      },
+      {
+        "speaker": "1",
+        "original": "சுகர் இருக்கா?",
+        "translated": "Is there sugar?"
+      },
+      {
+        "speaker": "1",
+        "original": "BP மாத்திரை சாப்பிடறீங்களா?",
+        "translated": "Are you taking BP tablets?"
+      },
+      {
+        "speaker": "2",
+        "original": "ஆமா, Amlodipine 5 சாப்பிடறேன், அஞ்சு வருஷமா BP இருக்கு.",
+        "translated": "Yes, I take Amlodipine 5, I have had BP for five years."
+      },
+      {
+        "speaker": "1",
+        "original": "Generalised tonic clonic seizure, first episode.",
+        "translated": "Generalised tonic clonic seizure, first episode."
+      },
+      {
+        "speaker": "1",
+        "original": "Levipil 500 twice daily for three months. MRI brain and EEG எடுக்கணும்.",
+        "translated": "Levipil 500 twice daily for three months. MRI brain and EEG need to be taken."
+      },
+      {
+        "speaker": "1",
+        "original": "வண்டி ஓட்டக்கூடாது, தனியா swimming போகக்கூடாது.",
+        "translated": "Do not drive, and do not go swimming alone."
+      },
+      {
+        "speaker": "1",
+        "original": "Two weeks கழிச்சு reports-ஓட வாங்க.",
+        "translated": "Come after two weeks with the reports."
+      }
+    ]
+  },
+  "expected": {
+    "ht": true,
+    "past_medications": true,
+    "present_complaints": {
+      "mentions": [
+        [
+          "seizure",
+          "fits",
+          "jerking"
+        ],
+        [
+          "two days",
+          "2 days"
+        ],
+        [
+          "tongue"
+        ],
+        [
+          "confus"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "fever"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "seizure"
+        ],
+        [
+          "tonic",
+          "gtcs"
+        ]
+      ]
+    },
+    "investigations": [
+      "MRI"
+    ],
+    "tests": [
+      [
+        "mri"
+      ],
+      [
+        "eeg"
+      ]
+    ],
+    "medications": [
+      {
+        "drug": [
+          "levipil",
+          "levetiracetam"
+        ],
+        "strength": "500",
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "3 months",
+          "three months"
+        ]
+      }
+    ],
+    "review_date": [
+      "2 weeks",
+      "two weeks",
+      "14 days"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "driv"
+        ],
+        [
+          "swim"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "other_history_specify",
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Generalised tonic-clonic seizure",
+    "Seizure",
+    "Tongue bite",
+    "MRI brain",
+    "EEG"
+  ]
+}

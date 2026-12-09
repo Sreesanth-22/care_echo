@@ -6,6 +6,7 @@ from config import GROQ_API_KEY, GROQ_MODEL
 from services.llm.base import LLMCapabilities
 
 logger = logging.getLogger(__name__)
+MAX_OUTPUT_TOKENS = 900
 
 
 class GroqLLMProvider:
@@ -23,8 +24,9 @@ class GroqLLMProvider:
         *,
         json_mode: bool = True,
         temperature: float = 0.1,
-        max_tokens: int = 1000,
+        max_tokens: int = MAX_OUTPUT_TOKENS,
     ) -> str:
+        capped_tokens = min(max_tokens, MAX_OUTPUT_TOKENS)
         logger.info(f"LLM ({self._model}) - ({len(system)} system + {len(user)} user chars) call")
         kwargs = {
             "model": self._model,
@@ -33,7 +35,7 @@ class GroqLLMProvider:
                 {"role": "user", "content": user},
             ],
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": capped_tokens,
             "reasoning_format": "hidden",
             "reasoning_effort": "none",
         }

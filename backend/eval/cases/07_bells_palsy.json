@@ -1,0 +1,149 @@
+{
+  "id": "07_bells_palsy",
+  "title": "Bell's palsy; nothing said about past history",
+  "template_id": "neurology_initial_assessment",
+  "transcripts": {
+    "senior_doctor": [
+      {
+        "speaker": "2",
+        "original": "நேத்து காலையில இருந்து முகம் ஒரு பக்கம் கோணிக்குது, வலது கண்ண மூட முடியல.",
+        "translated": "Since yesterday morning my face is twisting to one side, I cannot close my right eye."
+      },
+      {
+        "speaker": "2",
+        "original": "தண்ணி குடிச்சா வாய் ஓரத்துல வழியுது.",
+        "translated": "When I drink water it drips from the corner of my mouth."
+      },
+      {
+        "speaker": "1",
+        "original": "கை கால் weakness இருக்கா?",
+        "translated": "Is there weakness in the hands or legs?"
+      },
+      {
+        "speaker": "2",
+        "original": "இல்ல டாக்டர்.",
+        "translated": "No, doctor."
+      },
+      {
+        "speaker": "1",
+        "original": "Right lower motor neuron facial palsy, forehead also involved. Bell's palsy.",
+        "translated": "Right lower motor neuron facial palsy, forehead also involved. Bell's palsy."
+      },
+      {
+        "speaker": "1",
+        "original": "Wysolone 20 mg morning after food for seven days, Valcivir 1000 three times a day for seven days.",
+        "translated": "Wysolone 20 mg morning after food for seven days, Valcivir 1000 three times a day for seven days."
+      },
+      {
+        "speaker": "1",
+        "original": "ராத்திரி தூங்கும்போது கண்ணுக்கு pad போட்டுக்கோங்க, eye drops போடுங்க.",
+        "translated": "Put a pad on the eye when sleeping at night, and use eye drops."
+      },
+      {
+        "speaker": "1",
+        "original": "ஒரு வாரம் கழிச்சு வாங்க.",
+        "translated": "Come after one week."
+      }
+    ]
+  },
+  "expected": {
+    "present_complaints": {
+      "mentions": [
+        [
+          "face",
+          "facial"
+        ],
+        [
+          "yesterday",
+          "1 day",
+          "one day"
+        ],
+        [
+          "eye"
+        ],
+        [
+          "mouth",
+          "drip",
+          "drool"
+        ]
+      ]
+    },
+    "findings": {
+      "mentions": [
+        [
+          "weakness"
+        ],
+        [
+          "forehead",
+          "lower motor"
+        ]
+      ]
+    },
+    "provisional_diagnosis": {
+      "mentions": [
+        [
+          "bell"
+        ]
+      ]
+    },
+    "medications": [
+      {
+        "drug": [
+          "wysolone",
+          "prednisolone"
+        ],
+        "strength": "20",
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "night": false,
+        "duration": [
+          "7 days",
+          "seven days",
+          "1 week"
+        ]
+      },
+      {
+        "drug": [
+          "valcivir",
+          "valacyclovir",
+          "valaciclovir"
+        ],
+        "strength": "1000",
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "night": true,
+        "duration": [
+          "7 days",
+          "seven days",
+          "1 week"
+        ]
+      }
+    ],
+    "review_date": [
+      "1 week",
+      "one week",
+      "7 days"
+    ],
+    "other_instructions": {
+      "mentions": [
+        [
+          "pad",
+          "patch"
+        ],
+        [
+          "drop"
+        ]
+      ]
+    }
+  },
+  "optional": [
+    "nutritional_assessment_needed",
+    "patient_willing"
+  ],
+  "expected_terms": [
+    "Bell's palsy",
+    "Facial deviation"
+  ]
+}

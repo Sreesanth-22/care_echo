@@ -25,6 +25,16 @@ def parse_updates(raw_text: str, template: dict, role: str) -> dict:
         logger.warning(f"Senior response has no 'updated' object: {raw_text[:200]!r}")
         return {}
 
+    return normalize_updates(updated, template, role)
+
+
+def normalize_updates(updated: dict, template: dict, role: str) -> dict:
+    """Validate and coerce {field_key: raw_value} from the model against the template.
+
+    Shared by the legacy senior flow (`parse_updates`) and the live draft, so both
+    enforce the same rules: unknown / not-owned keys are dropped, empty values and
+    bare defaults are not edits, options are matched, rows get fixed keys.
+    """
     owned = {f["key"]: f for f in template_service.fields_for_role(template, role)}
     result = {}
 
@@ -148,6 +158,8 @@ def _as_answer(value):
         return "YES"
     if text in ("NO", "FALSE", "N"):
         return "NO"
+    if text in ("", "NULL", "NONE", "UNKNOWN", "N/A", "NA", "NOT DISCUSSED", "NOT MENTIONED"):
+        return None   # the model's way of saying "not stated": no answer, nothing to warn about
     logger.warning(f"Unreadable YES/NO value: {value!r}")
     return None
 
@@ -195,21 +207,14 @@ def _as_object_list(value, item_fields: list) -> list:
     for row in rows:
         if isinstance(row, dict):
             built = {}
-            freq = str(row.get("frequency") or "").upper()
+            freq_slots = _slots_from_frequency(str(row.get("frequency") or ""))
             for f in item_fields:
                 k = f["key"]
                 if f.get("type") == "boolean":
                     v = row.get(k)
                     val = True if v in (True, "true", "True", "1", 1) else False
-                    if not val and freq:
-                        if k == "morning" and any(x in freq for x in ("OD", "BD", "TID", "QID", "M")):
-                            val = True
-                        elif k == "afternoon" and any(x in freq for x in ("TID", "QID", "A")):
-                            val = True
-                        elif k == "evening" and any(x in freq for x in ("E",)):
-                            val = True
-                        elif k == "night" and any(x in freq for x in ("BD", "TID", "QID", "HS", "N")):
-                            val = True
+                    if not val and k in freq_slots:
+                        val = True
                     built[k] = val
                 else:
                     built[k] = str(row.get(k) or "").strip()
@@ -230,6 +235,52 @@ def _as_object_list(value, item_fields: list) -> list:
         out.append(built)
 
     return out
+
+# Frequency -> dose slots. Whole tokens only: substring tests turned "once daily"
+# into afternoon + evening + night because it contains an A, an E and an N.
+_CODE_SLOTS = {
+    "OD": ("morning",), "QD": ("morning",),
+    "BD": ("morning", "night"), "BID": ("morning", "night"),
+    "TID": ("morning", "afternoon", "night"), "TDS": ("morning", "afternoon", "night"),
+    "QID": ("morning", "afternoon", "evening", "night"),
+    "QDS": ("morning", "afternoon", "evening", "night"),
+}
+_ONCE_DAILY = {"OD", "QD"}
+_WORD_SLOTS = {
+    "MANE": "morning", "MORNING": "morning",
+    "NOON": "afternoon", "AFTERNOON": "afternoon",
+    "EVENING": "evening",
+    "NIGHT": "night", "HS": "night", "NOCTE": "night", "BEDTIME": "night",
+}
+_PATTERN_RE = re.compile(r"\b(\d)\s*-\s*(\d)\s*-\s*(\d)(?:\s*-\s*(\d))?\b")
+
+
+def _slots_from_frequency(freq: str) -> set:
+    """{"morning", "night"} for "BD" or "1-0-1"; empty for anything unrecognised."""
+    text = (freq or "").upper()
+    if not text.strip():
+        return set()
+
+    slots = set()
+    for m in _PATTERN_RE.finditer(text):
+        digits = [int(g) for g in m.groups() if g is not None]
+        names = ("morning", "afternoon", "night") if len(digits) == 3 else (
+            "morning", "afternoon", "evening", "night")
+        slots.update(n for n, d in zip(names, digits) if d)
+
+    tokens = re.findall(r"[A-Z]+", text)
+    code_slots = set()
+    for tok in tokens:
+        code_slots.update(_CODE_SLOTS.get(tok, ()))
+    word_slots = {_WORD_SLOTS[t] for t in tokens if t in _WORD_SLOTS}
+
+    # "OD HS" / "once daily at night": an explicit time replaces the once-daily default.
+    if word_slots and tokens and set(tokens) & _ONCE_DAILY and not (
+        set(tokens) & (set(_CODE_SLOTS) - _ONCE_DAILY)
+    ):
+        code_slots = set()
+    return slots | code_slots | word_slots
+
 
 _UNIT_WORDS = {"mg", "mcg", "g", "gm", "ml", "iu", "unit", "units"}
 

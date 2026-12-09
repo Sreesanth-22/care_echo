@@ -4,6 +4,7 @@ import re
 from datetime import date, datetime, timedelta
 from sqlalchemy.orm import Session as DBSession
 from models.note import Note
+from services import clock
 
 _REL_RE = re.compile(r"\b(\d+)\s*(day|days|week|weeks|month|months)\b", re.IGNORECASE)
 _ISO_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
@@ -30,7 +31,7 @@ def resolve_review_date(raw_value: str | None, visit_date: date | None) -> str |
         except ValueError:
             pass
 
-    base = visit_date or date.today()
+    base = visit_date or clock.today()
     m_rel = _REL_RE.search(text)
     if m_rel:
         qty = int(m_rel.group(1))

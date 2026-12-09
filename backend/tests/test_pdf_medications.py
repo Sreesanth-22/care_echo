@@ -4,7 +4,7 @@ from services.template_service import load_template
 
 
 def test_pdf_generation_with_medication_timing_checkboxes():
-    template = load_template("cardiology_initial_assessment")
+    template = load_template("neurology_initial_assessment")
     values = {
         "chief_complaint": "Chest discomfort for 2 days",
         "medications": [

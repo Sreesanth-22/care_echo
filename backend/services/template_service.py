@@ -6,15 +6,19 @@ TEMPLATES_DIR = Path(__file__).parent.parent / "data" / "templates"
 VALID_TYPES = {"text", "textarea", "list", "boolean", "boolean_with_date", "boolean_with_text", "checkbox_group", "radio_group"}
 
 _cache = {}
+TEMPLATE_ALIASES = {
+    "cardiology_initial_assessment": "neurology_initial_assessment",
+}
+
 
 def load_template(template_id: str) -> dict:
-
-    file_path = TEMPLATES_DIR / f"{template_id}.json"
+    resolved_id = TEMPLATE_ALIASES.get(template_id, template_id)
+    file_path = TEMPLATES_DIR / f"{resolved_id}.json"
     if not file_path.exists():
         return None
 
     stamp = file_path.stat().st_mtime
-    cached = _cache.get(template_id)
+    cached = _cache.get(resolved_id)
     if cached and cached[0] == stamp:
         return cached[1]
     
@@ -22,7 +26,7 @@ def load_template(template_id: str) -> dict:
             template = json.load(f)
 
     _validate(template)
-    _cache[template_id] = (stamp, template)
+    _cache[resolved_id] = (stamp, template)
     return template
 
 def _validate(template: dict):

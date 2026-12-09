@@ -1,19 +1,7 @@
+from typing import Any
 from pydantic import BaseModel
 from uuid import UUID
 
-
-class GenerateRequest(BaseModel):
-    session_id: UUID
-    role: str | None = None
-    # Senior doctor only. The form as it is on screen (the junior's capture plus
-    # any hand edits), and how many transcript lines earlier Generates already
-    # consumed. Ignored for the other roles.
-    field_values: dict | None = None
-    since: int = 0
-    # A transcript the user pasted instead of recording. When present it is the
-    # only transcript: it replaces what the session holds and nothing else is
-    # read, so speech-to-text is skipped entirely. Any role.
-    transcript_text: str | None = None
 
 class SaveDraftRequest(BaseModel):
     session_id: UUID
@@ -49,13 +37,25 @@ class ApproveRequest(BaseModel):
     # Only the signing role sends one; absent for nurse and junior doctor.
     pin: str | None = None
 
-class GenerateNormalizedNoteRequest(BaseModel):
+class TermPickRequest(BaseModel):
     session_id: UUID
-    role: str
-    transcript_text: str | None = None
+    field: str
+    span_key: str
+    # The chosen term, or None with keep=True to keep the wording as said.
+    # term_id None and keep False clears the pick.
+    term_id: str | None = None
+    keep: bool = False
 
-class PopulateFormDataRequest(BaseModel):
+
+class ReopenRequest(BaseModel):
     session_id: UUID
-    senior_note: str
-    junior_note: str | None = None
-    current_values: dict | None = None
+    pin: str | None = None
+    reason: str = ""
+
+
+class ConflictPickRequest(BaseModel):
+    session_id: UUID
+    key: str
+    # Index of the candidate to use, or None with `value` for a typed value.
+    choice: int | None = None
+    value: Any = None

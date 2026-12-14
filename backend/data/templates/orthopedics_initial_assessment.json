@@ -214,36 +214,39 @@
           "drug_check": true,
           "label": "Present complaints",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "What the patient came in for, in their own words where possible: the pain or problem, which side and joint or part of the body, how long, how it started (fall, accident, sports injury, lifting, no injury), what makes it worse or better, swelling, stiffness, locking, giving way, numbness or tingling. This field owns the presenting problem: nothing written here may be repeated in Findings."
+          "instructions": "Presenting problem: pain or problem, side and joint or part, how it started (fall, accident, sports, lifting, no injury), what makes it worse or better, swelling, stiffness, locking, giving way, numbness; with duration. Nothing here may be repeated in Findings."
         },
         {
           "key": "findings",
           "drug_check": true,
           "label": "Findings (positive and negative)",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "What the doctor found on examination or by asking, both positive and negative: tenderness, swelling, deformity, wasting, range of movement, special tests (e.g. SLR, McMurray, Lachman, drawer test), power, sensation, reflexes, distal pulses, gait, and symptoms the patient denied. Record stated negatives, not only abnormal findings. Never restate the presenting complaint. Do not repeat anything a dedicated field holds (vitals, nutritional screening, medications, tests)."
+          "instructions": "Examination findings, positive and negative: tenderness, swelling, deformity, wasting, ROM, special tests (SLR, McMurray, Lachman, drawer), power, sensation, reflexes, pulses, gait, symptoms denied. Never restate the presenting complaint or what vitals, nutrition, medications or tests hold."
         },
         {
           "key": "provisional_diagnosis",
           "drug_check": true,
           "label": "Provisional diagnosis",
           "type": "textarea",
+          "style": "statements",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Provisional diagnosis is the doctor's current suspected condition, not a confirmed diagnosis. Do not invent a firmer diagnosis than the doctor voiced."
+          "instructions": "The doctor's suspected condition in one or two lines, worded only as firmly as the doctor said it (e.g. 'Suspected OA right knee.'). Never firmer."
         }
       ]
     },
@@ -537,12 +540,13 @@
           "drug_check": true,
           "label": "Any other instructions",
           "type": "textarea",
+          "style": "statements",
           "default": "",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Advice to the patient that no other field holds: rest, splint or brace use, weight-bearing status, physiotherapy exercises, ice or heat, warning signs. Blank if none."
+          "instructions": "Advice no other field holds: rest, splint or brace, weight-bearing, physiotherapy exercises, ice or heat, warning signs. Blank if none."
         }
       ]
     }

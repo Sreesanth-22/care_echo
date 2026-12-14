@@ -670,11 +670,11 @@ export default function PdfAssessmentForm({
     if (field.type === "textarea") {
       return (
         <textarea
-          rows={3}
+          rows={Math.min(12, Math.max(3, String(val || "").split("\n").length + 1))}
           value={val || ""}
           onChange={(e) => onFieldChange(key, e.target.value)}
           onFocus={focus}
-          placeholder="Speak or type here…"
+          placeholder="Speak or type here, one point per line…"
           className={`${INPUT} min-h-[76px] resize-y leading-relaxed`}
         />
       );

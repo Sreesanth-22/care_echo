@@ -708,7 +708,10 @@ export default function ConsultationPage({
   // under the consultant's name, so a Nurse / Jr. name that only repeats the
   // consultant is not shown; the department's configured staff name is used instead.
   const consultantName = template?.consultant || dept.consultant;
-  const distinctName = (name) => (name && name.trim() && name.trim() !== consultantName ? name.trim() : "");
+  // The session was saved under the consultant of its day, which may be an
+  // earlier consultant's name: that name is not a Nurse / Jr. name either.
+  const consultantNames = new Set([consultantName, session?.username].filter(Boolean).map((n) => n.trim()));
+  const distinctName = (name) => (name && name.trim() && !consultantNames.has(name.trim()) ? name.trim() : "");
   const roleNames = {
     nurse: distinctName(approvals?.NURSE?.by) || dept.staff?.nurse || "",
     junior_doctor: distinctName(juniorDoctor?.name) || distinctName(approvals?.JUNIOR_DOCTOR?.by) || dept.staff?.junior_doctor || "",

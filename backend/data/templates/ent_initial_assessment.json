@@ -1,24 +1,25 @@
 {
-  "template_id": "orthopedics_reassessment_opd",
-  "display_name": "Re-Assessment Record - OPD Orthopedics",
-  "department": "Orthopedics",
-  "consultant": "Dr. Ramesh",
+  "template_id": "ent_initial_assessment",
+  "display_name": "Initial Assessment Record - ENT",
+  "department": "ENT",
+  "consultant": "Dr. Elango",
+  "reassessment_form": "same_as_initial",
   "sections": [
     {
       "section_id": "vitals",
       "title": "Vitals",
-      "columns": 6,
+      "columns": 5,
       "fields": [
         {
-          "key": "pulse",
-          "label": "PR (bpm)",
+          "key": "temp",
+          "label": "Temp (°F)",
           "type": "text",
           "roles": [
             "NURSE",
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Pulse rate (PR) in bpm, if stated. Leave blank if not mentioned."
+          "instructions": "Temperature, if stated (e.g. '98.6', '100'). Leave blank if not mentioned."
         },
         {
           "key": "bp",
@@ -30,104 +31,97 @@
             "SENIOR_DOCTOR"
           ],
           "instructions": "A measured blood pressure reading as systolic/diastolic numbers (e.g. '135/90'), if stated. \"BP\" meaning hypertension (has BP, BP tablets) is history, never a reading: leave this blank for it. Leave blank if no reading is mentioned."
-        }
-      ]
-    },
-    {
-      "section_id": "allergy",
-      "title": "Allergy",
-      "fields": [
+        },
         {
-          "key": "drug_allergy",
-          "label": "History of allergy",
-          "type": "boolean_with_text",
-          "safety_checked": false,
+          "key": "pulse",
+          "label": "PR (bpm)",
+          "type": "text",
           "roles": [
             "NURSE",
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Whether the patient has a known drug allergy. If yes, name the allergen(s) only — no reaction details. If allergy was never discussed in this conversation, leave \"answer\" as null and put \"Not discussed\" in \"text\" — do not guess NO from silence."
+          "instructions": "Pulse rate in bpm, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "spo2",
+          "label": "SpO2 (%)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Oxygen saturation, if stated. Leave blank if not mentioned."
+        },
+        {
+          "key": "weight",
+          "label": "Weight (kg)",
+          "type": "text",
+          "roles": [
+            "NURSE",
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Weight in kg, number only, if stated. Leave blank if not mentioned."
         }
       ]
     },
     {
-      "section_id": "reassessment_findings",
-      "title": "Re-assessment",
+      "section_id": "clinical_notes",
+      "title": "Clinical notes",
       "fields": [
         {
-          "key": "patient_improved",
-          "label": "Has the patient improved?",
-          "type": "boolean",
-          "safety_checked": false,
+          "key": "present_complaints",
+          "drug_check": true,
+          "label": "Present complaints",
+          "type": "textarea",
+          "style": "points",
+          "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Whether the patient's condition or symptoms have improved compared to previous consultations: YES or NO. If not mentioned or unclear, leave null."
+          "instructions": "Presenting problem with duration and side: ear pain, ear discharge, hearing loss, tinnitus, giddiness, nasal block, nasal discharge, sneezing, nose bleed, throat pain, difficulty swallowing, change of voice, snoring, neck swelling. At a follow-up visit, how the patient is now compared with the last visit. Nothing here may be repeated in Findings."
         },
         {
-          "key": "new_complaints_diagnosis",
-          "label": "Any new complaints/diagnosis",
+          "key": "findings",
+          "drug_check": true,
+          "label": "Examination findings",
           "type": "textarea",
-          "default": "None",
+          "style": "points",
+          "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Any new complaints, new symptoms, or updated diagnoses that have emerged since the previous consultation. Write 'None' if no new complaints were reported."
+          "instructions": "ENT examination, positive and negative, with side: ear (canal, wax, tympanic membrane, perforation, discharge), tuning fork tests, nose (septum, turbinates, polyps, discharge), throat (tonsils, pharynx, larynx), neck nodes and swellings, scope findings. Never restate the presenting complaint."
         },
         {
-          "key": "signs_and_symptoms",
-          "label": "Signs and symptoms",
+          "key": "provisional_diagnosis",
+          "drug_check": true,
+          "label": "Diagnosis",
           "type": "textarea",
-          "default": "",
+          "style": "statements",
+          "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Current symptoms and examination signs at this visit: pain, swelling, range of movement, wound or cast status, weight bearing, power, sensation. Do not repeat new complaints or diagnoses already written above."
-        }
-      ]
-    },
-    {
-      "section_id": "investigations",
-      "title": "Suggested investigation",
-      "fields": [
-        {
-          "key": "investigations",
-          "label": "Investigations",
-          "type": "checkbox_group",
-          "options": [
-            "ECG",
-            "CT",
-            "ECHO",
-            "MRI",
-            "USG",
-            "BMD",
-            "X-Ray",
-            "Mammogram"
-          ],
-          "vocab_domain": "investigation",
-          "safety_checked": false,
-          "roles": [
-            "JUNIOR_DOCTOR",
-            "SENIOR_DOCTOR"
-          ],
-          "instructions": "Only these 8 options, if ordered: ECG, CT, ECHO, MRI, USG, BMD, X-Ray, Mammogram. Any X-ray of any part (X-ray knee, X-ray LS spine) ticks X-Ray; any MRI ticks MRI; DEXA or bone density ticks BMD; ultrasound ticks USG. Only include an option if the doctor firmly ordered it now. Every test ticked here must also appear in Tests below, with the body part."
+          "instructions": "The doctor's diagnosis in one or two lines, worded only as firmly as the doctor said it (e.g. 'Right CSOM.', 'Suspected allergic rhinitis.'). Never firmer."
         }
       ]
     },
     {
       "section_id": "tests",
-      "title": "Blood investigations / other tests",
+      "title": "Investigations",
       "fields": [
         {
           "key": "tests",
-          "label": "Blood investigations / other tests",
+          "label": "Investigations",
           "type": "list",
           "line_format": "Test name",
-          "line_example": "Ex: X-Ray right knee AP/lateral",
+          "line_example": "Ex: Pure tone audiometry",
           "force_one_per_line": true,
           "vocab_domain": "test",
           "safety_checked": false,
@@ -135,7 +129,7 @@
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Every test the doctor ordered, without exception, one per line, with the body part and side for imaging (e.g. 'X-Ray right knee AP/lateral', 'MRI LS spine'). Blood tests too (CBC, ESR, CRP, uric acid, vitamin D, RA factor). This is the complete list: include the ones also ticked in Investigations above."
+          "instructions": "Every test the doctor ordered, one per line, with side where relevant: pure tone audiometry (PTA), impedance / tympanometry, diagnostic nasal endoscopy (DNE), video laryngoscopy, CT PNS, CT temporal bone, MRI, X-ray soft tissue neck, X-ray PNS, blood tests (CBC, AEC, blood sugar), swab culture."
         }
       ]
     },
@@ -157,7 +151,7 @@
             {
               "key": "drug",
               "label": "Drug with dosage",
-              "example": "Tab. Aceclofenac 100mg",
+              "example": "Ear drops Ciprofloxacin",
               "vocab_domain": "medication"
             },
             {
@@ -199,13 +193,20 @@
           "drug_check": true,
           "label": "Plan",
           "type": "textarea",
+          "style": "statements",
           "default": "",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Plan other than prescriptions and tests: continue or change treatment, physiotherapy, splint or cast change, suture removal, surgery decision, referral, admission. Drugs go in Medications, tests in Tests. Blank if none."
-        },
+          "instructions": "Plan other than drugs and tests: procedure done or planned (ear wax removal, suction, nasal packing, surgery such as septoplasty, FESS, tonsillectomy, tympanoplasty), referral, admission. Drugs go in Medications, tests in Investigations. Blank if none."
+        }
+      ]
+    },
+    {
+      "section_id": "instructions",
+      "title": "Any other instructions",
+      "fields": [
         {
           "key": "review_date",
           "label": "Review on",
@@ -215,7 +216,20 @@
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Next review date or timeframe stated by the doctor (e.g. '2 weeks', '2026-12-22'). Null if not stated."
+          "instructions": "Structured follow-up / review date or timeframe stated by the doctor (e.g. '15 days', '1 month', '2026-12-15'). Null if not stated."
+        },
+        {
+          "key": "other_instructions",
+          "drug_check": true,
+          "label": "Any other instructions",
+          "type": "textarea",
+          "style": "statements",
+          "default": "",
+          "roles": [
+            "JUNIOR_DOCTOR",
+            "SENIOR_DOCTOR"
+          ],
+          "instructions": "Advice no other field holds: keep ear dry, avoid ear buds, steam inhalation, salt-water gargles, voice rest, warning signs. Blank if none."
         }
       ]
     }

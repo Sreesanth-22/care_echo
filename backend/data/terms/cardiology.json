@@ -1,0 +1,991 @@
+{
+ "_about": "Cardiology terms for the correction layer (starter list, needs a cardiologist's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "cardio.symptom.chest_pain",
+   "term": "Chest pain",
+   "category": "symptom",
+   "aliases": [
+    "nenju vali",
+    "nenjuvali",
+    "chest discomfort",
+    "precordial pain"
+   ]
+  },
+  {
+   "id": "cardio.symptom.exertional_chest_pain",
+   "term": "Exertional chest pain",
+   "category": "symptom",
+   "aliases": [
+    "chest pain on exertion",
+    "effort angina"
+   ]
+  },
+  {
+   "id": "cardio.symptom.chest_tightness",
+   "term": "Chest tightness",
+   "category": "symptom",
+   "aliases": [
+    "chest heaviness",
+    "nenju adaippu",
+    "nenju baaram"
+   ]
+  },
+  {
+   "id": "cardio.symptom.breathlessness",
+   "term": "Breathlessness",
+   "category": "symptom",
+   "aliases": [
+    "dyspnoea",
+    "dyspnea",
+    "shortness of breath",
+    "SOB",
+    "moochu vaangudhu",
+    "moochu thinaral",
+    "moochu iraippu"
+   ]
+  },
+  {
+   "id": "cardio.symptom.dyspnoea_on_exertion",
+   "term": "Dyspnoea on exertion",
+   "category": "symptom",
+   "aliases": [
+    "DOE",
+    "breathlessness on exertion",
+    "exertional dyspnoea",
+    "exertional dyspnea"
+   ]
+  },
+  {
+   "id": "cardio.symptom.orthopnoea",
+   "term": "Orthopnoea",
+   "category": "symptom",
+   "aliases": [
+    "orthopnea",
+    "breathless lying flat"
+   ]
+  },
+  {
+   "id": "cardio.symptom.paroxysmal_nocturnal_dyspnoea",
+   "term": "Paroxysmal nocturnal dyspnoea",
+   "category": "symptom",
+   "aliases": [
+    "PND",
+    "paroxysmal nocturnal dyspnea"
+   ]
+  },
+  {
+   "id": "cardio.symptom.palpitations",
+   "term": "Palpitations",
+   "category": "symptom",
+   "aliases": [
+    "palpitation",
+    "nenju padabadappu",
+    "heart racing",
+    "padapadappu"
+   ]
+  },
+  {
+   "id": "cardio.symptom.syncope",
+   "term": "Syncope",
+   "category": "symptom",
+   "aliases": [
+    "fainting",
+    "blackout",
+    "mayakkam pottu vizhundhaanga",
+    "loss of consciousness"
+   ]
+  },
+  {
+   "id": "cardio.symptom.presyncope",
+   "term": "Presyncope",
+   "category": "symptom",
+   "aliases": [
+    "near fainting"
+   ]
+  },
+  {
+   "id": "cardio.symptom.giddiness",
+   "term": "Giddiness",
+   "category": "symptom",
+   "aliases": [
+    "dizziness",
+    "mayakkam",
+    "thalai suthal"
+   ]
+  },
+  {
+   "id": "cardio.symptom.leg_swelling",
+   "term": "Leg swelling",
+   "category": "symptom",
+   "aliases": [
+    "pedal swelling",
+    "kaal veekkam",
+    "swelling of legs",
+    "ankle swelling"
+   ]
+  },
+  {
+   "id": "cardio.symptom.fatigue",
+   "term": "Fatigue",
+   "category": "symptom",
+   "aliases": [
+    "tiredness",
+    "easy fatigability",
+    "sorvu"
+   ]
+  },
+  {
+   "id": "cardio.symptom.claudication",
+   "term": "Claudication",
+   "category": "symptom",
+   "aliases": [
+    "intermittent claudication",
+    "calf pain on walking"
+   ]
+  },
+  {
+   "id": "cardio.symptom.sweating",
+   "term": "Sweating",
+   "category": "symptom",
+   "aliases": [
+    "diaphoresis",
+    "profuse sweating",
+    "vervai"
+   ]
+  },
+  {
+   "id": "cardio.symptom.cough",
+   "term": "Cough",
+   "category": "symptom",
+   "aliases": [
+    "irumal"
+   ]
+  },
+  {
+   "id": "cardio.symptom.haemoptysis",
+   "term": "Haemoptysis",
+   "category": "symptom",
+   "aliases": [
+    "hemoptysis",
+    "blood in sputum"
+   ]
+  },
+  {
+   "id": "cardio.symptom.epigastric_pain",
+   "term": "Epigastric pain",
+   "category": "symptom",
+   "aliases": [
+    "epigastric discomfort",
+    "nenju erichal"
+   ]
+  },
+  {
+   "id": "cardio.sign.pedal_oedema",
+   "term": "Pedal oedema",
+   "category": "sign",
+   "aliases": [
+    "pedal edema",
+    "bilateral pedal oedema",
+    "bilateral pedal edema",
+    "pitting oedema",
+    "pitting edema"
+   ]
+  },
+  {
+   "id": "cardio.sign.raised_jvp",
+   "term": "Raised JVP",
+   "category": "sign",
+   "aliases": [
+    "JVP raised",
+    "elevated JVP",
+    "raised jugular venous pressure"
+   ]
+  },
+  {
+   "id": "cardio.sign.murmur",
+   "term": "Murmur",
+   "category": "sign",
+   "aliases": [
+    "cardiac murmur",
+    "heart murmur"
+   ]
+  },
+  {
+   "id": "cardio.sign.systolic_murmur",
+   "term": "Systolic murmur",
+   "category": "sign",
+   "aliases": [
+    "pansystolic murmur",
+    "ejection systolic murmur",
+    "ESM",
+    "PSM"
+   ]
+  },
+  {
+   "id": "cardio.sign.diastolic_murmur",
+   "term": "Diastolic murmur",
+   "category": "sign",
+   "aliases": [
+    "mid diastolic murmur",
+    "MDM"
+   ]
+  },
+  {
+   "id": "cardio.sign.s1_s2_normal",
+   "term": "S1 S2 normal",
+   "category": "sign",
+   "aliases": [
+    "S1S2 heard",
+    "S1 S2 heard",
+    "normal heart sounds",
+    "heart sounds normal"
+   ]
+  },
+  {
+   "id": "cardio.sign.s3_gallop",
+   "term": "S3 gallop",
+   "category": "sign",
+   "aliases": [
+    "S3",
+    "third heart sound"
+   ]
+  },
+  {
+   "id": "cardio.sign.basal_crepitations",
+   "term": "Basal crepitations",
+   "category": "sign",
+   "aliases": [
+    "bibasal crepitations",
+    "basal creps",
+    "bilateral basal crepts",
+    "crepitations"
+   ]
+  },
+  {
+   "id": "cardio.sign.tachycardia",
+   "term": "Tachycardia",
+   "category": "sign",
+   "aliases": [
+    "fast heart rate"
+   ]
+  },
+  {
+   "id": "cardio.sign.bradycardia",
+   "term": "Bradycardia",
+   "category": "sign",
+   "aliases": [
+    "slow heart rate"
+   ]
+  },
+  {
+   "id": "cardio.sign.irregular_pulse",
+   "term": "Irregular pulse",
+   "category": "sign",
+   "aliases": [
+    "irregularly irregular pulse"
+   ]
+  },
+  {
+   "id": "cardio.sign.peripheral_pulses_felt",
+   "term": "Peripheral pulses felt",
+   "category": "sign",
+   "aliases": [
+    "all peripheral pulses felt",
+    "peripheral pulses palpable"
+   ]
+  },
+  {
+   "id": "cardio.sign.absent_peripheral_pulses",
+   "term": "Absent peripheral pulses",
+   "category": "sign",
+   "aliases": [
+    "feeble peripheral pulses",
+    "pulses not felt"
+   ]
+  },
+  {
+   "id": "cardio.sign.cyanosis",
+   "term": "Cyanosis",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "cardio.sign.hepatomegaly",
+   "term": "Hepatomegaly",
+   "category": "sign",
+   "aliases": [
+    "tender hepatomegaly"
+   ]
+  },
+  {
+   "id": "cardio.sign.st_elevation",
+   "term": "ST elevation",
+   "category": "sign",
+   "aliases": [
+    "ST segment elevation"
+   ]
+  },
+  {
+   "id": "cardio.sign.st_depression",
+   "term": "ST depression",
+   "category": "sign",
+   "aliases": [
+    "ST segment depression"
+   ]
+  },
+  {
+   "id": "cardio.sign.t_wave_inversion",
+   "term": "T wave inversion",
+   "category": "sign",
+   "aliases": [
+    "TWI",
+    "T inversion"
+   ]
+  },
+  {
+   "id": "cardio.sign.q_waves",
+   "term": "Q waves",
+   "category": "sign",
+   "aliases": [
+    "pathological Q waves"
+   ]
+  },
+  {
+   "id": "cardio.sign.left_bundle_branch_block",
+   "term": "Left bundle branch block",
+   "category": "sign",
+   "aliases": [
+    "LBBB"
+   ]
+  },
+  {
+   "id": "cardio.sign.right_bundle_branch_block",
+   "term": "Right bundle branch block",
+   "category": "sign",
+   "aliases": [
+    "RBBB"
+   ]
+  },
+  {
+   "id": "cardio.sign.left_ventricular_hypertrophy",
+   "term": "Left ventricular hypertrophy",
+   "category": "sign",
+   "aliases": [
+    "LVH"
+   ]
+  },
+  {
+   "id": "cardio.sign.regional_wall_motion_abnormality",
+   "term": "Regional wall motion abnormality",
+   "category": "sign",
+   "aliases": [
+    "RWMA"
+   ]
+  },
+  {
+   "id": "cardio.sign.lv_dysfunction",
+   "term": "LV dysfunction",
+   "category": "sign",
+   "aliases": [
+    "LV systolic dysfunction",
+    "reduced ejection fraction",
+    "low EF",
+    "LVSD"
+   ]
+  },
+  {
+   "id": "cardio.sign.normal_lv_function",
+   "term": "Normal LV function",
+   "category": "sign",
+   "aliases": [
+    "normal LV systolic function",
+    "normal EF",
+    "good LV function"
+   ]
+  },
+  {
+   "id": "cardio.sign.diastolic_dysfunction",
+   "term": "Diastolic dysfunction",
+   "category": "sign",
+   "aliases": [
+    "LV diastolic dysfunction",
+    "grade 1 diastolic dysfunction"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.coronary_artery_disease",
+   "term": "Coronary artery disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CAD",
+    "ischaemic heart disease",
+    "ischemic heart disease",
+    "IHD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.stable_angina",
+   "term": "Stable angina",
+   "category": "diagnosis",
+   "aliases": [
+    "chronic stable angina",
+    "angina pectoris",
+    "angina"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.unstable_angina",
+   "term": "Unstable angina",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.acute_coronary_syndrome",
+   "term": "Acute coronary syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "ACS"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.st_elevation_myocardial_infarction",
+   "term": "ST elevation myocardial infarction",
+   "category": "diagnosis",
+   "aliases": [
+    "STEMI",
+    "anterior wall MI",
+    "AWMI",
+    "inferior wall MI",
+    "IWMI"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.non_st_elevation_myocardial_infarction",
+   "term": "Non ST elevation myocardial infarction",
+   "category": "diagnosis",
+   "aliases": [
+    "NSTEMI",
+    "NSTE-ACS"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.myocardial_infarction",
+   "term": "Myocardial infarction",
+   "category": "diagnosis",
+   "aliases": [
+    "MI",
+    "heart attack",
+    "old MI"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.single_vessel_disease",
+   "term": "Single vessel disease",
+   "category": "diagnosis",
+   "aliases": [
+    "SVD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.double_vessel_disease",
+   "term": "Double vessel disease",
+   "category": "diagnosis",
+   "aliases": [
+    "DVD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.triple_vessel_disease",
+   "term": "Triple vessel disease",
+   "category": "diagnosis",
+   "aliases": [
+    "TVD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.heart_failure",
+   "term": "Heart failure",
+   "category": "diagnosis",
+   "aliases": [
+    "congestive cardiac failure",
+    "CCF",
+    "cardiac failure",
+    "HF"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.heart_failure_with_reduced_ejection_fraction",
+   "term": "Heart failure with reduced ejection fraction",
+   "category": "diagnosis",
+   "aliases": [
+    "HFrEF"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.heart_failure_with_preserved_ejection_fraction",
+   "term": "Heart failure with preserved ejection fraction",
+   "category": "diagnosis",
+   "aliases": [
+    "HFpEF"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.dilated_cardiomyopathy",
+   "term": "Dilated cardiomyopathy",
+   "category": "diagnosis",
+   "aliases": [
+    "DCM"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.ischaemic_cardiomyopathy",
+   "term": "Ischaemic cardiomyopathy",
+   "category": "diagnosis",
+   "aliases": [
+    "ischemic cardiomyopathy",
+    "ICM"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.hypertrophic_cardiomyopathy",
+   "term": "Hypertrophic cardiomyopathy",
+   "category": "diagnosis",
+   "aliases": [
+    "HCM",
+    "HOCM"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.hypertension",
+   "term": "Hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "HT",
+    "HTN",
+    "systemic hypertension",
+    "high BP"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.hypertensive_heart_disease",
+   "term": "Hypertensive heart disease",
+   "category": "diagnosis",
+   "aliases": [
+    "HHD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.dyslipidaemia",
+   "term": "Dyslipidaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "dyslipidemia",
+    "DLP",
+    "high cholesterol",
+    "hypercholesterolaemia",
+    "hypercholesterolemia"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.atrial_fibrillation",
+   "term": "Atrial fibrillation",
+   "category": "diagnosis",
+   "aliases": [
+    "AF",
+    "A fib"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.atrial_flutter",
+   "term": "Atrial flutter",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.supraventricular_tachycardia",
+   "term": "Supraventricular tachycardia",
+   "category": "diagnosis",
+   "aliases": [
+    "SVT",
+    "PSVT"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.ventricular_tachycardia",
+   "term": "Ventricular tachycardia",
+   "category": "diagnosis",
+   "aliases": [
+    "VT"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.complete_heart_block",
+   "term": "Complete heart block",
+   "category": "diagnosis",
+   "aliases": [
+    "CHB",
+    "third degree heart block",
+    "complete AV block"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.sick_sinus_syndrome",
+   "term": "Sick sinus syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "SSS"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.rheumatic_heart_disease",
+   "term": "Rheumatic heart disease",
+   "category": "diagnosis",
+   "aliases": [
+    "RHD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.mitral_stenosis",
+   "term": "Mitral stenosis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.mitral_regurgitation",
+   "term": "Mitral regurgitation",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.aortic_stenosis",
+   "term": "Aortic stenosis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.aortic_regurgitation",
+   "term": "Aortic regurgitation",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.tricuspid_regurgitation",
+   "term": "Tricuspid regurgitation",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.pulmonary_hypertension",
+   "term": "Pulmonary hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "PAH",
+    "PAHT"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.congenital_heart_disease",
+   "term": "Congenital heart disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CHD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.atrial_septal_defect",
+   "term": "Atrial septal defect",
+   "category": "diagnosis",
+   "aliases": [
+    "ASD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.ventricular_septal_defect",
+   "term": "Ventricular septal defect",
+   "category": "diagnosis",
+   "aliases": [
+    "VSD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.pericardial_effusion",
+   "term": "Pericardial effusion",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "cardio.diagnosis.deep_vein_thrombosis",
+   "term": "Deep vein thrombosis",
+   "category": "diagnosis",
+   "aliases": [
+    "DVT"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.peripheral_vascular_disease",
+   "term": "Peripheral vascular disease",
+   "category": "diagnosis",
+   "aliases": [
+    "PVD",
+    "PVOD",
+    "peripheral arterial disease",
+    "PAD"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.stroke",
+   "term": "Stroke",
+   "category": "diagnosis",
+   "aliases": [
+    "CVA",
+    "cerebrovascular accident"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.copd",
+   "term": "COPD",
+   "category": "diagnosis",
+   "aliases": [
+    "chronic obstructive pulmonary disease"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.chronic_kidney_disease",
+   "term": "Chronic kidney disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CKD",
+    "CRF",
+    "chronic renal failure"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.type_2_diabetes_mellitus",
+   "term": "Type 2 diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "T2DM",
+    "DM",
+    "diabetes"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.post_ptca_status",
+   "term": "Post PTCA status",
+   "category": "diagnosis",
+   "aliases": [
+    "post PTCA",
+    "status post PTCA",
+    "post angioplasty",
+    "post stent"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.post_cabg_status",
+   "term": "Post CABG status",
+   "category": "diagnosis",
+   "aliases": [
+    "post CABG",
+    "status post CABG",
+    "post bypass surgery"
+   ]
+  },
+  {
+   "id": "cardio.diagnosis.prosthetic_valve",
+   "term": "Prosthetic valve",
+   "category": "diagnosis",
+   "aliases": [
+    "post valve replacement",
+    "MVR",
+    "AVR",
+    "DVR"
+   ]
+  },
+  {
+   "id": "cardio.test.ecg",
+   "term": "ECG",
+   "category": "test",
+   "aliases": [
+    "EKG",
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "cardio.test.2d_echo",
+   "term": "2D echo",
+   "category": "test",
+   "aliases": [
+    "echo",
+    "echocardiogram"
+   ]
+  },
+  {
+   "id": "cardio.test.treadmill_test",
+   "term": "Treadmill test",
+   "category": "test",
+   "aliases": [
+    "TMT",
+    "stress test",
+    "exercise stress test"
+   ]
+  },
+  {
+   "id": "cardio.test.holter_monitoring",
+   "term": "Holter monitoring",
+   "category": "test",
+   "aliases": [
+    "Holter",
+    "24 hour Holter"
+   ]
+  },
+  {
+   "id": "cardio.test.coronary_angiogram",
+   "term": "Coronary angiogram",
+   "category": "test",
+   "aliases": [
+    "CAG",
+    "angiogram"
+   ]
+  },
+  {
+   "id": "cardio.test.ct_coronary_angiogram",
+   "term": "CT coronary angiogram",
+   "category": "test",
+   "aliases": [
+    "CT angio",
+    "CTCA",
+    "CT coronary angiography"
+   ]
+  },
+  {
+   "id": "cardio.test.troponin_i",
+   "term": "Troponin I",
+   "category": "test",
+   "aliases": [
+    "Trop I",
+    "troponin",
+    "Troponin T",
+    "hs troponin"
+   ]
+  },
+  {
+   "id": "cardio.test.cpk_mb",
+   "term": "CPK-MB",
+   "category": "test",
+   "aliases": [
+    "CK-MB",
+    "CPK MB"
+   ]
+  },
+  {
+   "id": "cardio.test.nt_probnp",
+   "term": "NT-proBNP",
+   "category": "test",
+   "aliases": [
+    "BNP",
+    "NT pro BNP"
+   ]
+  },
+  {
+   "id": "cardio.test.lipid_profile",
+   "term": "Lipid profile",
+   "category": "test",
+   "aliases": [
+    "fasting lipid profile"
+   ]
+  },
+  {
+   "id": "cardio.test.hba1c",
+   "term": "HbA1c",
+   "category": "test",
+   "aliases": [
+    "glycated haemoglobin",
+    "glycated hemoglobin"
+   ]
+  },
+  {
+   "id": "cardio.test.renal_function_test",
+   "term": "Renal function test",
+   "category": "test",
+   "aliases": [
+    "RFT",
+    "serum creatinine",
+    "creatinine",
+    "urea creatinine"
+   ]
+  },
+  {
+   "id": "cardio.test.serum_electrolytes",
+   "term": "Serum electrolytes",
+   "category": "test",
+   "aliases": [
+    "electrolytes",
+    "sodium potassium"
+   ]
+  },
+  {
+   "id": "cardio.test.pt_inr",
+   "term": "PT INR",
+   "category": "test",
+   "aliases": [
+    "INR",
+    "prothrombin time"
+   ]
+  },
+  {
+   "id": "cardio.test.thyroid_function_test",
+   "term": "Thyroid function test",
+   "category": "test",
+   "aliases": [
+    "TFT",
+    "TSH"
+   ]
+  },
+  {
+   "id": "cardio.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "haemogram",
+    "hemogram"
+   ]
+  },
+  {
+   "id": "cardio.test.chest_x_ray",
+   "term": "Chest X-ray",
+   "category": "test",
+   "aliases": [
+    "CXR",
+    "X-ray chest",
+    "chest x ray PA view"
+   ]
+  },
+  {
+   "id": "cardio.test.arterial_doppler",
+   "term": "Arterial Doppler",
+   "category": "test",
+   "aliases": [
+    "lower limb arterial Doppler"
+   ]
+  },
+  {
+   "id": "cardio.test.venous_doppler",
+   "term": "Venous Doppler",
+   "category": "test",
+   "aliases": [
+    "lower limb venous Doppler"
+   ]
+  },
+  {
+   "id": "cardio.test.ambulatory_bp_monitoring",
+   "term": "Ambulatory BP monitoring",
+   "category": "test",
+   "aliases": [
+    "ABPM"
+   ]
+  }
+ ]
+}

@@ -34,9 +34,10 @@
           "key": "subjective",
           "label": "Subjective",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "Patient's complaints, symptoms and history, in their own words — chief complaint first, then duration, severity and associated symptoms."
+          "instructions": "Complaints and history, chief complaint first, with severity, associated symptoms and duration."
         }
       ]
     },
@@ -48,9 +49,10 @@
           "key": "objective",
           "label": "Objective",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "Examination findings or investigation results the doctor actually reported — physical exam observations, or results of a completed test. Do not restate vitals here — they are captured in the Vitals section. Use null if no findings or results were actually stated."
+          "instructions": "Examination findings or completed test results the doctor reported. Not vitals. Null if none stated."
         }
       ]
     },
@@ -62,9 +64,10 @@
           "key": "assessment",
           "label": "Assessment",
           "type": "textarea",
+          "style": "statements",
           "default": "Not discussed",
           "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "The doctor's clinical impression or reasoning about the likely cause, however tentative or uncertain. Do not invent a firmer or more specific diagnosis than what the doctor actually voiced. Use null if the doctor only ordered tests or deferred judgment without stating any impression."
+          "instructions": "The doctor's impression, however tentative, worded only as firmly as voiced. Never firmer. Null if only tests were ordered or judgment deferred."
         }
       ]
     },
@@ -76,9 +79,10 @@
           "key": "plan",
           "label": "Plan",
           "type": "textarea",
+          "style": "statements",
           "default": "Not discussed",
           "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "Treatment approach and advice stated by the doctor, excluding medications and tests — those are captured separately — and excluding when to return, which belongs in Follow Up."
+          "instructions": "Treatment and advice stated, excluding medications, tests and when to return."
         },
         {
           "key": "follow_up",

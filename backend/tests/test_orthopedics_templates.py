@@ -51,5 +51,5 @@ def test_initial_pdf_prints():
 def test_reassessment_pdf_prints():
     pdf = _pdf(IDS[1], {"pulse": "78", "bp": "128/82", "patient_improved": "YES",
                         "new_complaints_diagnosis": "None", "signs_and_symptoms": "Pain reduced, ROM improved",
-                        "plan": "Continue physiotherapy", "review_date": "1 month"})
+                        "other_instructions": "Continue physiotherapy", "review_date": "1 month"})
     assert pdf.startswith(b"%PDF")

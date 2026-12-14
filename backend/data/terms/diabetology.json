@@ -1,0 +1,769 @@
+{
+ "_about": "Diabetology terms for the correction layer (starter list, needs a diabetologist's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "diab.symptom.polyuria",
+   "term": "Polyuria",
+   "category": "symptom",
+   "aliases": [
+    "frequent urination",
+    "excessive urination",
+    "adikkadi urine",
+    "adikadi moothiram"
+   ]
+  },
+  {
+   "id": "diab.symptom.nocturia",
+   "term": "Nocturia",
+   "category": "symptom",
+   "aliases": [
+    "night urination",
+    "iravil urine"
+   ]
+  },
+  {
+   "id": "diab.symptom.polydipsia",
+   "term": "Polydipsia",
+   "category": "symptom",
+   "aliases": [
+    "excessive thirst",
+    "thaagam",
+    "adhiga thaagam"
+   ]
+  },
+  {
+   "id": "diab.symptom.polyphagia",
+   "term": "Polyphagia",
+   "category": "symptom",
+   "aliases": [
+    "excessive hunger",
+    "adhiga pasi"
+   ]
+  },
+  {
+   "id": "diab.symptom.weight_loss",
+   "term": "Weight loss",
+   "category": "symptom",
+   "aliases": [
+    "loss of weight",
+    "edai kuraivu"
+   ]
+  },
+  {
+   "id": "diab.symptom.weight_gain",
+   "term": "Weight gain",
+   "category": "symptom",
+   "aliases": [
+    "edai adhigam"
+   ]
+  },
+  {
+   "id": "diab.symptom.fatigue",
+   "term": "Fatigue",
+   "category": "symptom",
+   "aliases": [
+    "tiredness",
+    "sorvu"
+   ]
+  },
+  {
+   "id": "diab.symptom.burning_feet",
+   "term": "Burning feet",
+   "category": "symptom",
+   "aliases": [
+    "burning sensation of feet",
+    "kaal erichal",
+    "paadham erichal"
+   ]
+  },
+  {
+   "id": "diab.symptom.numbness_of_feet",
+   "term": "Numbness of feet",
+   "category": "symptom",
+   "aliases": [
+    "tingling of feet",
+    "pins and needles",
+    "kaal marathu pogudhu"
+   ]
+  },
+  {
+   "id": "diab.symptom.blurred_vision",
+   "term": "Blurred vision",
+   "category": "symptom",
+   "aliases": [
+    "blurring of vision",
+    "kann mangal",
+    "vision blur"
+   ]
+  },
+  {
+   "id": "diab.symptom.hypoglycaemic_symptoms",
+   "term": "Hypoglycaemic symptoms",
+   "category": "symptom",
+   "aliases": [
+    "hypoglycemic symptoms",
+    "low sugar symptoms",
+    "sweating and tremors",
+    "sugar low aagudhu"
+   ]
+  },
+  {
+   "id": "diab.symptom.foot_ulcer",
+   "term": "Foot ulcer",
+   "category": "symptom",
+   "aliases": [
+    "foot wound",
+    "kaal pun",
+    "non healing ulcer",
+    "diabetic ulcer"
+   ]
+  },
+  {
+   "id": "diab.symptom.itching",
+   "term": "Itching",
+   "category": "symptom",
+   "aliases": [
+    "pruritus",
+    "genital itching",
+    "arippu"
+   ]
+  },
+  {
+   "id": "diab.symptom.recurrent_infections",
+   "term": "Recurrent infections",
+   "category": "symptom",
+   "aliases": [
+    "frequent infections",
+    "recurrent UTI"
+   ]
+  },
+  {
+   "id": "diab.symptom.erectile_dysfunction",
+   "term": "Erectile dysfunction",
+   "category": "symptom",
+   "aliases": []
+  },
+  {
+   "id": "diab.symptom.leg_cramps",
+   "term": "Leg cramps",
+   "category": "symptom",
+   "aliases": [
+    "calf cramps",
+    "kaal izhuppu"
+   ]
+  },
+  {
+   "id": "diab.symptom.giddiness_on_standing",
+   "term": "Giddiness on standing",
+   "category": "symptom",
+   "aliases": [
+    "postural giddiness",
+    "dizziness on standing"
+   ]
+  },
+  {
+   "id": "diab.sign.acanthosis_nigricans",
+   "term": "Acanthosis nigricans",
+   "category": "sign",
+   "aliases": [
+    "acanthosis"
+   ]
+  },
+  {
+   "id": "diab.sign.loss_of_protective_sensation",
+   "term": "Loss of protective sensation",
+   "category": "sign",
+   "aliases": [
+    "LOPS",
+    "monofilament sensation absent",
+    "reduced monofilament sensation"
+   ]
+  },
+  {
+   "id": "diab.sign.absent_ankle_reflexes",
+   "term": "Absent ankle reflexes",
+   "category": "sign",
+   "aliases": [
+    "ankle jerk absent",
+    "absent ankle jerk"
+   ]
+  },
+  {
+   "id": "diab.sign.reduced_vibration_sense",
+   "term": "Reduced vibration sense",
+   "category": "sign",
+   "aliases": [
+    "vibration sense reduced",
+    "high VPT"
+   ]
+  },
+  {
+   "id": "diab.sign.absent_dorsalis_pedis_pulse",
+   "term": "Absent dorsalis pedis pulse",
+   "category": "sign",
+   "aliases": [
+    "DP not felt",
+    "dorsalis pedis not felt",
+    "feeble foot pulses"
+   ]
+  },
+  {
+   "id": "diab.sign.foot_pulses_felt",
+   "term": "Foot pulses felt",
+   "category": "sign",
+   "aliases": [
+    "dorsalis pedis felt",
+    "DP felt",
+    "pedal pulses felt"
+   ]
+  },
+  {
+   "id": "diab.sign.callus",
+   "term": "Callus",
+   "category": "sign",
+   "aliases": [
+    "foot callus"
+   ]
+  },
+  {
+   "id": "diab.sign.foot_deformity",
+   "term": "Foot deformity",
+   "category": "sign",
+   "aliases": [
+    "Charcot foot",
+    "hammer toe",
+    "claw toes"
+   ]
+  },
+  {
+   "id": "diab.sign.postural_drop_in_bp",
+   "term": "Postural drop in BP",
+   "category": "sign",
+   "aliases": [
+    "postural hypotension",
+    "orthostatic hypotension",
+    "postural BP drop"
+   ]
+  },
+  {
+   "id": "diab.sign.central_obesity",
+   "term": "Central obesity",
+   "category": "sign",
+   "aliases": [
+    "abdominal obesity",
+    "increased waist circumference"
+   ]
+  },
+  {
+   "id": "diab.sign.pedal_oedema",
+   "term": "Pedal oedema",
+   "category": "sign",
+   "aliases": [
+    "pedal edema",
+    "kaal veekkam"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.type_2_diabetes_mellitus",
+   "term": "Type 2 diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "T2DM",
+    "type 2 DM",
+    "DM",
+    "diabetes",
+    "diabetes mellitus",
+    "sakkarai",
+    "sarkkarai noi"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.type_1_diabetes_mellitus",
+   "term": "Type 1 diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "T1DM",
+    "type 1 DM",
+    "juvenile diabetes"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.uncontrolled_diabetes",
+   "term": "Uncontrolled diabetes",
+   "category": "diagnosis",
+   "aliases": [
+    "uncontrolled DM",
+    "poorly controlled diabetes",
+    "poor glycaemic control",
+    "poor glycemic control",
+    "uncontrolled sugar"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.prediabetes",
+   "term": "Prediabetes",
+   "category": "diagnosis",
+   "aliases": [
+    "pre diabetes",
+    "impaired fasting glucose",
+    "IFG",
+    "impaired glucose tolerance",
+    "IGT"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.gestational_diabetes_mellitus",
+   "term": "Gestational diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "GDM"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.hypoglycaemia",
+   "term": "Hypoglycaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "hypoglycemia",
+    "low sugar"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.hyperglycaemia",
+   "term": "Hyperglycaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "hyperglycemia",
+    "high sugar"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.diabetic_ketoacidosis",
+   "term": "Diabetic ketoacidosis",
+   "category": "diagnosis",
+   "aliases": [
+    "DKA"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.diabetic_peripheral_neuropathy",
+   "term": "Diabetic peripheral neuropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "DPN",
+    "diabetic neuropathy",
+    "peripheral neuropathy"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.diabetic_retinopathy",
+   "term": "Diabetic retinopathy",
+   "category": "diagnosis",
+   "aliases": [
+    "NPDR",
+    "PDR"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.diabetic_nephropathy",
+   "term": "Diabetic nephropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "diabetic kidney disease",
+    "DKD"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.microalbuminuria",
+   "term": "Microalbuminuria",
+   "category": "diagnosis",
+   "aliases": [
+    "albuminuria",
+    "proteinuria"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.diabetic_foot",
+   "term": "Diabetic foot",
+   "category": "diagnosis",
+   "aliases": [
+    "diabetic foot ulcer",
+    "DFU"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.peripheral_arterial_disease",
+   "term": "Peripheral arterial disease",
+   "category": "diagnosis",
+   "aliases": [
+    "PAD",
+    "PVD",
+    "peripheral vascular disease"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.autonomic_neuropathy",
+   "term": "Autonomic neuropathy",
+   "category": "diagnosis",
+   "aliases": [
+    "diabetic autonomic neuropathy",
+    "gastroparesis"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.hypertension",
+   "term": "Hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "HT",
+    "HTN",
+    "high BP"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.dyslipidaemia",
+   "term": "Dyslipidaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "dyslipidemia",
+    "DLP",
+    "high cholesterol"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.obesity",
+   "term": "Obesity",
+   "category": "diagnosis",
+   "aliases": [
+    "overweight"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.hypothyroidism",
+   "term": "Hypothyroidism",
+   "category": "diagnosis",
+   "aliases": [
+    "low thyroid"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.non_alcoholic_fatty_liver_disease",
+   "term": "Non alcoholic fatty liver disease",
+   "category": "diagnosis",
+   "aliases": [
+    "NAFLD",
+    "fatty liver",
+    "MASLD"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.coronary_artery_disease",
+   "term": "Coronary artery disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CAD",
+    "IHD"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.chronic_kidney_disease",
+   "term": "Chronic kidney disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CKD"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.urinary_tract_infection",
+   "term": "Urinary tract infection",
+   "category": "diagnosis",
+   "aliases": [
+    "UTI"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.vitamin_b12_deficiency",
+   "term": "Vitamin B12 deficiency",
+   "category": "diagnosis",
+   "aliases": [
+    "B12 deficiency"
+   ]
+  },
+  {
+   "id": "diab.diagnosis.polycystic_ovary_syndrome",
+   "term": "Polycystic ovary syndrome",
+   "category": "diagnosis",
+   "aliases": [
+    "PCOS",
+    "PCOD"
+   ]
+  },
+  {
+   "id": "diab.test.fasting_blood_sugar",
+   "term": "Fasting blood sugar",
+   "category": "test",
+   "aliases": [
+    "FBS",
+    "fasting sugar",
+    "FPG",
+    "fasting plasma glucose"
+   ]
+  },
+  {
+   "id": "diab.test.post_prandial_blood_sugar",
+   "term": "Post prandial blood sugar",
+   "category": "test",
+   "aliases": [
+    "PPBS",
+    "post meal sugar",
+    "PPPG",
+    "2 hour post prandial"
+   ]
+  },
+  {
+   "id": "diab.test.random_blood_sugar",
+   "term": "Random blood sugar",
+   "category": "test",
+   "aliases": [
+    "RBS",
+    "random sugar"
+   ]
+  },
+  {
+   "id": "diab.test.hba1c",
+   "term": "HbA1c",
+   "category": "test",
+   "aliases": [
+    "glycated haemoglobin",
+    "glycated hemoglobin",
+    "A1c"
+   ]
+  },
+  {
+   "id": "diab.test.oral_glucose_tolerance_test",
+   "term": "Oral glucose tolerance test",
+   "category": "test",
+   "aliases": [
+    "OGTT",
+    "GTT"
+   ]
+  },
+  {
+   "id": "diab.test.lipid_profile",
+   "term": "Lipid profile",
+   "category": "test",
+   "aliases": [
+    "fasting lipid profile"
+   ]
+  },
+  {
+   "id": "diab.test.serum_creatinine",
+   "term": "Serum creatinine",
+   "category": "test",
+   "aliases": [
+    "creatinine",
+    "RFT",
+    "renal function test"
+   ]
+  },
+  {
+   "id": "diab.test.egfr",
+   "term": "eGFR",
+   "category": "test",
+   "aliases": [
+    "estimated GFR"
+   ]
+  },
+  {
+   "id": "diab.test.urine_albumin_creatinine_ratio",
+   "term": "Urine albumin creatinine ratio",
+   "category": "test",
+   "aliases": [
+    "UACR",
+    "ACR",
+    "urine microalbumin",
+    "urine ACR"
+   ]
+  },
+  {
+   "id": "diab.test.urine_routine",
+   "term": "Urine routine",
+   "category": "test",
+   "aliases": [
+    "urine R/E",
+    "urine routine examination",
+    "urine analysis"
+   ]
+  },
+  {
+   "id": "diab.test.liver_function_test",
+   "term": "Liver function test",
+   "category": "test",
+   "aliases": [
+    "LFT"
+   ]
+  },
+  {
+   "id": "diab.test.thyroid_function_test",
+   "term": "Thyroid function test",
+   "category": "test",
+   "aliases": [
+    "TFT",
+    "TSH"
+   ]
+  },
+  {
+   "id": "diab.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "haemogram",
+    "hemogram"
+   ]
+  },
+  {
+   "id": "diab.test.vitamin_b12",
+   "term": "Vitamin B12",
+   "category": "test",
+   "aliases": [
+    "serum B12",
+    "B12 level"
+   ]
+  },
+  {
+   "id": "diab.test.vitamin_d",
+   "term": "Vitamin D",
+   "category": "test",
+   "aliases": [
+    "25 OH vitamin D",
+    "vit D"
+   ]
+  },
+  {
+   "id": "diab.test.serum_electrolytes",
+   "term": "Serum electrolytes",
+   "category": "test",
+   "aliases": [
+    "electrolytes"
+   ]
+  },
+  {
+   "id": "diab.test.urine_ketones",
+   "term": "Urine ketones",
+   "category": "test",
+   "aliases": [
+    "urine ketone"
+   ]
+  },
+  {
+   "id": "diab.test.c_peptide",
+   "term": "C-peptide",
+   "category": "test",
+   "aliases": [
+    "fasting C peptide"
+   ]
+  },
+  {
+   "id": "diab.test.gad_antibodies",
+   "term": "GAD antibodies",
+   "category": "test",
+   "aliases": [
+    "anti GAD",
+    "GAD 65"
+   ]
+  },
+  {
+   "id": "diab.test.fundus_examination",
+   "term": "Fundus examination",
+   "category": "test",
+   "aliases": [
+    "fundoscopy",
+    "dilated fundus examination",
+    "eye check up",
+    "retina check"
+   ]
+  },
+  {
+   "id": "diab.test.biothesiometry",
+   "term": "Biothesiometry",
+   "category": "test",
+   "aliases": [
+    "VPT",
+    "vibration perception threshold"
+   ]
+  },
+  {
+   "id": "diab.test.monofilament_test",
+   "term": "Monofilament test",
+   "category": "test",
+   "aliases": [
+    "10 g monofilament"
+   ]
+  },
+  {
+   "id": "diab.test.ankle_brachial_index",
+   "term": "Ankle brachial index",
+   "category": "test",
+   "aliases": [
+    "ABI"
+   ]
+  },
+  {
+   "id": "diab.test.arterial_doppler",
+   "term": "Arterial Doppler",
+   "category": "test",
+   "aliases": [
+    "lower limb arterial Doppler"
+   ]
+  },
+  {
+   "id": "diab.test.ecg",
+   "term": "ECG",
+   "category": "test",
+   "aliases": [
+    "EKG",
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "diab.test.2d_echo",
+   "term": "2D echo",
+   "category": "test",
+   "aliases": [
+    "echo",
+    "echocardiogram"
+   ]
+  },
+  {
+   "id": "diab.test.ultrasound_abdomen",
+   "term": "Ultrasound abdomen",
+   "category": "test",
+   "aliases": [
+    "USG abdomen",
+    "scan abdomen"
+   ]
+  },
+  {
+   "id": "diab.test.continuous_glucose_monitoring",
+   "term": "Continuous glucose monitoring",
+   "category": "test",
+   "aliases": [
+    "CGM",
+    "CGMS",
+    "Libre sensor"
+   ]
+  },
+  {
+   "id": "diab.test.self_monitoring_of_blood_glucose",
+   "term": "Self monitoring of blood glucose",
+   "category": "test",
+   "aliases": [
+    "SMBG",
+    "glucometer readings",
+    "home sugar readings"
+   ]
+  }
+ ]
+}

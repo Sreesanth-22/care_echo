@@ -217,26 +217,6 @@ def note_pdf(uhid: str, template_id: str, name: str | None = None,
     )
 
 
-@router.get("/nurse-captured")
-def nurse_captured(uhid: str, template_id: str, session_id: str | None = None,
-                   db: DBSession = Depends(get_db)):
-    session = get_session(db, session_id) if session_id else None
-    note = (note_service.get_note_for_session(db, session) if session
-            else note_service.get_visit_note(db, uhid, template_id))
-    context = note_service.get_nurse_captured(db, note, template_id, require_approval=False)
-
-    if context is None:
-        return {"captured": False, "approved": False,"items": []}
-
-    approved = bool(set(context["approvals"] or {}) & set(note_service.NURSE_ROLES))
-
-    return {
-        "captured": True,
-        "approved": approved,
-        "items": context["items"],
-    }
-
-
 @router.get("/upcoming-reviews")
 def upcoming_reviews(limit: int = 100, db: DBSession = Depends(get_db)):
     """FR-105 Upcoming Review Report powered by structured review_date and advised tests."""

@@ -63,7 +63,7 @@ def _expected_for(field: dict, value):
         items = [str(v).strip().lower() for v in value if str(v).strip()]
         return [[i] for i in items] or None
     if t == "text" and re.search(r"\d", str(value)) and field["key"] in (
-            "temp", "pulse", "rr", "bp", "spo2", "height", "weight"):
+            "temp", "pulse", "rr", "bp", "bp_lying", "bp_sitting", "bp_standing", "spo2", "height", "weight"):
         return str(value)
     return "FREE_TEXT"
 

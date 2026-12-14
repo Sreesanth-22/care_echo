@@ -300,40 +300,6 @@ def get_junior_doctor(db: DBSession, note: Note | None) -> dict | None:
     return {"name": session.username, "designation": None, "signed": False, "at": None}
 
 
-def get_nurse_captured(db: DBSession, note: Note | None, template_id: str,
-                       require_approval: bool = True) -> dict | None:
-    if note is None:
-        return None
-
-    if require_approval and not (set(note.approvals or {}) & set(NURSE_ROLES)):
-        return None
-
-    template = template_service.load_template(template_id)
-    if template is None:
-        return None
-
-    items = []
-    for field in template_service.iter_fields(template):
-        roles = field.get("roles")
-        if not roles or not any(r in NURSE_ROLES for r in roles):
-            continue
-
-        value = note.field_values.get(field["key"])
-        if value in (None, "", [], {}):
-            continue
-
-        items.append({
-            "key": field["key"],
-            "label": field["label"],
-            "type": field["type"],
-            "value": value,
-        })
-
-    if not items:
-        return None
-
-    return {"approvals": note.approvals, "items": items}
-
 def approve_note(db: DBSession, session: Session, role: str, username: str,
                  field_values: dict) -> Note:
     template = template_service.load_template(session.template_id)

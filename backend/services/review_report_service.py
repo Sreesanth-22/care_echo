@@ -1,7 +1,7 @@
 """Structured advised tests & review date extraction for Upcoming Review Report (FR-105)."""
 
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from sqlalchemy.orm import Session as DBSession
 from models.note import Note
 from services import clock

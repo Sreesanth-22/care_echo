@@ -1,19 +1,6 @@
-from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 from services import audio_archive
-
-
-def test_save_batch_audio(tmp_path, monkeypatch):
-    monkeypatch.setattr(audio_archive, "AUDIO_DIR", tmp_path)
-    session_id = "test-session-123"
-    fake_wav = b"RIFF" + b"\x00" * 40
-
-    out_path = audio_archive.save_batch_audio(session_id, fake_wav, ext="wav")
-    assert out_path.exists()
-    assert out_path.name == "test-session-123.wav"
-    assert out_path.read_bytes() == fake_wav
-    assert audio_archive.is_inside_archive(out_path)
 
 
 def test_range_file_response_supports_seeking(tmp_path):

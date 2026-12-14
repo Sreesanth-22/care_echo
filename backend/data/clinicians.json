@@ -1,48 +1,7 @@
 [
   {
-    "clinician_id": 4501,
-    "name": "VELONI S",
-    "designation": "Senior Consultant, Neurology",
-    "signature_file": "veloni-s.png"
-  },
-  {
-    "clinician_id": 4502,
-    "name": "ABITHA S",
-    "designation": "Junior Resident, Neurology",
-    "signature_file": "abitha-s.png"
-  },
-  {
-    "clinician_id": 4503,
-    "name": "KAYAL R",
-    "designation": "Staff Nurse",
-    "signature_file": ""
-  },
-  {
-    "clinician_id": 4182,
-    "name": "SUMATHI S",
-    "display_name": "Dr. Sumathi",
-    "aliases": [
-      "Dr. Sumathi",
-      "Dr. Sumathi S"
-    ],
-    "designation": "Consultant Neurologist",
-    "signature_file": "sumathi-s.png"
-  },
-  {
-    "clinician_id": 4311,
-    "name": "VIGNESH S",
-    "designation": "Junior Resident, Neurology",
-    "signature_file": "vignesh-s.png"
-  },
-  {
-    "clinician_id": 4402,
-    "name": "PRIYA R",
-    "designation": "Staff Nurse",
-    "signature_file": ""
-  },
-  {
     "clinician_id": 9101,
-    "name": "LATHA",
+    "name": "Latha",
     "display_name": "Dr. Latha",
     "aliases": [
       "Dr. Latha"
@@ -51,13 +10,159 @@
     "signature_file": ""
   },
   {
+    "clinician_id": 9102,
+    "name": "Ravi",
+    "display_name": "Dr. Ravi",
+    "aliases": [
+      "Dr. Ravi"
+    ],
+    "designation": "Junior Resident, Nephrologist",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9103,
+    "name": "Radha",
+    "display_name": "Dr. Radha",
+    "aliases": [
+      "Dr. Radha"
+    ],
+    "designation": "Staff Nurse, Nephrology",
+    "signature_file": ""
+  },
+  {
     "clinician_id": 9201,
-    "name": "RAMESH",
+    "name": "Ramesh",
     "display_name": "Dr. Ramesh",
     "aliases": [
       "Dr. Ramesh"
     ],
     "designation": "Consultant Orthopaedic Surgeon",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9301,
+    "name": "Karthika",
+    "display_name": "Dr. Karthika",
+    "aliases": [
+      "Dr. Karthika"
+    ],
+    "designation": "Chief Diabetologist",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9401,
+    "name": "Raguram",
+    "display_name": "Dr. Raguram",
+    "aliases": [
+      "Dr. Raguram"
+    ],
+    "designation": "Consultant Cardiologist",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9402,
+    "name": "Kaviya",
+    "display_name": "Dr. Kaviya",
+    "aliases": [
+      "Dr. Kaviya"
+    ],
+    "designation": "Junior Resident, Cardiology",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9403,
+    "name": "Vaishnavi",
+    "aliases": [
+      "Vaishnavi"
+    ],
+    "designation": "Staff Nurse, Cardiology",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 4601,
+    "name": "Rajkumar",
+    "display_name": "Dr. Rajkumar",
+    "aliases": [
+      "Dr. Rajkumar"
+    ],
+    "designation": "Consultant Neurologist",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 4602,
+    "name": "Sarvesh",
+    "display_name": "Dr. Sarvesh",
+    "aliases": [
+      "Dr. Sarvesh"
+    ],
+    "designation": "Junior Resident, Neurology",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 4603,
+    "name": "Sandhiya",
+    "aliases": [
+      "Sandhiya"
+    ],
+    "designation": "Staff Nurse, Neurology",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9501,
+    "name": "Elango",
+    "display_name": "Dr. Elango",
+    "aliases": [
+      "Dr. Elango"
+    ],
+    "designation": "Consultant, ENT",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9502,
+    "name": "Balakumar",
+    "display_name": "Dr. Balakumar",
+    "aliases": [
+      "Dr. Balakumar"
+    ],
+    "designation": "Junior Resident, ENT",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9503,
+    "name": "Vishnu Priya",
+    "aliases": [
+      "Vishnu Priya"
+    ],
+    "designation": "Staff Nurse, ENT",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9601,
+    "name": "Catherine",
+    "display_name": "Dr. Catherine",
+    "aliases": [
+      "Dr. Catherine"
+    ],
+    "designation": "Consultant, General Medicine",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9602,
+    "name": "Sri Priya",
+    "display_name": "Dr. Sri Priya",
+    "aliases": [
+      "Dr. Sri Priya"
+    ],
+    "designation": "Junior Resident, General Medicine",
+    "signature_file": ""
+  },
+  {
+    "clinician_id": 9603,
+    "name": "Sara",
+    "aliases": [
+      "Sara"
+    ],
+    "designation": "Staff Nurse, General Medicine",
     "signature_file": ""
   }
 ]

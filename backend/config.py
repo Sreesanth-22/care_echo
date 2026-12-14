@@ -23,8 +23,6 @@ APPROVAL_PIN = os.getenv("APPROVAL_PIN", "1234")
 SIGNING_ROLES = {"SENIOR_DOCTOR"}
 APP_PORT = int(os.getenv("APP_PORT", "8001"))
 
-HMS_BASE_URL = os.getenv("HMS_BASE_URL")
-
 SONIOX_API_KEY = os.getenv("SONIOX_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 

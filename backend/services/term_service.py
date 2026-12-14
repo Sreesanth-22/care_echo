@@ -2,7 +2,7 @@
 
 Rule-based, no AI. After each draft, the complaint, findings, diagnosis and
 tests fields are scanned against the department's list, data/terms/<department>.json
-(neurology.json, nephrology.json). A department with no list gets no chips:
+(neurology, nephrology, orthopedics, cardiology, diabetology). A department with no list gets no chips:
 
   matched    the text says a known term or one of its aliases exactly: green chip
   ambiguous  the text is close to one or more terms (spelling or sound-alike),
@@ -106,10 +106,6 @@ def _index(department: str = DEFAULT_DEPARTMENT):
         if s.isascii() and len(s) >= 7:
             phon.setdefault(jellyfish.metaphone(s), []).append(s)
     return terms, surfaces, by_len, phon
-
-
-def reload_terms():
-    _index.cache_clear()
 
 
 def term_ids(department: str = DEFAULT_DEPARTMENT) -> set[str]:

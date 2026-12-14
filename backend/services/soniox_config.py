@@ -23,14 +23,22 @@ CONTEXT_CHAR_BUDGET = 9000
 # coherence, so a consultation that opens in Tamil tends to stay locked in Tamil
 # even once the doctor switches to English. These two keys are the documented
 # lever for that (Context -> Improving language detection).
+#
+# Keep this language-neutral: naming only Tamil here made Soniox transcribe a
+# Telugu consultation as Tamil, because context outweighs language ID.
 LANGUAGE_GENERAL = {
-    "language": "Tamil and English",
+    "language": "English mixed with an Indian language such as Tamil, Telugu, Kannada, Hindi or Malayalam, ",
     "instructions": (
-        "Speakers code-switch between Tamil and English, often within a single sentence. "
-        "Transcribe every word in the language it was actually spoken. Do not carry the "
-        "language of the opening sentence across the rest of the conversation."
+        "Patients may speak Tamil, Telugu, Malayalam, Kannada, Hindi or English, and speakers code-switch "
+        "with English, often within a single sentence. Identify the language from the audio "
+        "itself and transcribe every word in the language it was actually spoken. Do not "
+        "assume Tamil, and do not carry the language of the opening sentence across the "
+        "rest of the conversation."
     ),
 }
+
+# Not strict: hints bias language ID, they don't restrict it.
+LANGUAGE_HINTS = ["en", "ta", "te", "ml", "kn", "hi"]
 
 _cache = {}
 
@@ -153,7 +161,7 @@ def build_realtime_config(department: str = None):
         audio_format="pcm_s16le",
         sample_rate=16000,
         num_channels=1,
-        language_hints=["en", "ta", "ml"],
+        language_hints=LANGUAGE_HINTS,
         language_hints_strict=False,
         enable_language_identification=True,
         enable_speaker_diarization=True,
@@ -170,7 +178,7 @@ def build_batch_config(department: str = None):
 
     return CreateTranscriptionConfig(
         model="stt-async-v6",
-        language_hints=["en", "ta", "ml"],
+        language_hints=LANGUAGE_HINTS,
         language_hints_strict=False,
         enable_language_identification=True,
         enable_speaker_diarization=True,

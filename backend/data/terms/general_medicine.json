@@ -1,0 +1,848 @@
+{
+ "_about": "General Medicine terms for the correction layer (starter list, needs a physician's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "gm.symptom.fever",
+   "term": "Fever",
+   "category": "symptom",
+   "aliases": [
+    "kaichal",
+    "kaaichal",
+    "jwaram",
+    "pyrexia"
+   ]
+  },
+  {
+   "id": "gm.symptom.cough",
+   "term": "Cough",
+   "category": "symptom",
+   "aliases": [
+    "irumal",
+    "dry cough",
+    "productive cough"
+   ]
+  },
+  {
+   "id": "gm.symptom.cold",
+   "term": "Cold",
+   "category": "symptom",
+   "aliases": [
+    "common cold",
+    "jaladosham",
+    "sali"
+   ]
+  },
+  {
+   "id": "gm.symptom.breathlessness",
+   "term": "Breathlessness",
+   "category": "symptom",
+   "aliases": [
+    "dyspnoea",
+    "dyspnea",
+    "shortness of breath",
+    "moochu vaangudhu"
+   ]
+  },
+  {
+   "id": "gm.symptom.body_pain",
+   "term": "Body pain",
+   "category": "symptom",
+   "aliases": [
+    "myalgia",
+    "udambu vali",
+    "body ache"
+   ]
+  },
+  {
+   "id": "gm.symptom.headache",
+   "term": "Headache",
+   "category": "symptom",
+   "aliases": [
+    "thalai vali"
+   ]
+  },
+  {
+   "id": "gm.symptom.giddiness",
+   "term": "Giddiness",
+   "category": "symptom",
+   "aliases": [
+    "dizziness",
+    "mayakkam",
+    "thalai suthal"
+   ]
+  },
+  {
+   "id": "gm.symptom.fatigue",
+   "term": "Fatigue",
+   "category": "symptom",
+   "aliases": [
+    "tiredness",
+    "sorvu",
+    "generalised weakness"
+   ]
+  },
+  {
+   "id": "gm.symptom.abdominal_pain",
+   "term": "Abdominal pain",
+   "category": "symptom",
+   "aliases": [
+    "vayiru vali",
+    "stomach pain",
+    "pain abdomen"
+   ]
+  },
+  {
+   "id": "gm.symptom.vomiting",
+   "term": "Vomiting",
+   "category": "symptom",
+   "aliases": [
+    "vaanthi",
+    "emesis"
+   ]
+  },
+  {
+   "id": "gm.symptom.nausea",
+   "term": "Nausea",
+   "category": "symptom",
+   "aliases": [
+    "kumattal"
+   ]
+  },
+  {
+   "id": "gm.symptom.loose_stools",
+   "term": "Loose stools",
+   "category": "symptom",
+   "aliases": [
+    "diarrhoea",
+    "diarrhea",
+    "bedhi",
+    "loose motion"
+   ]
+  },
+  {
+   "id": "gm.symptom.constipation",
+   "term": "Constipation",
+   "category": "symptom",
+   "aliases": [
+    "malachikkal"
+   ]
+  },
+  {
+   "id": "gm.symptom.burning_micturition",
+   "term": "Burning micturition",
+   "category": "symptom",
+   "aliases": [
+    "dysuria",
+    "burning urine",
+    "urine erichal"
+   ]
+  },
+  {
+   "id": "gm.symptom.loss_of_appetite",
+   "term": "Loss of appetite",
+   "category": "symptom",
+   "aliases": [
+    "anorexia",
+    "pasi illa"
+   ]
+  },
+  {
+   "id": "gm.symptom.weight_loss",
+   "term": "Weight loss",
+   "category": "symptom",
+   "aliases": [
+    "loss of weight"
+   ]
+  },
+  {
+   "id": "gm.symptom.chest_pain",
+   "term": "Chest pain",
+   "category": "symptom",
+   "aliases": [
+    "nenju vali"
+   ]
+  },
+  {
+   "id": "gm.symptom.palpitations",
+   "term": "Palpitations",
+   "category": "symptom",
+   "aliases": [
+    "nenju padabadappu"
+   ]
+  },
+  {
+   "id": "gm.symptom.joint_pain",
+   "term": "Joint pain",
+   "category": "symptom",
+   "aliases": [
+    "arthralgia",
+    "moottu vali"
+   ]
+  },
+  {
+   "id": "gm.symptom.chills_and_rigors",
+   "term": "Chills and rigors",
+   "category": "symptom",
+   "aliases": [
+    "rigors",
+    "kulir kaichal"
+   ]
+  },
+  {
+   "id": "gm.symptom.throat_pain",
+   "term": "Throat pain",
+   "category": "symptom",
+   "aliases": [
+    "sore throat",
+    "thonda vali"
+   ]
+  },
+  {
+   "id": "gm.symptom.leg_swelling",
+   "term": "Leg swelling",
+   "category": "symptom",
+   "aliases": [
+    "pedal swelling",
+    "kaal veekkam"
+   ]
+  },
+  {
+   "id": "gm.symptom.rash",
+   "term": "Rash",
+   "category": "symptom",
+   "aliases": [
+    "skin rash"
+   ]
+  },
+  {
+   "id": "gm.symptom.heartburn",
+   "term": "Heartburn",
+   "category": "symptom",
+   "aliases": [
+    "acidity",
+    "nenju erichal"
+   ]
+  },
+  {
+   "id": "gm.sign.pallor",
+   "term": "Pallor",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.icterus",
+   "term": "Icterus",
+   "category": "sign",
+   "aliases": [
+    "jaundice",
+    "yellowish eyes"
+   ]
+  },
+  {
+   "id": "gm.sign.cyanosis",
+   "term": "Cyanosis",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.clubbing",
+   "term": "Clubbing",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.lymphadenopathy",
+   "term": "Lymphadenopathy",
+   "category": "sign",
+   "aliases": [
+    "enlarged lymph nodes"
+   ]
+  },
+  {
+   "id": "gm.sign.pedal_oedema",
+   "term": "Pedal oedema",
+   "category": "sign",
+   "aliases": [
+    "pedal edema"
+   ]
+  },
+  {
+   "id": "gm.sign.dehydration",
+   "term": "Dehydration",
+   "category": "sign",
+   "aliases": [
+    "dry tongue"
+   ]
+  },
+  {
+   "id": "gm.sign.chest_clear",
+   "term": "Chest clear",
+   "category": "sign",
+   "aliases": [
+    "bilateral air entry equal",
+    "NVBS",
+    "normal vesicular breath sounds",
+    "lungs clear"
+   ]
+  },
+  {
+   "id": "gm.sign.crepitations",
+   "term": "Crepitations",
+   "category": "sign",
+   "aliases": [
+    "creps",
+    "crackles",
+    "basal crepitations"
+   ]
+  },
+  {
+   "id": "gm.sign.wheeze",
+   "term": "Wheeze",
+   "category": "sign",
+   "aliases": [
+    "rhonchi",
+    "wheezing"
+   ]
+  },
+  {
+   "id": "gm.sign.s1_s2_heard",
+   "term": "S1 S2 heard",
+   "category": "sign",
+   "aliases": [
+    "S1S2 heard",
+    "heart sounds normal"
+   ]
+  },
+  {
+   "id": "gm.sign.abdomen_soft",
+   "term": "Abdomen soft",
+   "category": "sign",
+   "aliases": [
+    "soft non tender abdomen",
+    "abdomen soft non tender"
+   ]
+  },
+  {
+   "id": "gm.sign.epigastric_tenderness",
+   "term": "Epigastric tenderness",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.hepatomegaly",
+   "term": "Hepatomegaly",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.splenomegaly",
+   "term": "Splenomegaly",
+   "category": "sign",
+   "aliases": []
+  },
+  {
+   "id": "gm.sign.neck_stiffness",
+   "term": "Neck stiffness",
+   "category": "sign",
+   "aliases": [
+    "meningeal signs"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.viral_fever",
+   "term": "Viral fever",
+   "category": "diagnosis",
+   "aliases": [
+    "acute febrile illness",
+    "AFI",
+    "viral infection"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.upper_respiratory_tract_infection",
+   "term": "Upper respiratory tract infection",
+   "category": "diagnosis",
+   "aliases": [
+    "URTI"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.lower_respiratory_tract_infection",
+   "term": "Lower respiratory tract infection",
+   "category": "diagnosis",
+   "aliases": [
+    "LRTI",
+    "chest infection"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.pneumonia",
+   "term": "Pneumonia",
+   "category": "diagnosis",
+   "aliases": [
+    "community acquired pneumonia"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.acute_bronchitis",
+   "term": "Acute bronchitis",
+   "category": "diagnosis",
+   "aliases": [
+    "bronchitis"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.bronchial_asthma",
+   "term": "Bronchial asthma",
+   "category": "diagnosis",
+   "aliases": [
+    "asthma",
+    "wheezing illness"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.copd",
+   "term": "COPD",
+   "category": "diagnosis",
+   "aliases": [
+    "chronic obstructive pulmonary disease"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.pulmonary_tuberculosis",
+   "term": "Pulmonary tuberculosis",
+   "category": "diagnosis",
+   "aliases": [
+    "TB",
+    "PTB",
+    "tuberculosis"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.dengue_fever",
+   "term": "Dengue fever",
+   "category": "diagnosis",
+   "aliases": [
+    "dengue"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.typhoid_fever",
+   "term": "Typhoid fever",
+   "category": "diagnosis",
+   "aliases": [
+    "enteric fever",
+    "typhoid"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.malaria",
+   "term": "Malaria",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.leptospirosis",
+   "term": "Leptospirosis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.scrub_typhus",
+   "term": "Scrub typhus",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.urinary_tract_infection",
+   "term": "Urinary tract infection",
+   "category": "diagnosis",
+   "aliases": [
+    "UTI"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.acute_gastroenteritis",
+   "term": "Acute gastroenteritis",
+   "category": "diagnosis",
+   "aliases": [
+    "gastroenteritis"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.acid_peptic_disease",
+   "term": "Acid peptic disease",
+   "category": "diagnosis",
+   "aliases": [
+    "APD",
+    "gastritis",
+    "GERD",
+    "reflux"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.type_2_diabetes_mellitus",
+   "term": "Type 2 diabetes mellitus",
+   "category": "diagnosis",
+   "aliases": [
+    "T2DM",
+    "DM",
+    "diabetes"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.systemic_hypertension",
+   "term": "Systemic hypertension",
+   "category": "diagnosis",
+   "aliases": [
+    "hypertension",
+    "HTN",
+    "HT"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.dyslipidaemia",
+   "term": "Dyslipidaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "dyslipidemia",
+    "DLP"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.hypothyroidism",
+   "term": "Hypothyroidism",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.hyperthyroidism",
+   "term": "Hyperthyroidism",
+   "category": "diagnosis",
+   "aliases": [
+    "thyrotoxicosis"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.anaemia",
+   "term": "Anaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "anemia",
+    "iron deficiency anaemia",
+    "IDA"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.vitamin_b12_deficiency",
+   "term": "Vitamin B12 deficiency",
+   "category": "diagnosis",
+   "aliases": [
+    "B12 deficiency"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.vitamin_d_deficiency",
+   "term": "Vitamin D deficiency",
+   "category": "diagnosis",
+   "aliases": [
+    "vit D deficiency"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.chronic_kidney_disease",
+   "term": "Chronic kidney disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CKD"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.chronic_liver_disease",
+   "term": "Chronic liver disease",
+   "category": "diagnosis",
+   "aliases": [
+    "CLD",
+    "cirrhosis"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.fatty_liver",
+   "term": "Fatty liver",
+   "category": "diagnosis",
+   "aliases": [
+    "NAFLD"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.migraine",
+   "term": "Migraine",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.tension_headache",
+   "term": "Tension headache",
+   "category": "diagnosis",
+   "aliases": [
+    "tension type headache"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.allergic_rhinitis",
+   "term": "Allergic rhinitis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.cellulitis",
+   "term": "Cellulitis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "gm.diagnosis.hyponatraemia",
+   "term": "Hyponatraemia",
+   "category": "diagnosis",
+   "aliases": [
+    "hyponatremia",
+    "low sodium"
+   ]
+  },
+  {
+   "id": "gm.diagnosis.hypokalaemia",
+   "term": "Hypokalaemia",
+   "category": "diagnosis",
+   "aliases": [
+    "hypokalemia",
+    "low potassium"
+   ]
+  },
+  {
+   "id": "gm.test.complete_blood_count",
+   "term": "Complete blood count",
+   "category": "test",
+   "aliases": [
+    "CBC",
+    "haemogram",
+    "hemogram"
+   ]
+  },
+  {
+   "id": "gm.test.esr",
+   "term": "ESR",
+   "category": "test",
+   "aliases": [
+    "erythrocyte sedimentation rate"
+   ]
+  },
+  {
+   "id": "gm.test.crp",
+   "term": "CRP",
+   "category": "test",
+   "aliases": [
+    "C reactive protein"
+   ]
+  },
+  {
+   "id": "gm.test.random_blood_sugar",
+   "term": "Random blood sugar",
+   "category": "test",
+   "aliases": [
+    "RBS"
+   ]
+  },
+  {
+   "id": "gm.test.fasting_blood_sugar",
+   "term": "Fasting blood sugar",
+   "category": "test",
+   "aliases": [
+    "FBS"
+   ]
+  },
+  {
+   "id": "gm.test.post_prandial_blood_sugar",
+   "term": "Post prandial blood sugar",
+   "category": "test",
+   "aliases": [
+    "PPBS"
+   ]
+  },
+  {
+   "id": "gm.test.hba1c",
+   "term": "HbA1c",
+   "category": "test",
+   "aliases": [
+    "glycated haemoglobin"
+   ]
+  },
+  {
+   "id": "gm.test.renal_function_test",
+   "term": "Renal function test",
+   "category": "test",
+   "aliases": [
+    "RFT",
+    "serum creatinine",
+    "urea creatinine"
+   ]
+  },
+  {
+   "id": "gm.test.liver_function_test",
+   "term": "Liver function test",
+   "category": "test",
+   "aliases": [
+    "LFT"
+   ]
+  },
+  {
+   "id": "gm.test.serum_electrolytes",
+   "term": "Serum electrolytes",
+   "category": "test",
+   "aliases": [
+    "electrolytes"
+   ]
+  },
+  {
+   "id": "gm.test.thyroid_function_test",
+   "term": "Thyroid function test",
+   "category": "test",
+   "aliases": [
+    "TFT",
+    "TSH"
+   ]
+  },
+  {
+   "id": "gm.test.lipid_profile",
+   "term": "Lipid profile",
+   "category": "test",
+   "aliases": [
+    "fasting lipid profile"
+   ]
+  },
+  {
+   "id": "gm.test.urine_routine",
+   "term": "Urine routine",
+   "category": "test",
+   "aliases": [
+    "urine R/E",
+    "urine analysis",
+    "urine routine examination"
+   ]
+  },
+  {
+   "id": "gm.test.urine_culture",
+   "term": "Urine culture",
+   "category": "test",
+   "aliases": [
+    "urine C/S"
+   ]
+  },
+  {
+   "id": "gm.test.blood_culture",
+   "term": "Blood culture",
+   "category": "test",
+   "aliases": [
+    "blood C/S"
+   ]
+  },
+  {
+   "id": "gm.test.dengue_ns1",
+   "term": "Dengue NS1",
+   "category": "test",
+   "aliases": [
+    "NS1 antigen",
+    "dengue IgM",
+    "dengue serology"
+   ]
+  },
+  {
+   "id": "gm.test.malaria_test",
+   "term": "Malaria test",
+   "category": "test",
+   "aliases": [
+    "MP smear",
+    "malarial parasite",
+    "QBC",
+    "malaria antigen"
+   ]
+  },
+  {
+   "id": "gm.test.widal_test",
+   "term": "Widal test",
+   "category": "test",
+   "aliases": [
+    "Widal",
+    "typhidot"
+   ]
+  },
+  {
+   "id": "gm.test.peripheral_smear",
+   "term": "Peripheral smear",
+   "category": "test",
+   "aliases": []
+  },
+  {
+   "id": "gm.test.chest_x_ray",
+   "term": "Chest X-ray",
+   "category": "test",
+   "aliases": [
+    "CXR",
+    "X-ray chest"
+   ]
+  },
+  {
+   "id": "gm.test.sputum_afb",
+   "term": "Sputum AFB",
+   "category": "test",
+   "aliases": [
+    "sputum for AFB",
+    "CBNAAT",
+    "sputum examination"
+   ]
+  },
+  {
+   "id": "gm.test.usg_abdomen",
+   "term": "USG abdomen",
+   "category": "test",
+   "aliases": [
+    "ultrasound abdomen",
+    "scan abdomen"
+   ]
+  },
+  {
+   "id": "gm.test.ecg",
+   "term": "ECG",
+   "category": "test",
+   "aliases": [
+    "EKG",
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "gm.test.vitamin_b12_level",
+   "term": "Vitamin B12 level",
+   "category": "test",
+   "aliases": [
+    "serum B12"
+   ]
+  },
+  {
+   "id": "gm.test.vitamin_d_level",
+   "term": "Vitamin D level",
+   "category": "test",
+   "aliases": [
+    "25 OH vitamin D"
+   ]
+  },
+  {
+   "id": "gm.test.serum_iron_studies",
+   "term": "Serum iron studies",
+   "category": "test",
+   "aliases": [
+    "iron studies",
+    "ferritin"
+   ]
+  }
+ ]
+}

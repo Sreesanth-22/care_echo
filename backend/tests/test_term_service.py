@@ -53,7 +53,7 @@ def test_picks_apply_per_field_and_list_items_are_matched():
 
 
 def test_term_lists_are_well_formed():
-    for department in ("neurology", "nephrology", "orthopedics"):
+    for department in ("neurology", "nephrology", "orthopedics", "cardiology", "diabetology", "ent", "general_medicine"):
         data = json.loads((ts.TERMS_DIR / f"{department}.json").read_text(encoding="utf-8"))
         ids = [t["id"] for t in data["terms"]]
         assert len(ids) == len(set(ids)), department
@@ -75,7 +75,7 @@ def test_each_department_matches_against_its_own_list():
 
 
 def test_a_department_without_a_list_gets_no_chips():
-    assert ts.chips_for_values({"complaints": "Leg swelling"}, {**NEPHRO, "department": "Cardiology"}) == {}
+    assert ts.chips_for_values({"complaints": "Leg swelling"}, {**NEPHRO, "department": "Dermatology"}) == {}
 
 
 ORTHO = {"department": "Orthopedics",

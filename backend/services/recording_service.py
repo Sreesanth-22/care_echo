@@ -21,8 +21,7 @@ from datetime import datetime, timezone
 from sqlalchemy import func
 from sqlalchemy.orm import Session as DBSession
 
-from models.recording import (Recording, TranscriptVersion, RECORDING, FINISHED, NO_SPEECH,
-                              LIVE, BATCH)
+from models.recording import (Recording, TranscriptVersion, RECORDING, FINISHED, NO_SPEECH)
 
 logger = logging.getLogger(__name__)
 

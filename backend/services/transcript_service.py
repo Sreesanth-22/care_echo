@@ -2,20 +2,24 @@ import re
 from sqlalchemy.orm import Session as DBSession
 from models.session import Session
 
-# Tamil script block. A line holding it was not (fully) spoken in English.
-_TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
+# Indian script blocks, Devanagari through Malayalam (Tamil, Telugu, Kannada,
+# Malayalam, Hindi and others). A line holding one was not (fully) spoken in
+# English. Checking only Tamil let untranslated Telugu or Malayalam lines pass
+# into the English column unflagged.
+_INDIC_RE = re.compile(r"[\u0900-\u0D7F]")
 
 
 def needs_translation(original: str | None, translated: str | None) -> bool:
-    """True when a line has Tamil text but no usable English translation:
-    either nothing came back, or the 'translation' is the Tamil text itself.
+    """True when a line has Indian-language text but no usable English
+    translation: either nothing came back, or the 'translation' is the
+    original text itself.
 
-    The draft reads the English side, and used to fall back to the Tamil text
-    silently, so a dropped translation looked like any other line.
+    The draft reads the English side, and used to fall back to the original
+    text silently, so a dropped translation looked like any other line.
     """
     orig = (original or "").strip()
     trans = (translated or "").strip()
-    if not orig or not _TAMIL_RE.search(orig):
+    if not orig or not _INDIC_RE.search(orig):
         return False
     return not trans or trans == orig
 

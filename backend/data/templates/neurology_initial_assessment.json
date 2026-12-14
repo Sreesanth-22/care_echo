@@ -2,6 +2,7 @@
   "template_id": "neurology_initial_assessment",
   "display_name": "Initial Assessment Record - Neurology",
   "department": "Neurology",
+  "consultant": "Dr. Rajkumar",
   "sections": [
     {
       "section_id": "vitals",
@@ -50,16 +51,16 @@
       "title": "Clinical notes",
       "fields": [
         {
-          "key": "present_complaints", "drug_check": true, "label": "Present complaints", "type": "textarea", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "What the patient came in for, in their own words where possible — the symptom, how long it has been present, where it is, what it feels like, where it radiates, what brings it on, and any symptoms the patient linked to it. This field owns the presenting problem: nothing written here may be repeated in Findings."
+          "key": "present_complaints", "drug_check": true, "label": "Present complaints", "type": "textarea", "style": "points", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Presenting problem: symptom, site, character, radiation, triggers, linked symptoms, duration. Nothing here may be repeated in Findings."
         },
         {
-          "key": "findings", "drug_check": true, "label": "Findings", "type": "textarea", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "What the doctor established by asking or examining, other than the presenting complaint itself: symptoms the patient explicitly denied (no fever, no vomiting, no dizziness), family history, and anything the doctor observed or measured. Record stated negatives, not only abnormal findings. Never restate the presenting complaint, its duration, site, radiation, triggers or associated symptoms — those belong to Present complaints. Do not repeat anything already captured by a dedicated field, such as the cardiac history checklist, vitals, medications or tests."
+          "key": "findings", "drug_check": true, "label": "Findings", "type": "textarea", "style": "points", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "What the doctor established by asking or examining, other than the presenting complaint: symptoms denied, family history, observations and measurements. Never restate the presenting complaint (site, duration, radiation, triggers, associated symptoms) or what a dedicated field holds (history checklist, vitals, medications, tests)."
         },
         {
-          "key": "provisional_diagnosis", "drug_check": true, "label": "Provisional diagnosis", "type": "textarea", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "Provisional diagnosis is the doctor's current suspected condition, not a confirmed diagnosis. Do not invent a firmer diagnosis than the doctor voiced."
+          "key": "provisional_diagnosis", "drug_check": true, "label": "Provisional diagnosis", "type": "textarea", "style": "statements", "default": "Not discussed", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "The doctor's suspected condition in one or two lines, worded only as firmly as the doctor said it (e.g. 'Suspected migraine.'). Never firmer."
         }
       ]
     },
@@ -147,8 +148,8 @@
       "fields": [
         { "key": "review_date", "label": "Review Date / Follow-up", "type": "text", "default": "", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
           "instructions": "Structured follow-up / review date or timeframe stated by the doctor (e.g. '15 days', '1 month', '2026-12-15'). Null if not stated." },
-        { "key": "other_instructions", "drug_check": true, "label": "Any other instructions", "type": "textarea", "default": "", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
-          "instructions": "Advice to the patient that no other field holds: precautions, diet, warning signs. Blank if none." }
+        { "key": "other_instructions", "drug_check": true, "label": "Any other instructions", "type": "textarea", "style": "statements", "default": "", "roles": ["JUNIOR_DOCTOR", "SENIOR_DOCTOR"],
+          "instructions": "Advice no other field holds: precautions, diet, warning signs. Blank if none." }
       ]
     }
   ]

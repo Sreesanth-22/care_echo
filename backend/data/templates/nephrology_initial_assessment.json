@@ -134,36 +134,39 @@
           "drug_check": true,
           "label": "Complaints",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "The patient's chief complaints, short, with duration, in their own words where possible."
+          "instructions": "Chief complaints with duration."
         },
         {
           "key": "history_present_illness",
           "drug_check": true,
           "label": "History of present illness",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "How the present problem started and progressed, previous treatment for it, relevant labs or dialysis already done. Do not repeat the Yes/No symptom table or the chief complaints word for word."
+          "instructions": "How the problem started and progressed, previous treatment, labs or dialysis already done. Do not repeat the symptom table or Complaints."
         },
         {
           "key": "past_personal_history",
           "drug_check": true,
           "label": "Past history / Personal history",
           "type": "textarea",
+          "style": "points",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Past illnesses, surgeries, previous kidney disease, family history, diet, alcohol, occupation, current regular medicines. Diabetes, BP and smoking go in the symptom table, not here."
+          "instructions": "Past illnesses, surgeries, kidney disease, family history, diet, alcohol, occupation, regular medicines. Diabetes, BP and smoking go in the symptom table."
         }
       ]
     },
@@ -403,12 +406,13 @@
           "drug_check": true,
           "label": "Diagnosis",
           "type": "textarea",
+          "style": "statements",
           "default": "Not discussed",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "The diagnosis the doctor voiced (e.g. 'CKD stage 4, diabetic nephropathy'). Do not invent a firmer diagnosis than the doctor said."
+          "instructions": "The diagnosis the doctor voiced, in one or two lines (e.g. 'CKD stage 4 due to diabetic kidney disease.'). Never firmer than the doctor said."
         }
       ]
     },
@@ -508,12 +512,13 @@
           "drug_check": true,
           "label": "Care plan / advice",
           "type": "textarea",
+          "style": "statements",
           "default": "",
           "roles": [
             "JUNIOR_DOCTOR",
             "SENIOR_DOCTOR"
           ],
-          "instructions": "Plan and advice that no other field holds: diet (salt, fluid, potassium, protein), dialysis plan, AV fistula, admission, referrals. Blank if none."
+          "instructions": "Plan and advice no other field holds: diet (salt, fluid, potassium, protein), dialysis, AV fistula, admission, referrals. Blank if none."
         }
       ]
     },

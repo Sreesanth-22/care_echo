@@ -67,17 +67,6 @@ def open_recording(session_id: str, suffix: str = "", take: str = "") -> tuple[P
     return path, open(path, "xb")
 
 
-def save_batch_audio(session_id: str, audio_bytes: bytes, ext: str = "wav") -> Path:
-    """Save consultation audio received via batch upload (e.g. 16kHz WAV)."""
-    dir_path = _day_dir()
-    dir_path.mkdir(parents=True, exist_ok=True)
-    out_path = dir_path / f"{session_id}.{ext}"
-    with open(out_path, "wb") as f:
-        f.write(audio_bytes)
-    logger.info("Batch audio archived: %s (%.2f MB)", out_path.name, len(audio_bytes) / 1e6)
-    return out_path
-
-
 def keep_upload(session_id: str, audio_bytes: bytes, suffix: str = "",
                 take: str = "", ext: str = "wav") -> Path:
     """Keep the browser's copy of a whole recording, sent at Stop.

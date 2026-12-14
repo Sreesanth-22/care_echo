@@ -1,0 +1,770 @@
+{
+ "_about": "ENT terms for the correction layer (starter list, needs an ENT surgeon's review). Same format as neurology.json: 'term' is shown, 'aliases' are other ways it is written or said (abbreviations, English variants, Tamil in Latin script). 'category' is symptom, sign, diagnosis or test. No codes yet.",
+ "version": 1,
+ "terms": [
+  {
+   "id": "ent.symptom.ear_pain",
+   "term": "Ear pain",
+   "category": "symptom",
+   "aliases": [
+    "otalgia",
+    "kaadhu vali",
+    "kathu vali",
+    "earache"
+   ]
+  },
+  {
+   "id": "ent.symptom.ear_discharge",
+   "term": "Ear discharge",
+   "category": "symptom",
+   "aliases": [
+    "otorrhoea",
+    "otorrhea",
+    "kaadhula seezh",
+    "pus from ear"
+   ]
+  },
+  {
+   "id": "ent.symptom.hearing_loss",
+   "term": "Hearing loss",
+   "category": "symptom",
+   "aliases": [
+    "decreased hearing",
+    "reduced hearing",
+    "hard of hearing",
+    "kaadhu kekkala",
+    "kaadhu kekkadhu"
+   ]
+  },
+  {
+   "id": "ent.symptom.tinnitus",
+   "term": "Tinnitus",
+   "category": "symptom",
+   "aliases": [
+    "ringing in the ear",
+    "buzzing in the ear",
+    "kaadhula sattham"
+   ]
+  },
+  {
+   "id": "ent.symptom.ear_block",
+   "term": "Ear block",
+   "category": "symptom",
+   "aliases": [
+    "blocked ear",
+    "ear fullness",
+    "aural fullness"
+   ]
+  },
+  {
+   "id": "ent.symptom.ear_itching",
+   "term": "Ear itching",
+   "category": "symptom",
+   "aliases": [
+    "itching in ear"
+   ]
+  },
+  {
+   "id": "ent.symptom.vertigo",
+   "term": "Vertigo",
+   "category": "symptom",
+   "aliases": [
+    "giddiness",
+    "spinning sensation",
+    "thalai suthal"
+   ]
+  },
+  {
+   "id": "ent.symptom.nasal_obstruction",
+   "term": "Nasal obstruction",
+   "category": "symptom",
+   "aliases": [
+    "nasal block",
+    "blocked nose",
+    "mookku adaippu",
+    "nose block"
+   ]
+  },
+  {
+   "id": "ent.symptom.nasal_discharge",
+   "term": "Nasal discharge",
+   "category": "symptom",
+   "aliases": [
+    "rhinorrhoea",
+    "rhinorrhea",
+    "running nose",
+    "sali"
+   ]
+  },
+  {
+   "id": "ent.symptom.sneezing",
+   "term": "Sneezing",
+   "category": "symptom",
+   "aliases": [
+    "thummal"
+   ]
+  },
+  {
+   "id": "ent.symptom.nose_bleed",
+   "term": "Nose bleed",
+   "category": "symptom",
+   "aliases": [
+    "epistaxis",
+    "bleeding from nose",
+    "mookkula ratham"
+   ]
+  },
+  {
+   "id": "ent.symptom.loss_of_smell",
+   "term": "Loss of smell",
+   "category": "symptom",
+   "aliases": [
+    "anosmia",
+    "hyposmia",
+    "reduced smell"
+   ]
+  },
+  {
+   "id": "ent.symptom.postnasal_drip",
+   "term": "Postnasal drip",
+   "category": "symptom",
+   "aliases": [
+    "PND",
+    "post nasal drip"
+   ]
+  },
+  {
+   "id": "ent.symptom.facial_pain",
+   "term": "Facial pain",
+   "category": "symptom",
+   "aliases": [
+    "facial heaviness",
+    "headache over cheeks"
+   ]
+  },
+  {
+   "id": "ent.symptom.snoring",
+   "term": "Snoring",
+   "category": "symptom",
+   "aliases": [
+    "kurattai"
+   ]
+  },
+  {
+   "id": "ent.symptom.sore_throat",
+   "term": "Sore throat",
+   "category": "symptom",
+   "aliases": [
+    "throat pain",
+    "thonda vali",
+    "odynophagia"
+   ]
+  },
+  {
+   "id": "ent.symptom.difficulty_swallowing",
+   "term": "Difficulty swallowing",
+   "category": "symptom",
+   "aliases": [
+    "dysphagia",
+    "swallowing difficulty"
+   ]
+  },
+  {
+   "id": "ent.symptom.change_of_voice",
+   "term": "Change of voice",
+   "category": "symptom",
+   "aliases": [
+    "hoarseness",
+    "hoarse voice",
+    "voice change",
+    "kural maatram"
+   ]
+  },
+  {
+   "id": "ent.symptom.foreign_body_sensation_in_throat",
+   "term": "Foreign body sensation in throat",
+   "category": "symptom",
+   "aliases": [
+    "globus",
+    "something stuck in throat"
+   ]
+  },
+  {
+   "id": "ent.symptom.neck_swelling",
+   "term": "Neck swelling",
+   "category": "symptom",
+   "aliases": [
+    "swelling in neck",
+    "kazhuthula veekkam"
+   ]
+  },
+  {
+   "id": "ent.symptom.cough",
+   "term": "Cough",
+   "category": "symptom",
+   "aliases": [
+    "irumal"
+   ]
+  },
+  {
+   "id": "ent.symptom.mouth_ulcer",
+   "term": "Mouth ulcer",
+   "category": "symptom",
+   "aliases": [
+    "oral ulcer",
+    "vaai pun"
+   ]
+  },
+  {
+   "id": "ent.sign.wax",
+   "term": "Wax",
+   "category": "sign",
+   "aliases": [
+    "ear wax",
+    "impacted wax",
+    "cerumen",
+    "wax impaction"
+   ]
+  },
+  {
+   "id": "ent.sign.tympanic_membrane_perforation",
+   "term": "Tympanic membrane perforation",
+   "category": "sign",
+   "aliases": [
+    "TM perforation",
+    "central perforation",
+    "perforated eardrum",
+    "attic perforation"
+   ]
+  },
+  {
+   "id": "ent.sign.intact_tympanic_membrane",
+   "term": "Intact tympanic membrane",
+   "category": "sign",
+   "aliases": [
+    "TM intact",
+    "intact TM",
+    "normal TM"
+   ]
+  },
+  {
+   "id": "ent.sign.retracted_tympanic_membrane",
+   "term": "Retracted tympanic membrane",
+   "category": "sign",
+   "aliases": [
+    "retracted TM",
+    "TM retracted"
+   ]
+  },
+  {
+   "id": "ent.sign.dull_tympanic_membrane",
+   "term": "Dull tympanic membrane",
+   "category": "sign",
+   "aliases": [
+    "dull TM"
+   ]
+  },
+  {
+   "id": "ent.sign.rinne_positive",
+   "term": "Rinne positive",
+   "category": "sign",
+   "aliases": [
+    "Rinne +ve"
+   ]
+  },
+  {
+   "id": "ent.sign.rinne_negative",
+   "term": "Rinne negative",
+   "category": "sign",
+   "aliases": [
+    "Rinne -ve"
+   ]
+  },
+  {
+   "id": "ent.sign.weber_lateralised",
+   "term": "Weber lateralised",
+   "category": "sign",
+   "aliases": [
+    "Weber lateralized"
+   ]
+  },
+  {
+   "id": "ent.sign.deviated_nasal_septum",
+   "term": "Deviated nasal septum",
+   "category": "sign",
+   "aliases": [
+    "DNS",
+    "septal deviation",
+    "deviated septum"
+   ]
+  },
+  {
+   "id": "ent.sign.inferior_turbinate_hypertrophy",
+   "term": "Inferior turbinate hypertrophy",
+   "category": "sign",
+   "aliases": [
+    "ITH",
+    "turbinate hypertrophy",
+    "hypertrophied turbinates"
+   ]
+  },
+  {
+   "id": "ent.sign.nasal_polyp",
+   "term": "Nasal polyp",
+   "category": "sign",
+   "aliases": [
+    "nasal polyps",
+    "polyposis"
+   ]
+  },
+  {
+   "id": "ent.sign.congested_nasal_mucosa",
+   "term": "Congested nasal mucosa",
+   "category": "sign",
+   "aliases": [
+    "congested mucosa",
+    "pale nasal mucosa"
+   ]
+  },
+  {
+   "id": "ent.sign.enlarged_tonsils",
+   "term": "Enlarged tonsils",
+   "category": "sign",
+   "aliases": [
+    "tonsillar enlargement",
+    "grade 2 tonsils",
+    "grade 3 tonsils",
+    "hypertrophied tonsils"
+   ]
+  },
+  {
+   "id": "ent.sign.congested_pharynx",
+   "term": "Congested pharynx",
+   "category": "sign",
+   "aliases": [
+    "pharyngeal congestion",
+    "posterior pharyngeal wall congestion"
+   ]
+  },
+  {
+   "id": "ent.sign.vocal_cord_nodule",
+   "term": "Vocal cord nodule",
+   "category": "sign",
+   "aliases": [
+    "vocal nodule",
+    "singer's nodule"
+   ]
+  },
+  {
+   "id": "ent.sign.vocal_cord_palsy",
+   "term": "Vocal cord palsy",
+   "category": "sign",
+   "aliases": [
+    "vocal cord paralysis",
+    "VC palsy"
+   ]
+  },
+  {
+   "id": "ent.sign.cervical_lymphadenopathy",
+   "term": "Cervical lymphadenopathy",
+   "category": "sign",
+   "aliases": [
+    "neck nodes",
+    "enlarged neck nodes",
+    "cervical nodes"
+   ]
+  },
+  {
+   "id": "ent.sign.thyroid_swelling",
+   "term": "Thyroid swelling",
+   "category": "sign",
+   "aliases": [
+    "goitre",
+    "goiter"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.acute_otitis_media",
+   "term": "Acute otitis media",
+   "category": "diagnosis",
+   "aliases": [
+    "AOM"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.chronic_suppurative_otitis_media",
+   "term": "Chronic suppurative otitis media",
+   "category": "diagnosis",
+   "aliases": [
+    "CSOM",
+    "chronic otitis media"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.otitis_media_with_effusion",
+   "term": "Otitis media with effusion",
+   "category": "diagnosis",
+   "aliases": [
+    "OME",
+    "serous otitis media",
+    "glue ear"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.otitis_externa",
+   "term": "Otitis externa",
+   "category": "diagnosis",
+   "aliases": [
+    "external ear infection",
+    "furunculosis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.otomycosis",
+   "term": "Otomycosis",
+   "category": "diagnosis",
+   "aliases": [
+    "fungal ear infection"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.eustachian_tube_dysfunction",
+   "term": "Eustachian tube dysfunction",
+   "category": "diagnosis",
+   "aliases": [
+    "ETD"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.sensorineural_hearing_loss",
+   "term": "Sensorineural hearing loss",
+   "category": "diagnosis",
+   "aliases": [
+    "SNHL"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.conductive_hearing_loss",
+   "term": "Conductive hearing loss",
+   "category": "diagnosis",
+   "aliases": [
+    "CHL"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.presbycusis",
+   "term": "Presbycusis",
+   "category": "diagnosis",
+   "aliases": [
+    "age related hearing loss"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.benign_paroxysmal_positional_vertigo",
+   "term": "Benign paroxysmal positional vertigo",
+   "category": "diagnosis",
+   "aliases": [
+    "BPPV"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.meniere_s_disease",
+   "term": "Meniere's disease",
+   "category": "diagnosis",
+   "aliases": [
+    "Menieres disease"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.vestibular_neuritis",
+   "term": "Vestibular neuritis",
+   "category": "diagnosis",
+   "aliases": []
+  },
+  {
+   "id": "ent.diagnosis.allergic_rhinitis",
+   "term": "Allergic rhinitis",
+   "category": "diagnosis",
+   "aliases": [
+    "nasal allergy"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.acute_rhinosinusitis",
+   "term": "Acute rhinosinusitis",
+   "category": "diagnosis",
+   "aliases": [
+    "acute sinusitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.chronic_rhinosinusitis",
+   "term": "Chronic rhinosinusitis",
+   "category": "diagnosis",
+   "aliases": [
+    "chronic sinusitis",
+    "CRS",
+    "sinusitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.antrochoanal_polyp",
+   "term": "Antrochoanal polyp",
+   "category": "diagnosis",
+   "aliases": [
+    "AC polyp"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.adenoid_hypertrophy",
+   "term": "Adenoid hypertrophy",
+   "category": "diagnosis",
+   "aliases": [
+    "adenoids",
+    "enlarged adenoids"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.acute_tonsillitis",
+   "term": "Acute tonsillitis",
+   "category": "diagnosis",
+   "aliases": [
+    "tonsillitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.chronic_tonsillitis",
+   "term": "Chronic tonsillitis",
+   "category": "diagnosis",
+   "aliases": [
+    "recurrent tonsillitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.peritonsillar_abscess",
+   "term": "Peritonsillar abscess",
+   "category": "diagnosis",
+   "aliases": [
+    "quinsy"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.pharyngitis",
+   "term": "Pharyngitis",
+   "category": "diagnosis",
+   "aliases": [
+    "acute pharyngitis",
+    "chronic pharyngitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.laryngitis",
+   "term": "Laryngitis",
+   "category": "diagnosis",
+   "aliases": [
+    "acute laryngitis"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.laryngopharyngeal_reflux",
+   "term": "Laryngopharyngeal reflux",
+   "category": "diagnosis",
+   "aliases": [
+    "LPR"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.obstructive_sleep_apnoea",
+   "term": "Obstructive sleep apnoea",
+   "category": "diagnosis",
+   "aliases": [
+    "OSA",
+    "obstructive sleep apnea"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.foreign_body_ear",
+   "term": "Foreign body ear",
+   "category": "diagnosis",
+   "aliases": [
+    "FB ear"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.foreign_body_nose",
+   "term": "Foreign body nose",
+   "category": "diagnosis",
+   "aliases": [
+    "FB nose"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.fish_bone_throat",
+   "term": "Fish bone throat",
+   "category": "diagnosis",
+   "aliases": [
+    "fish bone in throat",
+    "FB throat"
+   ]
+  },
+  {
+   "id": "ent.diagnosis.nasal_bone_fracture",
+   "term": "Nasal bone fracture",
+   "category": "diagnosis",
+   "aliases": [
+    "fracture nasal bone"
+   ]
+  },
+  {
+   "id": "ent.test.pure_tone_audiometry",
+   "term": "Pure tone audiometry",
+   "category": "test",
+   "aliases": [
+    "PTA",
+    "audiometry",
+    "audiogram",
+    "hearing test"
+   ]
+  },
+  {
+   "id": "ent.test.impedance_audiometry",
+   "term": "Impedance audiometry",
+   "category": "test",
+   "aliases": [
+    "tympanometry",
+    "impedance"
+   ]
+  },
+  {
+   "id": "ent.test.diagnostic_nasal_endoscopy",
+   "term": "Diagnostic nasal endoscopy",
+   "category": "test",
+   "aliases": [
+    "DNE",
+    "nasal endoscopy"
+   ]
+  },
+  {
+   "id": "ent.test.video_laryngoscopy",
+   "term": "Video laryngoscopy",
+   "category": "test",
+   "aliases": [
+    "VLS",
+    "laryngoscopy",
+    "indirect laryngoscopy",
+    "IDL"
+   ]
+  },
+  {
+   "id": "ent.test.otoendoscopy",
+   "term": "Otoendoscopy",
+   "category": "test",
+   "aliases": [
+    "oto endoscopy",
+    "ear endoscopy"
+   ]
+  },
+  {
+   "id": "ent.test.ct_pns",
+   "term": "CT PNS",
+   "category": "test",
+   "aliases": [
+    "CT paranasal sinuses",
+    "CT sinus"
+   ]
+  },
+  {
+   "id": "ent.test.ct_temporal_bone",
+   "term": "CT temporal bone",
+   "category": "test",
+   "aliases": [
+    "HRCT temporal bone"
+   ]
+  },
+  {
+   "id": "ent.test.x_ray_pns",
+   "term": "X-ray PNS",
+   "category": "test",
+   "aliases": [
+    "X-ray paranasal sinuses",
+    "X-ray Waters view"
+   ]
+  },
+  {
+   "id": "ent.test.x_ray_soft_tissue_neck",
+   "term": "X-ray soft tissue neck",
+   "category": "test",
+   "aliases": [
+    "X-ray STN",
+    "soft tissue neck X-ray"
+   ]
+  },
+  {
+   "id": "ent.test.absolute_eosinophil_count",
+   "term": "Absolute eosinophil count",
+   "category": "test",
+   "aliases": [
+    "AEC"
+   ]
+  },
+  {
+   "id": "ent.test.ear_swab_culture",
+   "term": "Ear swab culture",
+   "category": "test",
+   "aliases": [
+    "ear swab",
+    "pus culture"
+   ]
+  },
+  {
+   "id": "ent.test.throat_swab",
+   "term": "Throat swab",
+   "category": "test",
+   "aliases": [
+    "throat swab culture"
+   ]
+  },
+  {
+   "id": "ent.test.polysomnography",
+   "term": "Polysomnography",
+   "category": "test",
+   "aliases": [
+    "sleep study",
+    "PSG"
+   ]
+  },
+  {
+   "id": "ent.test.bera",
+   "term": "BERA",
+   "category": "test",
+   "aliases": [
+    "brainstem evoked response audiometry",
+    "ABR"
+   ]
+  },
+  {
+   "id": "ent.test.otoacoustic_emissions",
+   "term": "Otoacoustic emissions",
+   "category": "test",
+   "aliases": [
+    "OAE"
+   ]
+  },
+  {
+   "id": "ent.test.fnac_neck",
+   "term": "FNAC neck",
+   "category": "test",
+   "aliases": [
+    "FNAC"
+   ]
+  },
+  {
+   "id": "ent.test.usg_neck",
+   "term": "USG neck",
+   "category": "test",
+   "aliases": [
+    "ultrasound neck"
+   ]
+  }
+ ]
+}

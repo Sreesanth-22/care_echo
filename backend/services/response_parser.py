@@ -6,18 +6,13 @@ from services import template_service
 logger = logging.getLogger(__name__)
 
 
-def parse(raw_text: str, template: dict, role: str) -> dict:
-    data = _load_json(raw_text)
-    fields = template_service.fields_for_role(template, role)
-    return {field["key"]: _coerce(data.get(field["key"]), field) for field in fields}
-
 def parse_updates(raw_text: str, template: dict, role: str) -> dict:
     """Senior flow: the model returns {"updated": {key: value}} — only the fields
     it changed. Absent keys are untouched, so this returns only the keys that
     carry a real change, never a field default.
 
-    parse() fills every field of the role; doing that here would blank the
-    junior's data with "Not discussed" for everything the senior did not mention.
+    Filling every field of the role here would blank the junior's data with
+    "Not discussed" for everything the senior did not mention.
     """
     data = _load_json(raw_text)
     updated = data.get("updated")

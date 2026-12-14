@@ -85,6 +85,9 @@ def _guard_yes_no(ai_fields: dict, ai_sources: dict, template: dict, role_upper:
             kept[key] = {**value, "answer": None}   # keep what was said, not the guessed Yes/No
     return kept, raised
 
+# The schema and draft are resent every cycle: no spaces after JSON separators.
+_COMPACT = (",", ":")
+
 _CONTINUOUS_DRAFT_SYSTEM = """You are a clinical documentation assistant updating a live hospital assessment draft from English-translated consultation segments.
 
 STRICT RULES:
@@ -94,8 +97,11 @@ STRICT RULES:
 4. Never overwrite or return keys listed in LOCKED_FIELDS.
 5. For "medications", spell any unclear drug name verbatim as heard so the formulary correction layer can match it.
 6. Follow each field's "instructions" in ALLOWED_FIELDS_SCHEMA exactly. Yes/No fields: answer only when the transcript explicitly says so. Silence, or a question nobody answered, is never "No".
-7. Return ONLY the fields you add or change this turn. Omit unchanged and unmentioned fields; never return empty strings, empty lists or placeholder text.
-8. Return ONLY a valid JSON object with exactly three keys:
+7. "textarea" fields: short entries, one per line, never a paragraph; return the whole field. Omit unstated parts. Common abbreviations only (DM, HTN, CKD, OD, BD); durations like "2 wks".
+   style "points": "Problem, type/site, key detail, duration, treatment", e.g. "Chest pain, on exertion, 2 wks"; negatives on one line: "No: fever, vomiting".
+   style "statements": one short plain sentence per line, e.g. "Keep salt below 5 g a day."
+8. Return ONLY the fields you add or change this turn. Omit unchanged and unmentioned fields; never return empty strings, empty lists or placeholder text.
+9. Return ONLY a valid JSON object with exactly three keys:
 {
   "field_values": { "<field_key>": <value> },
   "source_map": { "<field_key>": [{ "segment_id": "<id>", "quote": "<short english quote>" }] },
@@ -465,6 +471,7 @@ async def generate_continuous_draft(
             "type": f["type"],
             **({"options": f["options"]} if "options" in f else {}),
             **({"item_fields": f["item_fields"]} if "item_fields" in f else {}),
+            **({"style": f["style"]} if f.get("style") else {}),
             **({"instructions": f["instructions"]} if f.get("instructions") else {}),
         }
         for f in role_fields
@@ -473,9 +480,9 @@ async def generate_continuous_draft(
     def _prompt(text: str) -> str:
         return (
             f"ROLE: {role_upper}\n"
-            f"LOCKED_FIELDS (do not modify): {json.dumps(sorted(locked))}\n"
-            f"CURRENT_DRAFT: {json.dumps({k: v for k, v in current_values.items() if k in allowed_keys}, ensure_ascii=False)}\n"
-            f"ALLOWED_FIELDS_SCHEMA: {json.dumps(schema_desc, ensure_ascii=False)}\n\n"
+            f"LOCKED_FIELDS (do not modify): {json.dumps(sorted(locked), separators=_COMPACT)}\n"
+            f"CURRENT_DRAFT: {json.dumps({k: v for k, v in current_values.items() if k in allowed_keys}, ensure_ascii=False, separators=_COMPACT)}\n"
+            f"ALLOWED_FIELDS_SCHEMA: {json.dumps(schema_desc, ensure_ascii=False, separators=_COMPACT)}\n\n"
             f"ENGLISH_TRANSCRIPT_SEGMENTS:\n{text}"
         )
 
@@ -749,7 +756,7 @@ def _local_match_sources(populated: dict, role_lines: dict) -> dict:
         for r, seg_id, text, orig in all_segs:
             hits = sum(1 for t in tokens if t in text)
             if hits > 0:
-                role_bonus = 0.5 if (key in ("temp", "pulse", "rr", "bp", "spo2", "height", "weight", "bmi", "drug_allergy") and r == "nurse") else 0.0
+                role_bonus = 0.5 if (key in ("temp", "pulse", "rr", "bp", "bp_lying", "bp_sitting", "bp_standing", "spo2", "height", "weight", "bmi", "drug_allergy") and r == "nurse") else 0.0
                 scored.append((hits + role_bonus, r, seg_id, orig[:80]))
         scored.sort(key=lambda x: x[0], reverse=True)
         if scored:
@@ -808,6 +815,7 @@ async def extract_jr_snapshot_if_missing(db: DBSession, session, note: Note) -> 
             "label": f.get("label", f["key"]),
             "type": f["type"],
             **({"options": f["options"]} if "options" in f else {}),
+            **({"style": f["style"]} if f.get("style") else {}),
             **({"instructions": f["instructions"]} if f.get("instructions") else {}),
         }
         for f in template_service.fields_for_role(template, "JUNIOR_DOCTOR")
@@ -818,7 +826,7 @@ async def extract_jr_snapshot_if_missing(db: DBSession, session, note: Note) -> 
         f"ROLE: JUNIOR_DOCTOR\n"
         f"LOCKED_FIELDS: []\n"
         f"CURRENT_DRAFT: {{}}\n"
-        f"ALLOWED_FIELDS_SCHEMA: {json.dumps(doc_fields, ensure_ascii=False)}\n\n"
+        f"ALLOWED_FIELDS_SCHEMA: {json.dumps(doc_fields, ensure_ascii=False, separators=_COMPACT)}\n\n"
         f"ENGLISH_TRANSCRIPT_SEGMENTS:\n{jr_text}"
     )
 

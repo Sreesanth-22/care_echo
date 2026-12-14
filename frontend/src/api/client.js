@@ -4,12 +4,6 @@
     ? `http://${window.location.hostname}:8001`
     : "");
 
-export async function checkHealth() {
-  const response = await fetch(`${API_URL}/health`);
-  const data = await response.json();
-  return data;
-}
-
 export async function createSession(params) {
   const response = await fetch(`${API_URL}/api/sessions`, {
     method: "POST",
@@ -68,36 +62,6 @@ export async function getSessionTranscripts(sessionId) {
   return response.json();
 }
 
-export async function saveSessionAudio(
-  sessionId,
-  audioBlob,
-  type = "doctor",
-  username = "User",
-  role = "DOCTOR",
-  extra = {}
-) {
-  const formData = new FormData();
-  formData.append("audio", audioBlob, `${sessionId}_${type}.wav`);
-  formData.append("type", type);
-  formData.append("username", username);
-  formData.append("role", role);
-  if (extra.language) formData.append("language", extra.language);
-  if (extra.conversation_type) formData.append("conversation_type", extra.conversation_type);
-  if (extra.audio_quality) formData.append("audio_quality", extra.audio_quality);
-  if (extra.speaker_count) formData.append("speaker_count", extra.speaker_count);
-
-  const response = await fetch(`${API_URL}/api/sessions/${sessionId}/audio`, {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to save audio recording");
-  }
-  return response.json();
-}
-
 export function sessionAudioUrl(sessionId, type = "doctor") {
   return `${API_URL}/api/sessions/${sessionId}/audio?type=${type}`;
 }
@@ -122,26 +86,6 @@ export async function batchTranscribe(sessionId, audioBlob, type = "doctor", use
   if (!response.ok) {
     const error = await response.json();
     throw new Error(error.detail || "Batch transcription failed");
-  }
-
-  return response.json();
-}
-
-export async function retranscribeStoredAudio(sessionId, type = "doctor", username = "User", role = "DOCTOR") {
-  const formData = new FormData();
-  formData.append("session_id", sessionId);
-  formData.append("type", type);
-  formData.append("username", username);
-  formData.append("role", role);
-
-  const response = await fetch(`${API_URL}/api/batch/retranscribe`, {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || `Re-transcription of stored audio failed (${response.status})`);
   }
 
   return response.json();
@@ -176,13 +120,6 @@ export async function getCurrentNote(uhid, templateId, sessionId = null) {
   const params = new URLSearchParams({ uhid, template_id: templateId });
   if (sessionId) params.set("session_id", sessionId);
   const response = await fetch(`${API_URL}/api/notes/current?${params}`);
-  return response.json();
-}
-
-export async function getNurseCaptured(uhid, templateId, sessionId = null) {
-  const params = new URLSearchParams({ uhid, template_id: templateId });
-  if (sessionId) params.set("session_id", sessionId);
-  const response = await fetch(`${API_URL}/api/notes/nurse-captured?${params}`);
   return response.json();
 }
 
@@ -260,18 +197,6 @@ export async function searchFormulary(query, limit = 8) {
     `${API_URL}/api/notes/formulary/search?q=${encodeURIComponent(query)}&limit=${limit}`
   );
   if (!response.ok) return { results: [] };
-  return response.json();
-}
-
-export async function translateTranscript(text) {
-  const response = await fetch(`${API_URL}/api/sessions/translate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
-  });
-  if (!response.ok) {
-    throw new Error("Failed to translate transcript");
-  }
   return response.json();
 }
 

@@ -13,7 +13,7 @@ as a plain box, field by field, so a new template still prints.
 import io
 import logging
 import re
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 from services import clock
@@ -24,7 +24,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-from services import template_service, signature_service
+from services import signature_service
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +93,24 @@ def _format(field: dict, value) -> list[str]:
             return []
         return [f"{answer.title() if answer else '—'}" + (f" ({extra})" if extra else "")]
 
+    if field_type == "textarea":
+        return _entries(value)
+
     return [str(value)]
+
+
+_LEADING_MARK = re.compile(r"^\s*(?:[-*\u2022\u25cf]|\d+[.)])\s+")
+
+
+def _entries(text) -> list[str]:
+    """A free-text field as display lines: one entry per line, bulleted when
+    there is more than one (problem lists), plain when it is a single line
+    (e.g. a one-line diagnosis). Marks the doctor typed are not doubled."""
+    rows = [_LEADING_MARK.sub("", line).strip() for line in str(text).split("\n")]
+    rows = [r for r in rows if r]
+    if len(rows) < 2:
+        return rows
+    return [f"\u2022  {r}" for r in rows]
 
 
 def _wrap(text: str, font: str, size: float, width: float) -> list[str]:
@@ -135,8 +152,14 @@ def _no_image_reason(status: str) -> str:
 def _lines(text, font, size, width) -> list[str]:
     """Wrapped lines, keeping the line breaks the doctor typed."""
     out = []
+    bullet = "\u2022  "
+    hang = " " * 4                                  # wrapped bullet text sits under its first word
     for para in str(text).split("\n"):
-        out.extend(_wrap(para, font, size, width) if para.strip() else [""])
+        if para.startswith(bullet):
+            body = _wrap(para[len(bullet):], font, size, width - pdfmetrics.stringWidth(bullet, font, size))
+            out.extend([bullet + body[0]] + [hang + b for b in body[1:]])
+        else:
+            out.extend(_wrap(para, font, size, width) if para.strip() else [""])
     return out
 
 
@@ -357,7 +380,10 @@ def _header_block(title, note, name, age, sex, consultant=None):
 
 
 def _vitals_block(section, values):
-    nutrition_keys = ("height", "weight", "bmi")
+    # Height / weight / BMI print as the nutritional screening box beside the
+    # vitals; a form without a BMI field (ENT) keeps weight among the vitals.
+    has_bmi = any(f["key"] == "bmi" for f in section.get("fields", []))
+    nutrition_keys = ("height", "weight", "bmi") if has_bmi else ()
     vitals, nutrition = [], {}
     for f in section.get("fields", []):
         value = str(values.get(f["key"]) or "").strip()
@@ -470,12 +496,20 @@ def _history_block(section, notes_section, values):
     """Past history as a Yes / No table, with the clinical notes in a column beside it.
 
     The rows are the section's Yes / No fields, in template order (Neurology:
-    DM, HT, Thyroid ...; Orthopedics: Metabolic, Heart, Renal ... diseases)."""
+    DM, HT, Thyroid ...; Orthopedics and Diabetology: Metabolic, Heart, Renal ...
+    diseases; Cardiology: DM / HT / DLP with "since", Previous MI ...)."""
     rows = []
     for f in section.get("fields", []):
         if f.get("type") == "boolean":
             answer, _ = _answer(values.get(f["key"]))
             rows.append((f.get("label", f["key"]), answer))
+        elif f.get("type") in ("boolean_with_text", "boolean_with_date"):
+            # Cardiology: DM / HT / DLP with "Since ..." beside the answer.
+            answer, extra = _answer(values.get(f["key"]))
+            label = f.get("label", f["key"])
+            if extra:
+                label = f"{label}  ({str(f.get('detail_label') or 'since').lower()} {extra})"
+            rows.append((label, answer))
 
     other_text = str(values.get("other_history_specify") or "").strip()
 
@@ -547,10 +581,10 @@ def _reassessment_block(section, values):
     improved_field = next((f for f in section.get("fields", []) if f.get("key") == "patient_improved"), {})
     lbl_improved = improved_field.get("label") or "Has the Patients improved?"
 
-    new_comp = values.get("new_complaints_diagnosis") or ""
+    new_comp = "\n".join(_entries(values.get("new_complaints_diagnosis") or ""))
     lines_comp = _lines(new_comp, FONT, BODY, WIDTH - 2 * PAD) if new_comp else ["None"]
 
-    signs = values.get("signs_and_symptoms") or ""
+    signs = "\n".join(_entries(values.get("signs_and_symptoms") or ""))
     lines_signs = _lines(signs, FONT, BODY, WIDTH - 2 * PAD) if signs else ["Not recorded"]
 
     h_row1 = ROW

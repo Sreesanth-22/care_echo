@@ -4,7 +4,7 @@
 
 CareEcho listens to multi-role clinical consultations (**Nurse**, **Jr. Doctor**, **Sr. Doctor**) in Tamil + English, displays **verbatim** transcripts on the right, and continuously updates an **editable A4 PDF-style assessment form** on the left using background English translations.
 
-Template-driven: `neurology_initial_assessment` and `neurology_reassessment_opd` (and any JSON in `backend/data/templates/`) render inside the same A4 boxed layout.
+Template-driven: each department's `<dept>_initial_assessment` and the shared reassessment form (`reassessment_opd.json`, opened as `<dept>_reassessment_opd`) render inside the same A4 boxed layout.
 
 ---
 
